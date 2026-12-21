@@ -1,0 +1,12 @@
+[
+  { "english": "Hello", "characters": "你好", "jyutping": "nei5 hou2", "category": "Greetings" },
+  { "english": "Good morning", "characters": "早晨", "jyutping": "zou2 san4", "category": "Greetings" },
+  { "english": "Bye-bye", "characters": "拜拜", "jyutping": "baai1 baai3", "category": "Greetings" },
+  { "english": "Thank you / please (for help or service)", "characters": "唔該", "jyutping": "m4 goi1", "category": "Politeness" },
+  { "english": "Thank you (for a gift or compliment)", "characters": "多謝", "jyutping": "do1 ze6", "category": "Politeness" },
+  { "english": "Sorry", "characters": "對唔住", "jyutping": "deoi3 m4 zyu6", "category": "Politeness" },
+  { "english": "I don't understand", "characters": "我唔明", "jyutping": "ngo5 m4 ming4", "category": "Getting by" },
+  { "english": "Where is the toilet?", "characters": "洗手間喺邊度呀？", "jyutping": "sai2 sau2 gaan1 hai2 bin1 dou6 aa3", "category": "Getting by" },
+  { "english": "How much is it?", "characters": "幾多錢呀？", "jyutping": "gei2 do1 cin2 aa3", "category": "Shopping" },
+  { "english": "Very tasty", "characters": "好好食", "jyutping": "hou2 hou2 sik6", "category": "Food" }
+]

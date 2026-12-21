@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantonese flashcards</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cantonese flashcards</h1>
+      <p id="progress" aria-live="polite"></p>
+    </header>
+
+    <fieldset id="modes">
+      <legend>Show first</legend>
+      <label><input type="radio" name="mode" value="english" checked><span>English</span></label>
+      <label><input type="radio" name="mode" value="characters"><span>Characters</span></label>
+      <label><input type="radio" name="mode" value="sound"><span>Sound</span></label>
+    </fieldset>
+
+    <button id="card" type="button" disabled>
+      <span id="category"></span>
+      <span id="characters" lang="zh-HK"></span>
+      <span id="jyutping"></span>
+      <span id="english">Loading phrases…</span>
+      <span id="hint"></span>
+    </button>
+
+    <button id="play" type="button" disabled>Play audio</button>
+    <p id="message" role="status"></p>
+
+    <nav aria-label="Cards">
+      <button id="previous" type="button" disabled>Previous</button>
+      <button id="next" type="button" disabled>Next</button>
+    </nav>
+
+    <details>
+      <summary>What do the numbers mean?</summary>
+      <p>Jyutping spells Cantonese sounds with English letters. The number after each syllable is its tone, and changing the tone can change the word.</p>
+      <ol>
+        <li>High and level</li>
+        <li>Rising to high</li>
+        <li>Middle and level</li>
+        <li>Low and falling</li>
+        <li>Low and rising a little</li>
+        <li>Low and level</li>
+      </ol>
+    </details>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
