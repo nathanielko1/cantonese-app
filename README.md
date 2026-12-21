@@ -1,4 +1,4 @@
-# Cantonese flashcards
+# Cantonese lessons
 
 A small, mobile-friendly web app for English speakers learning Cantonese. You don't need to know any Mandarin. It practises speaking, listening and reading, not handwriting.
 
@@ -10,17 +10,19 @@ Double-click `start.cmd`. The app opens at <http://localhost:8000>. Close the bl
 
 Opening `index.html` directly won't work, because browsers block pages opened that way from loading `phrases.json`.
 
-## Practise
+## How it works
 
-Choose which side of the card to see first:
+The home screen shows the lessons in order: Greetings, Numbers, then Food. Only the first is open to begin with.
 
-| Show first | What to do | Skill |
-| --- | --- | --- |
-| English | Say it in Cantonese, then check | Speaking |
-| Characters | Read it aloud, then check | Reading |
-| Sound | Play the audio, work out the meaning, then check | Listening |
+1. **Flashcards.** Choose which side to see first: English to practise speaking, Characters for reading, or Sound for listening. The app doesn't record or grade your speech, so compare yourself with the audio.
+2. **Quiz.** Up to 10 questions, mixing listening (hear it, pick the English) and reading (see the characters, pick the English).
+3. **Result.** Score 80% or higher to open the next lesson. Otherwise, try again as often as you like.
 
-The app doesn't record or grade your speech. Compare yourself with the audio.
+If you can't play sound, choose **I can't listen now** to switch the rest of the quiz to reading. If the browser has no Cantonese voice, the whole quiz is reading.
+
+### Your progress
+
+The app saves your best score for each lesson in your browser, so a lower score later won't lock anything. Progress stays on that browser and device, and clearing your browsing data erases it. **Reset progress** on the home screen starts you over.
 
 ## Audio
 
@@ -31,7 +33,7 @@ The app doesn't record or grade your speech. Compare yourself with the audio.
 
 It's a computer voice, so check tones with a Cantonese speaker when you can.
 
-## Add phrases
+## Add phrases and lessons
 
 Add entries to `phrases.json`, with a comma between them:
 
@@ -44,12 +46,14 @@ Add entries to `phrases.json`, with a comma between them:
 }
 ```
 
+The `category` is the lesson name. A new category makes a new lesson, and lessons follow the order they first appear in the file. If you rename a category, its saved score no longer counts.
+
 Phrases are written the way Cantonese is spoken, in traditional characters. Formal writing in Hong Kong often uses different words. Jyutping spells the pronunciation, and its numbers (1 to 6) show the tones.
 
 ## Files
 
 - `index.html`: the page
 - `style.css`: how it looks
-- `app.js`: how the cards and audio work
-- `phrases.json`: the phrases
+- `app.js`: the lessons, flashcards, quiz, audio and saved progress
+- `phrases.json`: the phrases, grouped into lessons
 - `start.cmd` and `serve.ps1`: run the app on Windows

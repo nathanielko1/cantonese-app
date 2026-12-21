@@ -3,53 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cantonese flashcards</title>
+  <title>Cantonese lessons</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <header>
-      <h1>Cantonese flashcards</h1>
-      <p id="progress" aria-live="polite"></p>
-    </header>
+    <section id="home">
+      <h1 tabindex="-1">Cantonese lessons</h1>
+      <p id="intro">Loading lessons…</p>
+      <ol id="lessons"></ol>
+      <p class="message" role="status"></p>
+      <button id="reset" class="secondary" type="button" hidden>Reset progress</button>
+    </section>
 
-    <fieldset id="modes">
-      <legend>Show first</legend>
-      <label><input type="radio" name="mode" value="english" checked><span>English</span></label>
-      <label><input type="radio" name="mode" value="characters"><span>Characters</span></label>
-      <label><input type="radio" name="mode" value="sound"><span>Sound</span></label>
-    </fieldset>
+    <section id="cards" hidden>
+      <button class="back" type="button">Back to lessons</button>
+      <header>
+        <h1 id="cards-title" tabindex="-1"></h1>
+        <p id="card-progress" aria-live="polite"></p>
+      </header>
 
-    <button id="card" type="button" disabled>
-      <span id="category"></span>
-      <span id="characters" lang="zh-HK"></span>
-      <span id="jyutping"></span>
-      <span id="english">Loading phrases…</span>
-      <span id="hint"></span>
-    </button>
+      <fieldset id="modes">
+        <legend>Show first</legend>
+        <label><input type="radio" name="mode" value="english" checked><span>English</span></label>
+        <label><input type="radio" name="mode" value="characters"><span>Characters</span></label>
+        <label><input type="radio" name="mode" value="sound"><span>Sound</span></label>
+      </fieldset>
 
-    <button id="play" type="button" disabled>Play audio</button>
-    <p id="message" role="status"></p>
+      <button id="card" type="button">
+        <span id="characters" class="characters" lang="zh-HK"></span>
+        <span id="jyutping" class="jyutping"></span>
+        <span id="english"></span>
+        <span id="hint"></span>
+      </button>
 
-    <nav aria-label="Cards">
-      <button id="previous" type="button" disabled>Previous</button>
-      <button id="next" type="button" disabled>Next</button>
-    </nav>
+      <button id="play" class="primary" type="button">Play audio</button>
+      <p class="message" role="status"></p>
 
-    <details>
-      <summary>What do the numbers mean?</summary>
-      <p>Jyutping spells Cantonese sounds with English letters. The number after each syllable is its tone, and changing the tone can change the word.</p>
-      <ol>
-        <li>High and level</li>
-        <li>Rising to high</li>
-        <li>Middle and level</li>
-        <li>Low and falling</li>
-        <li>Low and rising a little</li>
-        <li>Low and level</li>
-      </ol>
-    </details>
+      <nav aria-label="Cards">
+        <button id="previous" class="secondary" type="button">Previous</button>
+        <button id="next" class="secondary" type="button">Next</button>
+      </nav>
+
+      <details>
+        <summary>What do the numbers mean?</summary>
+        <p>Jyutping spells Cantonese sounds with English letters. The number after each syllable is its tone, and changing the tone can change the word.</p>
+        <ol>
+          <li>High and level</li>
+          <li>Rising to high</li>
+          <li>Middle and level</li>
+          <li>Low and falling</li>
+          <li>Low and rising a little</li>
+          <li>Low and level</li>
+        </ol>
+      </details>
+    </section>
+
+    <section id="quiz" hidden>
+      <button class="back" type="button">Leave quiz</button>
+      <header>
+        <h1 id="quiz-title" tabindex="-1"></h1>
+        <p id="quiz-progress"></p>
+      </header>
+      <p id="quiz-notice" hidden>No Cantonese voice was found, so this quiz has reading questions only.</p>
+
+      <h2 id="question" tabindex="-1"></h2>
+      <p id="quiz-characters" class="characters" lang="zh-HK"></p>
+      <button id="quiz-play" class="primary" type="button">Play audio</button>
+      <p class="message" role="status"></p>
+
+      <div id="options"></div>
+      <button id="no-audio" class="link" type="button">I can't listen now</button>
+
+      <div id="feedback" role="status"></div>
+      <button id="quiz-next" class="primary" type="button">Next question</button>
+    </section>
+
+    <section id="result" hidden>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p id="score"></p>
+      <p id="result-text"></p>
+      <div id="missed">
+        <h2>Practise these again</h2>
+        <ul id="missed-list"></ul>
+      </div>
+      <button id="result-main" class="primary" type="button"></button>
+      <button id="result-review" class="secondary" type="button">Review the flashcards</button>
+      <button id="result-home" class="secondary" type="button">Back to lessons</button>
+    </section>
   </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset all progress?</h2>
+    <p>This clears your scores and locks every lesson except the first. You can't undo it.</p>
+    <form method="dialog">
+      <button class="secondary" value="cancel">Keep my progress</button>
+      <button class="danger" value="reset">Reset progress</button>
+    </form>
+  </dialog>
+
   <script src="app.js"></script>
 </body>
 </html>

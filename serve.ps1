@@ -19,7 +19,7 @@ try {
     exit 1
 }
 
-Write-Host "Cantonese flashcards: $url"
+Write-Host "Cantonese lessons: $url"
 Write-Host 'Close this window to stop.'
 if (-not $NoBrowser) { Start-Process $url }
 
