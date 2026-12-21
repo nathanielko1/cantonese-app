@@ -4,7 +4,7 @@ const PASS_PERCENT = 80;
 const SCORES_KEY = "cantonese-progress"; // { Greetings: 90 }, the best quiz scores
 const LEARNED_KEY = "cantonese-learned"; // ["Greetings"], the lessons finished at least once
 
-let lessons = []; // [{ name: "Greetings", phrases: [...] }, ...] in path order
+let lessons = []; // [{ name: "Greetings", phrases: [...], sentences: [...] }, ...] in path order
 let bestScores = {};
 let learned = [];
 
@@ -266,6 +266,7 @@ function checkAnswer() {
 function answerDetails(item) {
   const text = element("div");
   text.append(cantonese(item, true), element("div", "", item.english));
+  if (item.verified === false) text.append(element("small", "", "Not yet checked by a Cantonese speaker"));
   const details = element("div", "answer");
   details.append(text, button("secondary", "Play", () => play(item.characters)));
   return details;
@@ -352,14 +353,32 @@ $("result-home").addEventListener("click", showHome);
 
 // ---------- Start ----------
 
-// Each category is a lesson. Lessons follow the order they first appear in phrases.json.
-function groupIntoLessons(phrases) {
+// Each category is a lesson. Lessons follow the order their phrases first appear in phrases.json.
+function groupIntoLessons({ phrases, sentences = [] }) {
   const byName = new Map();
   for (const phrase of phrases) {
-    if (!byName.has(phrase.category)) byName.set(phrase.category, { name: phrase.category, phrases: [] });
-    byName.get(phrase.category).phrases.push(phrase);
+    const name = phrase.category;
+    if (!byName.has(name)) byName.set(name, { name, phrases: [], sentences: [] });
+    byName.get(name).phrases.push(phrase);
+  }
+  for (const sentence of sentences) {
+    const lesson = byName.get(sentence.category);
+    if (lesson) lesson.sentences.push(readSentence(sentence));
+    else console.warn("No lesson has this sentence's category", sentence);
   }
   return [...byName.values()];
+}
+
+// phrases.json keeps words short, as ["characters", "jyutping", "meaning"].
+function readSentence(sentence) {
+  const toWord = ([characters, jyutping, meaning]) => ({ characters, jyutping, meaning });
+  const words = sentence.words.map(toWord);
+  return {
+    ...sentence,
+    words,
+    wrong: sentence.wrong.map(toWord),
+    jyutping: words.map((word) => word.jyutping).join(" "),
+  };
 }
 
 async function start() {

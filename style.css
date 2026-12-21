@@ -192,6 +192,33 @@ progress::-moz-progress-bar { background: var(--green); }
 .option.right::after { content: "✓"; }
 .option.wrong::after { content: "✗"; }
 
+/* Sentences */
+.sentence { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.word { text-align: center; }
+.word .characters { font-size: 1.6rem; }
+.word .jyutping { font-size: 1rem; }
+.word small { display: block; max-width: 7rem; color: var(--muted); line-height: 1.2; }
+.gap { min-width: 4rem; border-bottom: 3px solid var(--ink); }
+.gap.filled { border-color: var(--green); }
+.sentence + .options { grid-template-columns: 1fr 1fr; }
+
+.answer-tiles, .tiles { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem; }
+.answer-tiles { min-height: 9.25rem; margin-bottom: 1rem; padding: 0.5rem 0; border-block: 2px solid var(--line); }
+.answer-tiles.right { border-color: var(--green); }
+.answer-tiles.wrong { border-color: var(--red); }
+
+.tile {
+  min-height: 3.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.tile .characters { font-size: 1.4rem; }
+.tile .jyutping { font-size: 0.95rem; }
+.tiles .tile:disabled { opacity: 0.3; }
+
 /* Check and Continue stay within reach at the bottom of the screen */
 #bottom-bar {
   position: sticky;
@@ -211,6 +238,7 @@ progress::-moz-progress-bar { background: var(--green); }
 .answer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .answer .characters { font-size: 1.5rem; }
 .answer .jyutping { font-size: 1rem; }
+.answer small { color: var(--muted); }
 .answer button { flex: none; width: auto; min-height: 2.75rem; }
 /* Result */
 #score { margin: 0.5rem 0 0; font-size: 3.5rem; font-weight: 700; line-height: 1.2; color: var(--green); }

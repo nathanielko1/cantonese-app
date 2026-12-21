@@ -1,9 +1,11 @@
 // Which exercises a lesson or quiz contains, and how each type looks and is marked.
 //
-// An exercise is { type, item }, where item is the phrase it practises.
+// An exercise is { type, item }, where item is the phrase or sentence it practises.
 
 const MAX_QUIZ_QUESTIONS = 10;
 const CHOICES = 4;
+const SENTENCES_PER_LESSON = 2;
+const EXTRA_TILES = 2;
 
 // ---------- Choosing the exercises ----------
 
@@ -25,6 +27,11 @@ function buildLesson(lesson, alreadyLearned) {
     if (i > 0) exercises.push(second[i - 1]);
   });
   exercises.push(second[second.length - 1]);
+
+  // Fill in the blank comes first, because it shows what the other words mean.
+  const sentences = shuffle(lesson.sentences).slice(0, SENTENCES_PER_LESSON);
+  for (const item of sentences) exercises.push({ type: "fill", item });
+  for (const item of sentences) exercises.push({ type: "build", item });
 
   return exercises;
 }
@@ -150,6 +157,83 @@ const EXERCISE_TYPES = {
       area.append(element("p", "prompt-english", item.english));
       const choices = pickChoices(item, lesson, "characters");
       return addChoices(area, choices, item, (choice) => cantonese(choice, true), ready);
+    },
+  },
+
+  fill: {
+    instruction: "Choose the missing word",
+    show({ item }, { area, ready }) {
+      const missing = item.words[item.blank];
+      const sentence = element("div", "sentence");
+      const gap = element("span", "word gap");
+      gap.setAttribute("aria-label", "missing word");
+      for (const word of item.words) {
+        if (word === missing) {
+          sentence.append(gap);
+          continue;
+        }
+        const node = element("span", "word");
+        node.append(cantonese(word, true), element("small", "", word.meaning));
+        sentence.append(node);
+      }
+      area.append(element("p", "prompt-english", item.english), sentence);
+
+      const choices = shuffle([missing, ...item.wrong]);
+      const mark = addChoices(area, choices, missing, (choice) => cantonese(choice, true), ready);
+      return () => {
+        gap.removeAttribute("aria-label");
+        gap.classList.add("filled");
+        gap.append(cantonese(missing, true), element("small", "", missing.meaning));
+        return mark();
+      };
+    },
+  },
+
+  build: {
+    instruction: "Tap the words in order",
+    show({ item }, { area, ready }) {
+      const words = shuffle([...item.words, ...shuffle(item.wrong).slice(0, EXTRA_TILES)]);
+      const picked = []; // words in the order they were tapped
+      const answer = element("div", "answer-tiles");
+      const bank = element("div", "tiles");
+      answer.setAttribute("role", "group");
+      answer.setAttribute("aria-label", "Your sentence");
+
+      // Tiles stay in the bank, faded out, so the others don't move around.
+      const bankTiles = words.map((word) =>
+        button("tile", cantonese(word, true), () => {
+          picked.push(word);
+          update();
+        })
+      );
+      bank.append(...bankTiles);
+
+      function update() {
+        bankTiles.forEach((tile, i) => {
+          tile.disabled = picked.includes(words[i]);
+        });
+        answer.replaceChildren(
+          ...picked.map((word, position) =>
+            button("tile", cantonese(word, true), () => {
+              picked.splice(position, 1);
+              update();
+              bankTiles[words.indexOf(word)].focus();
+            })
+          )
+        );
+        ready(picked.length > 0);
+      }
+
+      area.append(element("p", "prompt-english", item.english), answer, bank);
+      update();
+
+      return () => {
+        for (const tile of area.querySelectorAll(".tile")) tile.disabled = true;
+        const spell = (list) => list.map((word) => word.characters).join("|");
+        const isRight = spell(picked) === spell(item.words);
+        answer.classList.add(isRight ? "right" : "wrong");
+        return isRight;
+      };
     },
   },
 };
