@@ -12,7 +12,7 @@ Opening `index.html` directly won't work, because browsers block pages opened th
 
 ## How it works
 
-The home screen shows the lessons in order: Greetings, Numbers, then Food. Only the first is open to begin with.
+Lessons are grouped into chapters. Chapter 1, The basics, has Greetings, Numbers and Food, then a chapter quiz. Only the first lesson is open to begin with.
 
 ### Lessons
 
@@ -38,6 +38,15 @@ At the end you see your first-try accuracy. Speaking isn't included, because you
 
 After a lesson there's a quiz of up to 10 listening and reading questions. Missed questions come back, but only your first attempts count. Score 80% or higher to open the next lesson, or try again as often as you like.
 
+### Chapter quizzes
+
+Pass every lesson in a chapter to open its quiz. It has up to 15 questions: listening and reading from the whole chapter, plus two kinds of conversation:
+
+- **What do you say back?** Someone speaks to you, and you pick the reply that fits.
+- **Complete your reply.** You see what you want to say in English, and pick the missing word.
+
+After you check your answer, you see the whole conversation in both languages. Score 80% or higher to complete the chapter and open the next one.
+
 ### If you can't listen or speak
 
 **I can't listen now** switches the remaining listening questions to reading, and turns off automatic audio and the right and wrong sounds until you leave or finish. **I can't speak now** skips the rest of the speaking. If the browser has no Cantonese voice, there are no listening questions.
@@ -61,7 +70,13 @@ It's a computer voice, so check tones with a Cantonese speaker when you can.
 
 ## Add phrases and lessons
 
-`phrases.json` has two lists and a set of notes. Separate entries with commas.
+`phrases.json` holds everything the app teaches. Separate entries with commas.
+
+**`chapters`** lists the lessons in each chapter, in order. Lessons you don't list go in a "More lessons" chapter at the end, which has no quiz.
+
+```json
+{ "name": "The basics", "lessons": ["Greetings", "Numbers", "Food"] }
+```
 
 **`phrases`** are the words and expressions each lesson teaches:
 
@@ -73,7 +88,7 @@ It's a computer voice, so check tones with a Cantonese speaker when you can.
 
 `words` splits a phrase into words you can tap. Each has its characters, Jyutping, meaning and the part of the English it matches. Leave out the last one if nothing in the English matches, and leave out `words` if the phrase is a single word.
 
-The `category` is the lesson name. A new category makes a new lesson, and lessons follow the order their phrases first appear. Give each lesson at least five phrases. If you rename a category, its saved progress no longer counts.
+The `category` is the lesson name. A new category makes a new lesson, which you can then add to a chapter. Give each lesson at least five phrases. If you rename a lesson or chapter, its saved progress no longer counts.
 
 **`sentences`** are for filling in blanks and building sentences. Each lesson picks two at random:
 
@@ -94,9 +109,28 @@ The `category` is the lesson name. A new category makes a new lesson, and lesson
 - `wrong`: wrong choices for the blank, some of which are also used as extra tiles
 - `verified`: whether a Cantonese speaker has checked it
 
+**`dialogues`** are the conversations in chapter quizzes:
+
+```json
+{
+  "chapter": "The basics",
+  "setting": "It's your birthday and your friend hands you a present.",
+  "lines": [
+    { "speaker": "Friend", "english": "Happy birthday!", "characters": "生日快樂！",
+      "words": [["生日", "saang1 jat6", "birthday", "birthday"], ["快樂", "faai3 lok6", "happy", "Happy"]] },
+    { "speaker": "You", "english": "Thank you!", "characters": "多謝！",
+      "words": [["多謝", "do1 ze6", "thank you (for a gift)", "Thank you"]],
+      "wrong": [["唔該！", "m4 goi1"], ["對唔住！", "deoi3 m4 zyu6"], ["早晨！", "zou2 san4"]] }
+  ],
+  "verified": false
+}
+```
+
+Give each one a different `setting`, and give one of your lines `wrong` choices, because that's the line you'll be asked about. On its own, `wrong` lists whole replies. Add a `blank` to that line to ask for a missing word instead. Each quiz uses up to four of each kind.
+
 **`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after you answer a "new word" question that includes it.
 
-**Nothing here has been checked by a Cantonese speaker yet**, including the notes. The app says so when it shows an unverified answer. Change `verified` to `true` once someone has checked a phrase or sentence.
+**Nothing here has been checked by a Cantonese speaker yet**, including the notes. The app says so when it shows an unverified answer. Change `verified` to `true` once someone has checked a phrase, sentence or conversation.
 
 Everything is written the way Cantonese is spoken, in traditional characters. Formal writing in Hong Kong often uses different words. Jyutping spells the pronunciation, and its numbers (1 to 6) show the tones.
 
@@ -108,5 +142,5 @@ Everything is written the way Cantonese is spoken, in traditional characters. Fo
 - `exercises.js`: the exercise types, and which ones a lesson or quiz uses
 - `words.js`: tappable words and their help bubble
 - `audio.js`: the Cantonese voice, sound effects and recording
-- `phrases.json`: the phrases, sentences and grammar notes
+- `phrases.json`: the chapters, phrases, sentences, conversations and grammar notes
 - `start.cmd` and `serve.ps1`: run the app on Windows

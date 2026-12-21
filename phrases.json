@@ -1,4 +1,8 @@
 {
+  "chapters": [
+    { "name": "The basics", "lessons": ["Greetings", "Numbers", "Food"] }
+  ],
+
   "phrases": [
     { "english": "Hello", "characters": "你好", "jyutping": "nei5 hou2", "category": "Greetings", "verified": false,
       "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]] },
@@ -141,6 +145,133 @@
       "words": [["你", "nei5", "you", "you"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)", "Have"], ["飯", "faan6", "rice, a meal"], ["未", "mei6", "yet?", "yet"], ["呀", "aa3", "(softens a question)"]],
       "blank": 3,
       "wrong": [["茶", "caa4"], ["洗手間", "sai2 sau2 gaan1"], ["埋單", "maai4 daan1"]],
+      "verified": false
+    }
+  ],
+
+  "dialogues": [
+    {
+      "chapter": "The basics",
+      "setting": "You meet your friend's sister for the first time.",
+      "lines": [
+        { "speaker": "Sister", "english": "Hello!", "characters": "你好！", "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]] },
+        { "speaker": "You", "english": "Hello!", "characters": "你好！", "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]],
+          "wrong": [["拜拜！", "baai1 baai3"], ["唔該埋單。", "m4 goi1 maai4 daan1"], ["我肚餓。", "ngo5 tou5 ngo6"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "Your friend is heading home for the night.",
+      "lines": [
+        { "speaker": "Friend", "english": "Bye-bye, see you tomorrow!", "characters": "拜拜，聽日見！", "words": [["拜拜", "baai1 baai3", "bye-bye", "Bye-bye"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["見", "gin3", "see", "see you"]] },
+        { "speaker": "You", "english": "Bye-bye!", "characters": "拜拜！", "words": [["拜拜", "baai1 baai3", "bye-bye", "Bye-bye"]],
+          "wrong": [["早晨！", "zou2 san4"], ["你好！", "nei5 hou2"], ["唔該埋單。", "m4 goi1 maai4 daan1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "It's lunchtime and you haven't had anything to eat.",
+      "lines": [
+        { "speaker": "Friend", "english": "Have you eaten yet?", "characters": "你食咗飯未呀？", "words": [["你", "nei5", "you", "you"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)", "Have"], ["飯", "faan6", "rice, a meal"], ["未", "mei6", "yet?", "yet"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Not yet, I'm hungry.", "characters": "未呀，我肚餓。", "words": [["未", "mei6", "not yet", "Not yet"], ["呀", "aa3", "(softens a sentence)"], ["我", "ngo5", "I", "I'm"], ["肚餓", "tou5 ngo6", "hungry", "hungry"]],
+          "wrong": [["拜拜！", "baai1 baai3"], ["十蚊。", "sap6 man1"], ["洗手間喺邊度呀？", "sai2 sau2 gaan1 hai2 bin1 dou6 aa3"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "You see a snack at a market and want to know the price.",
+      "lines": [
+        { "speaker": "Seller", "english": "Good morning!", "characters": "早晨！", "words": [["早晨", "zou2 san4", "good morning", "Good morning"]] },
+        { "speaker": "You", "english": "How much is this one?", "characters": "呢個幾多錢呀？", "words": [["呢個", "ni1 go3", "this one", "this one"], ["幾多", "gei2 do1", "how much", "How much"], ["錢", "cin2", "money"], ["呀", "aa3", "(softens a question)"]],
+          "wrong": [["我唔明。", "ngo5 m4 ming4"], ["拜拜！", "baai1 baai3"], ["洗手間喺邊度呀？", "sai2 sau2 gaan1 hai2 bin1 dou6 aa3"]] },
+        { "speaker": "Seller", "english": "Ten dollars.", "characters": "十蚊。", "words": [["十", "sap6", "ten", "Ten"], ["蚊", "man1", "dollars", "dollars"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "It's your birthday and your friend hands you a present.",
+      "lines": [
+        { "speaker": "Friend", "english": "Happy birthday!", "characters": "生日快樂！", "words": [["生日", "saang1 jat6", "birthday", "birthday"], ["快樂", "faai3 lok6", "happy", "Happy"]] },
+        { "speaker": "You", "english": "Thank you!", "characters": "多謝！", "words": [["多謝", "do1 ze6", "thank you (for a gift)", "Thank you"]],
+          "wrong": [["唔該！", "m4 goi1"], ["對唔住！", "deoi3 m4 zyu6"], ["早晨！", "zou2 san4"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "You loved your meal, and the waiter asks about it.",
+      "lines": [
+        { "speaker": "Waiter", "english": "Was it tasty?", "characters": "好唔好食呀？", "words": [["好唔好食", "hou2 m4 hou2 sik6", "tasty or not?", "tasty"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Very tasty!", "characters": "好好食！", "words": [["好", "hou2", "very", "Very"], ["好食", "hou2 sik6", "tasty", "tasty"]],
+          "wrong": [["早晨！", "zou2 san4"], ["而家五點。", "ji4 gaa1 ng5 dim2"], ["洗手間喺邊度呀？", "sai2 sau2 gaan1 hai2 bin1 dou6 aa3"]] }
+      ],
+      "verified": false
+    },
+
+    {
+      "chapter": "The basics",
+      "setting": "Someone stops you in the street, and you can't follow them.",
+      "lines": [
+        { "speaker": "Stranger", "english": "Do you speak Cantonese?", "characters": "你識唔識講廣東話呀？", "words": [["你", "nei5", "you", "you"], ["識唔識", "sik1 m4 sik1", "know how to?", "Do"], ["講", "gong2", "speak", "speak"], ["廣東話", "gwong2 dung1 waa2", "Cantonese", "Cantonese"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Sorry, I don't understand.", "characters": "對唔住，我唔明。", "words": [["對唔住", "deoi3 m4 zyu6", "sorry", "Sorry"], ["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["明", "ming4", "understand", "understand"]],
+          "blank": 2, "wrong": [["好", "hou2"], ["食", "sik6"], ["三", "saam1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "You sit down in a café and the waiter comes over.",
+      "lines": [
+        { "speaker": "Waiter", "english": "Hello!", "characters": "你好！", "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]] },
+        { "speaker": "You", "english": "I'd like a cup of tea.", "characters": "我想要一杯茶。", "words": [["我", "ngo5", "I", "I'd"], ["想要", "soeng2 jiu3", "would like", "like"], ["一", "jat1", "one", "a"], ["杯", "bui1", "cup", "cup"], ["茶", "caa4", "tea", "tea"]],
+          "blank": 4, "wrong": [["飯", "faan6"], ["點心", "dim2 sam1"], ["洗手間", "sai2 sau2 gaan1"]] },
+        { "speaker": "Waiter", "english": "Sure!", "characters": "好呀！", "words": [["好", "hou2", "good, OK", "Sure"], ["呀", "aa3", "(softens a sentence)"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "You've finished eating and want to pay.",
+      "lines": [
+        { "speaker": "Waiter", "english": "Was it tasty?", "characters": "好唔好食呀？", "words": [["好唔好食", "hou2 m4 hou2 sik6", "tasty or not?", "tasty"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Very tasty! The bill, please.", "characters": "好好食！唔該埋單。", "words": [["好", "hou2", "very", "Very"], ["好食", "hou2 sik6", "tasty", "tasty"], ["唔該", "m4 goi1", "please", "please"], ["埋單", "maai4 daan1", "the bill", "The bill"]],
+          "blank": 3, "wrong": [["早晨", "zou2 san4"], ["你好", "nei5 hou2"], ["洗手間", "sai2 sau2 gaan1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "You're buying egg tarts at a bakery.",
+      "lines": [
+        { "speaker": "Baker", "english": "How many do you want?", "characters": "你要幾多個呀？", "words": [["你", "nei5", "you", "you"], ["要", "jiu3", "want", "want"], ["幾多", "gei2 do1", "how many", "How many"], ["個", "go3", "(counting word)"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I want three.", "characters": "我要三個。", "words": [["我", "ngo5", "I", "I"], ["要", "jiu3", "want", "want"], ["三", "saam1", "three", "three"], ["個", "go3", "(counting word)"]],
+          "blank": 2, "wrong": [["四", "sei3"], ["五", "ng5"], ["十", "sap6"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "Your friend forgot their watch.",
+      "lines": [
+        { "speaker": "Friend", "english": "What time is it now?", "characters": "而家幾點呀？", "words": [["而家", "ji4 gaa1", "now", "now"], ["幾點", "gei2 dim2", "what time", "What time"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "It's five o'clock now.", "characters": "而家五點。", "words": [["而家", "ji4 gaa1", "now", "now"], ["五", "ng5", "five", "five"], ["點", "dim2", "o'clock", "o'clock"]],
+          "blank": 1, "wrong": [["一", "jat1"], ["三", "saam1"], ["十", "sap6"]] },
+        { "speaker": "Friend", "english": "Thank you!", "characters": "唔該！", "words": [["唔該", "m4 goi1", "thank you (for help)", "Thank you"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "The basics",
+      "setting": "A neighbour helped carry your shopping and is leaving.",
+      "lines": [
+        { "speaker": "Neighbour", "english": "Bye-bye!", "characters": "拜拜！", "words": [["拜拜", "baai1 baai3", "bye-bye", "Bye-bye"]] },
+        { "speaker": "You", "english": "Thank you for helping me!", "characters": "多謝你幫我！", "words": [["多謝", "do1 ze6", "thank you", "Thank you"], ["你", "nei5", "you"], ["幫", "bong1", "help", "helping"], ["我", "ngo5", "me", "me"]],
+          "blank": 2, "wrong": [["食", "sik6"], ["講", "gong2"], ["見", "gin3"]] }
+      ],
       "verified": false
     }
   ],

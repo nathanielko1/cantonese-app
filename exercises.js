@@ -2,8 +2,12 @@
 //
 // An exercise is { type, item }, where item is the phrase or sentence it practises.
 // Matching has { type, items } instead, because it practises several at once.
+// For conversations, item is the whole dialogue.
 
 const MAX_QUIZ_QUESTIONS = 10;
+const CHAPTER_QUIZ_QUESTIONS = 15;
+const REPLIES_PER_CHAPTER_QUIZ = 4;
+const GAPS_PER_CHAPTER_QUIZ = 4;
 const CHOICES = 4;
 const PAIRS = 4;
 const SENTENCES_PER_LESSON = 2;
@@ -54,6 +58,31 @@ function buildQuiz(lesson, canListen) {
   if (canListen) exercises = exercises.concat(phrases.map((item, i) => ({ type: typeAt(i + 1), item })));
 
   return shuffle(exercises.slice(0, MAX_QUIZ_QUESTIONS));
+}
+
+// Conversations, plus listening and reading from every lesson in the chapter.
+function buildChapterQuiz(chapter, canListen) {
+  const dialogues = shuffle(chapter.dialogues).map((item) => ({
+    type: item.blank === undefined ? "reply" : "gap",
+    item,
+  }));
+  const conversations = [
+    ...dialogues.filter(({ type }) => type === "reply").slice(0, REPLIES_PER_CHAPTER_QUIZ),
+    ...dialogues.filter(({ type }) => type === "gap").slice(0, GAPS_PER_CHAPTER_QUIZ),
+  ];
+
+  // Take one phrase from each lesson in turn, so none is left out.
+  const piles = chapter.lessons.map((lesson) => shuffle(lesson.phrases));
+  const longest = Math.max(...piles.map((pile) => pile.length));
+  const phrases = [];
+  for (let i = 0; i < longest; i++) {
+    for (const pile of piles) if (pile[i]) phrases.push(pile[i]);
+  }
+  const others = phrases
+    .slice(0, CHAPTER_QUIZ_QUESTIONS - conversations.length)
+    .map((item, i) => ({ type: canListen && i % 2 === 0 ? "listen" : "read", item }));
+
+  return shuffle([...conversations, ...others]);
 }
 
 // The right answer plus wrong ones, from this lesson first and then from others.
@@ -140,6 +169,35 @@ function addEnglishPrompt(item, { area, hints }) {
 
 function addMeaningChoices(item, { area, ready, lesson }) {
   return addChoices(area, pickChoices(item, lesson, "english"), item, (choice) => choice.english, ready);
+}
+
+// ---------- Conversations ----------
+
+// One line of a dialogue. The people you talk to are on the left, and you're on the right.
+function dialogueLine(line, ...content) {
+  const node = element("div", line.speaker === "You" ? "line you" : "line");
+  node.append(element("small", "speaker", line.speaker), ...content);
+  return node;
+}
+
+// Shows the dialogue up to your turn. yourTurn is what goes in your line.
+// Returns a function that reveals the whole conversation with its English.
+function addDialogue({ setting, lines, asked }, yourTurn, { area, say }) {
+  const dialogue = element("div", "dialogue");
+  const before = lines.slice(0, asked);
+  const playButton = (line) => button("link", "Play", () => play(line.characters));
+  dialogue.append(
+    ...before.map((line) => dialogueLine(line, cantonese(line, true), playButton(line))),
+    dialogueLine(lines[asked], ...yourTurn)
+  );
+  area.append(element("p", "setting", setting), dialogue);
+  if (before.length > 0) say(before[before.length - 1]);
+
+  return () => {
+    dialogue.replaceChildren(
+      ...lines.map((line) => dialogueLine(line, tappableCantonese(line), tappableEnglish(line), playButton(line)))
+    );
+  };
 }
 
 // ---------- The exercise types ----------
@@ -247,6 +305,38 @@ const EXERCISE_TYPES = {
         record.disabled = true;
         for (const node of picker.buttons) node.disabled = true;
         return picker.getChosen() === "Sounded close";
+      };
+    },
+  },
+
+  reply: {
+    instruction: "What do you say back?",
+    show({ item }, tools) {
+      const reveal = addDialogue(item, [element("span", "your-turn", "?")], tools);
+      const mark = addCantoneseChoices(shuffle([item, ...item.wrong]), item, tools);
+      return () => {
+        reveal();
+        return mark();
+      };
+    },
+  },
+
+  gap: {
+    instruction: "Complete your reply",
+    show({ item }, tools) {
+      const missing = item.words[item.blank];
+      const sentence = element("div", "sentence");
+      for (const word of item.words) {
+        const node = element("span", word === missing ? "word gap" : "word");
+        if (word === missing) node.setAttribute("aria-label", "missing word");
+        else node.append(cantonese(word, true));
+        sentence.append(node);
+      }
+      const reveal = addDialogue(item, [element("p", "", `Say “${item.english}”`), sentence], tools);
+      const mark = addCantoneseChoices(shuffle([missing, ...item.wrong]), missing, tools);
+      return () => {
+        reveal();
+        return mark();
       };
     },
   },

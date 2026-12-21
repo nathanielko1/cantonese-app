@@ -1,11 +1,14 @@
 // The screens, saved progress, and the player that runs a lesson or quiz.
 
 const PASS_PERCENT = 80;
+const UNVERIFIED = "Not yet checked by a Cantonese speaker";
 const SCORES_KEY = "cantonese-progress"; // { Greetings: 90 }, the best quiz scores
 const LEARNED_KEY = "cantonese-learned"; // ["Greetings"], the lessons finished at least once
 const UNFINISHED_KEY = "cantonese-unfinished"; // lessons and quizzes you're partway through
 
-let lessons = []; // [{ name: "Greetings", phrases: [...], sentences: [...] }, ...] in path order
+let lessons = []; // [{ id: "Greetings", name: "Greetings", phrases: [...], sentences: [...] }, ...]
+let chapters = []; // [{ id: "chapter The basics", name: "The basics", lessons: [...], dialogues: [...] }, ...]
+let path = []; // every step in order: a chapter's lessons, then the chapter itself for its quiz
 let bestScores = {};
 let learned = [];
 let unfinished = {}; // { "lesson Greetings": {...}, "quiz Greetings": {...} }
@@ -85,10 +88,15 @@ function saveProgress() {
   }
 }
 
-// Remember where you are in the current run. Phrases are saved by their characters.
+// What an item is saved as. Conversations go by their setting, since their lines can repeat.
+function itemKey(item) {
+  return item.setting ?? item.characters;
+}
+
+// Remember where you are in the current run.
 function saveRun() {
-  const names = (items) => items.map((item) => item.characters);
-  unfinished[`${run.kind} ${run.lesson.name}`] = {
+  const names = (items) => items.map(itemKey);
+  unfinished[`${run.kind} ${run.lesson.id}`] = {
     queue: run.queue.map(({ type, item, items, attempted }) => ({
       type,
       attempted: Boolean(attempted),
@@ -105,12 +113,13 @@ function saveRun() {
 
 // Rebuild a saved run. Returns null if there isn't one, or if its phrases have since changed.
 function loadRun(kind, lesson) {
-  const saved = unfinished[`${kind} ${lesson.name}`];
+  const saved = unfinished[`${kind} ${lesson.id}`];
   if (!saved) return null;
 
-  const find = (characters) => {
-    const item = [...lesson.phrases, ...lesson.sentences].find((other) => other.characters === characters);
-    if (!item) throw new Error(`${characters} is no longer in this lesson`);
+  const everything = [...lesson.phrases, ...lesson.sentences, ...(lesson.dialogues ?? [])];
+  const find = (key) => {
+    const item = everything.find((other) => itemKey(other) === key);
+    if (!item) throw new Error(`${key} is no longer in this lesson`);
     return item;
   };
   try {
@@ -128,55 +137,78 @@ function loadRun(kind, lesson) {
 }
 
 function isLearned(lesson) {
-  return learned.includes(lesson.name) || bestScores[lesson.name] !== undefined;
+  return learned.includes(lesson.name) || bestScores[lesson.id] !== undefined;
 }
 
 function isPassed(lesson) {
-  return bestScores[lesson.name] >= PASS_PERCENT;
+  return bestScores[lesson.id] >= PASS_PERCENT;
 }
 
-function isUnlocked(position) {
-  // A lesson you've already passed stays open, even if a new one is added before it.
-  return position === 0 || isPassed(lessons[position - 1]) || isPassed(lessons[position]);
+// A step is a lesson, or a chapter (for the quiz at its end).
+function isUnlocked(step) {
+  if (isPassed(step)) return true; // stays open, even if a new lesson is added before it
+  if (step.isChapter) return step.lessons.every(isPassed);
+  const position = path.indexOf(step);
+  return position === 0 || isPassed(path[position - 1]);
+}
+
+function quizName(step) {
+  return step.isChapter ? `Chapter ${chapters.indexOf(step) + 1} quiz` : `${step.name} quiz`;
 }
 
 // ---------- Home ----------
 
-function lessonStatus(lesson, position) {
-  const best = bestScores[lesson.name];
-  const started = loadRun("lesson", lesson);
-  if (isUnlocked(position) && started) {
-    return `In progress. ${started.finished} of ${started.finished + started.queue.length} done`;
-  }
-  if (!isUnlocked(position)) return `Locked. Score ${PASS_PERCENT}% in the ${lessons[position - 1].name} quiz to open`;
-  if (isPassed(lesson)) return `Passed. Best score ${best}%`;
+function howToUnlock(step) {
+  if (step.isChapter) return `Pass all ${step.lessons.length} lessons to open`;
+  return `Score ${PASS_PERCENT}% in the ${quizName(path[path.indexOf(step) - 1])} to open`;
+}
+
+function stepStatus(step) {
+  if (!isUnlocked(step)) return `Locked. ${howToUnlock(step)}`;
+
+  const started = loadRun(step.isChapter ? "quiz" : "lesson", step);
+  if (started) return `In progress. ${started.finished} of ${started.finished + started.queue.length} done`;
+
+  const best = bestScores[step.id];
+  if (isPassed(step)) return `Passed. Best score ${best}%`;
   if (best !== undefined) return `Best score ${best}%. You need ${PASS_PERCENT}%`;
-  if (isLearned(lesson)) return "Lesson done. Now pass the quiz";
-  return `${lesson.phrases.length} new phrases`;
+  if (step.isChapter) return step.dialogues.length > 0 ? "Use what you've learned in conversations" : "Test the whole chapter";
+  if (isLearned(step)) return "Lesson done. Now pass the quiz";
+  return `${step.phrases.length} new phrases`;
+}
+
+function stepRow(step, label) {
+  const text = element("span");
+  text.append(
+    element("strong", "", step.isChapter ? "Chapter quiz" : step.name),
+    element("small", "", stepStatus(step))
+  );
+
+  const badge = element("span", "badge", isPassed(step) ? "✓" : label);
+  badge.setAttribute("aria-hidden", "true");
+
+  const open = button("lesson", badge, () => (step.isChapter ? startQuiz(step) : startLesson(step)));
+  open.append(text);
+  open.disabled = !isUnlocked(step);
+
+  const row = element("li", isPassed(step) ? "passed" : "");
+  row.append(open);
+  if (!step.isChapter && isUnlocked(step) && isLearned(step)) {
+    const verb = loadRun("quiz", step) ? "Continue" : "Take";
+    const quiz = button("secondary quiz-button", `${verb} the quiz`, () => startQuiz(step));
+    quiz.setAttribute("aria-label", `${verb} the ${quizName(step)}`);
+    row.append(quiz);
+  }
+  return row;
 }
 
 function showHome() {
-  $("lessons").replaceChildren(
-    ...lessons.map((lesson, position) => {
-      const text = element("span");
-      text.append(element("strong", "", lesson.name), element("small", "", lessonStatus(lesson, position)));
-
-      const badge = element("span", "badge", isPassed(lesson) ? "✓" : String(position + 1));
-      badge.setAttribute("aria-hidden", "true");
-
-      const open = button("lesson", badge, () => startLesson(lesson));
-      open.append(text);
-      open.disabled = !isUnlocked(position);
-
-      const row = element("li", isPassed(lesson) ? "passed" : "");
-      row.append(open);
-      if (isUnlocked(position) && isLearned(lesson)) {
-        const verb = loadRun("quiz", lesson) ? "Continue" : "Take";
-        const quiz = button("secondary quiz-button", `${verb} the quiz`, () => startQuiz(lesson));
-        quiz.setAttribute("aria-label", `${verb} the ${lesson.name} quiz`);
-        row.append(quiz);
-      }
-      return row;
+  $("chapters").replaceChildren(
+    ...chapters.flatMap((chapter, i) => {
+      const steps = path.filter((step) => step === chapter || chapter.lessons.includes(step));
+      const list = element("ol", "lessons");
+      list.append(...steps.map((step, j) => stepRow(step, step.isChapter ? "★" : String(j + 1))));
+      return [element("h2", "", `Chapter ${i + 1}: ${chapter.name}`), list];
     })
   );
 
@@ -188,7 +220,6 @@ function showHome() {
   $("reset").hidden = !lessons.some(isLearned) && Object.keys(unfinished).length === 0;
   showScreen("home");
 }
-
 $("reset").addEventListener("click", () => {
   askToConfirm(
     {
@@ -222,8 +253,10 @@ function startLesson(lesson) {
   startRun("lesson", lesson, loadRun("lesson", lesson) ?? newRun(buildLesson(lesson, isLearned(lesson))));
 }
 
+// `lesson` can also be a chapter.
 function startQuiz(lesson) {
-  startRun("quiz", lesson, loadRun("quiz", lesson) ?? newRun(buildQuiz(lesson, hasCantoneseAudio())));
+  const build = lesson.isChapter ? buildChapterQuiz : buildQuiz;
+  startRun("quiz", lesson, loadRun("quiz", lesson) ?? newRun(build(lesson, hasCantoneseAudio())));
 }
 
 function newRun(exercises) {
@@ -238,7 +271,7 @@ function newRun(exercises) {
 
 function startRun(kind, lesson, progress) {
   run = { kind, lesson, canListen: true, isQuiet: false, ...progress };
-  $("context").textContent = kind === "quiz" ? `${lesson.name} quiz` : lesson.name;
+  $("context").textContent = kind === "quiz" ? quizName(lesson) : lesson.name;
   if (!hasCantoneseAudio()) {
     stopListening();
     $("context").textContent += ". No Cantonese voice found, so there are no listening questions.";
@@ -352,18 +385,28 @@ function checkAnswer() {
   $("bottom-bar").className = isRight ? "right" : selfRated ? "" : "wrong";
   $("feedback").replaceChildren(
     element("strong", "", verdict),
-    exercise.items ? pairDetails(exercise.items) : answerDetails(exercise.item),
+    feedbackDetails(exercise),
     ...(exercise.type === "new" ? wordNotes(exercise.item) : [])
   );
   $("action").textContent = "Continue";
   $("action").focus({ preventScroll: true });
 }
 
+function feedbackDetails({ item, items }) {
+  if (items) return pairDetails(items);
+  // The conversation itself now shows the answer, so scroll up to it rather than repeating it.
+  if (item.lines) {
+    window.scrollTo(0, 0);
+    return item.verified === false ? element("small", "unverified", UNVERIFIED) : "";
+  }
+  return answerDetails(item);
+}
+
 // The right answer: characters, Jyutping, English and a way to hear it.
 function answerDetails(item) {
   const text = element("div");
   text.append(tappableCantonese(item), tappableEnglish(item));
-  if (item.verified === false) text.append(element("small", "", "Not yet checked by a Cantonese speaker"));
+  if (item.verified === false) text.append(element("small", "unverified", UNVERIFIED));
   const details = element("div", "answer");
   details.append(text, button("secondary", "Play", () => play(item.characters)));
   return details;
@@ -387,33 +430,36 @@ $("leave").addEventListener("click", showHome);
 function finishRun() {
   const { kind, lesson, firstTry, scored, missed } = run;
   const percent = Math.round((firstTry / scored) * 100);
-  delete unfinished[`${kind} ${lesson.name}`];
+  delete unfinished[`${kind} ${lesson.id}`];
 
   let isSuccess = true;
   let title = "Lesson complete";
   let text = `First-try accuracy: ${firstTry} of ${scored} right the first time.`;
   let main = ["Take the quiz", () => startQuiz(lesson)];
-  let again = ["Practise this lesson again", () => startLesson(lesson)];
+  const again = ["Practise this lesson again", () => startLesson(lesson)];
 
   if (kind === "lesson") {
     if (!learned.includes(lesson.name)) learned.push(lesson.name);
   } else {
-    const position = lessons.indexOf(lesson);
-    const next = lessons[position + 1];
-    const nextWasLocked = next && !isUnlocked(position + 1);
+    const next = path[path.indexOf(lesson) + 1];
+    const nextWasLocked = next && !isUnlocked(next);
     const passed = percent >= PASS_PERCENT;
 
     // Keep the best score, so a worse retry never locks a lesson again.
-    bestScores[lesson.name] = Math.max(percent, bestScores[lesson.name] ?? 0);
+    bestScores[lesson.id] = Math.max(percent, bestScores[lesson.id] ?? 0);
 
     isSuccess = passed;
-    title = passed ? "Quiz passed" : "Not there yet";
+    title = passed ? (lesson.isChapter ? "Chapter complete" : "Quiz passed") : "Not there yet";
     text = `You got ${firstTry} of ${scored} right the first time. `;
     if (!passed) text += `You need ${PASS_PERCENT}% to pass.`;
-    else if (!next) text += "That's the last lesson for now.";
-    else if (nextWasLocked) text += `${next.name} is now open.`;
+    else if (!next) text += "That's everything for now.";
+    else if (nextWasLocked && isUnlocked(next)) text += `${next.isChapter ? `The ${quizName(next)}` : next.name} is now open.`;
 
-    if (passed && next) main = [`Start ${next.name}`, () => startLesson(next)];
+    if (passed && next && isUnlocked(next)) {
+      main = next.isChapter
+        ? ["Take the chapter quiz", () => startQuiz(next)]
+        : [`Start ${next.name}`, () => startLesson(next)];
+    }
     else main = ["Try the quiz again", () => startQuiz(lesson)];
   }
 
@@ -424,6 +470,7 @@ function finishRun() {
   $("result-text").textContent = text;
   [$("result-main").textContent, $("result-main").onclick] = main;
   [$("result-again").textContent, $("result-again").onclick] = again;
+  $("result-again").hidden = Boolean(lesson.isChapter);
 
   $("missed").hidden = missed.length === 0;
   $("missed-list").replaceChildren(
@@ -446,7 +493,7 @@ function groupIntoLessons({ phrases, sentences = [] }) {
   const byName = new Map();
   for (const phrase of phrases) {
     const name = phrase.category;
-    if (!byName.has(name)) byName.set(name, { name, phrases: [], sentences: [] });
+    if (!byName.has(name)) byName.set(name, { id: name, name, phrases: [], sentences: [] });
     byName.get(name).phrases.push(readItem(phrase));
   }
   for (const sentence of sentences) {
@@ -455,6 +502,44 @@ function groupIntoLessons({ phrases, sentences = [] }) {
     else console.warn("No lesson has this sentence's category", sentence);
   }
   return [...byName.values()];
+}
+
+// Lessons that aren't in any chapter go in one at the end, which has no quiz.
+function groupIntoChapters({ chapters: listed = [], dialogues = [] }) {
+  const toChapter = ({ name, lessons: names }) => {
+    const members = names.map((lessonName) => {
+      const lesson = lessons.find((other) => other.name === lessonName);
+      if (!lesson) throw new Error(`Chapter "${name}" lists "${lessonName}", which has no phrases`);
+      return lesson;
+    });
+    return {
+      id: `chapter ${name}`,
+      name,
+      isChapter: true,
+      hasQuiz: true,
+      lessons: members,
+      phrases: members.flatMap((lesson) => lesson.phrases),
+      sentences: members.flatMap((lesson) => lesson.sentences),
+      dialogues: dialogues.filter((dialogue) => dialogue.chapter === name).map(readDialogue),
+    };
+  };
+
+  const result = listed.map(toChapter);
+  const others = lessons.filter((lesson) => !result.some((chapter) => chapter.lessons.includes(lesson)));
+  if (others.length > 0) {
+    const names = others.map((lesson) => lesson.name);
+    result.push({ ...toChapter({ name: "More lessons", lessons: names }), hasQuiz: false });
+  }
+  return result;
+}
+
+// The line you have to answer is the one with wrong choices. The question is about that line,
+// so the dialogue borrows its characters, English and so on.
+function readDialogue({ setting, lines, verified }) {
+  const asked = lines.findIndex((line) => line.wrong);
+  if (asked < 0) throw new Error(`No line has wrong choices in "${setting}"`);
+  const readLines = lines.map(readItem);
+  return { ...readLines[asked], setting, verified, lines: readLines, asked };
 }
 
 // phrases.json keeps words short, as ["characters", "jyutping", "meaning", "matching English"].
@@ -475,6 +560,8 @@ async function start() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     lessons = groupIntoLessons(data);
+    chapters = groupIntoChapters(data);
+    path = chapters.flatMap((chapter) => (chapter.hasQuiz ? [...chapter.lessons, chapter] : chapter.lessons));
     notes = data.notes ?? {};
     if (lessons.length === 0) throw new Error("phrases.json has no phrases");
   } catch (error) {

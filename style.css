@@ -73,11 +73,11 @@ button:disabled { cursor: default; }
 
 /* Home: the lesson path */
 #intro { margin: 0.5rem 0 1.5rem; color: var(--muted); }
-#lessons { margin: 0 0 2rem; padding: 0; list-style: none; }
-#lessons li { position: relative; padding-bottom: 1.25rem; }
+.lessons { margin: 0 0 2rem; padding: 0; list-style: none; }
+.lessons li { position: relative; padding-bottom: 1.25rem; }
 
 /* The line joining one lesson to the next */
-#lessons li:not(:last-child)::before {
+.lessons li:not(:last-child)::before {
   content: "";
   position: absolute;
   top: 3rem;
@@ -86,7 +86,7 @@ button:disabled { cursor: default; }
   border-left: 4px solid var(--line);
 }
 
-#lessons li.passed::before { border-color: var(--green); }
+.lessons li.passed::before { border-color: var(--green); }
 
 .lesson {
   position: relative;
@@ -200,7 +200,7 @@ progress::-moz-progress-bar { background: var(--green); }
 .word small { display: block; max-width: 7rem; color: var(--muted); line-height: 1.2; }
 .gap { min-width: 4rem; border-bottom: 3px solid var(--ink); }
 .gap.filled { border-color: var(--green); }
-.sentence + .options { grid-template-columns: 1fr 1fr; }
+.sentence + .options, .dialogue + .options { grid-template-columns: 1fr 1fr; }
 
 .answer-tiles, .tiles { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem; }
 .answer-tiles { min-height: 9.25rem; margin-bottom: 1rem; padding: 0.5rem 0; border-block: 2px solid var(--line); }
@@ -259,7 +259,7 @@ progress::-moz-progress-bar { background: var(--green); }
 .answer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .answer .characters { font-size: 1.5rem; }
 .answer .jyutping { font-size: 1rem; }
-.answer small { color: var(--muted); }
+.unverified { display: block; color: var(--muted); }
 .answer button { flex: none; width: auto; min-height: 2.75rem; }
 /* Result */
 #score { margin: 0.5rem 0 0; font-size: 3.5rem; font-weight: 700; line-height: 1.2; color: var(--green); }
@@ -295,6 +295,7 @@ dialog form { display: grid; gap: 0.75rem; }
 .word-button[aria-expanded="true"] { background: var(--tint); }
 .tappable { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.35rem 0.6rem; }
 .tappable .jyutping { white-space: nowrap; }
+.unit { display: inline-flex; align-items: flex-start; }
 .prompt .tappable { justify-content: center; }
 .prompt .word-button { text-align: center; }
 .tip { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--muted); }
@@ -316,3 +317,31 @@ dialog form { display: grid; gap: 0.75rem; }
 #word-help p.note { margin-top: 0.5rem; }
 #word-help .characters { font-size: 1.75rem; }
 #word-help .jyutping { font-size: 1.1rem; }
+
+/* Conversations */
+.setting { margin: 0 0 0.75rem; }
+.dialogue { display: grid; gap: 0.6rem; }
+
+.line {
+  justify-self: start;
+  max-width: 88%;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem 1rem 1rem 0.2rem;
+  background: var(--card);
+}
+
+.line.you {
+  justify-self: end;
+  border-color: var(--green);
+  border-radius: 1rem 1rem 0.2rem 1rem;
+  background: var(--tint);
+}
+
+.line p { margin: 0 0 0.4rem; }
+.line .characters { font-size: 1.5rem; }
+.line .jyutping { font-size: 1rem; }
+.line .link { min-height: 2rem; }
+.line > .link { display: block; }
+.speaker { display: block; color: var(--muted); }
+.your-turn { display: block; min-width: 4rem; font-size: 1.75rem; font-weight: 700; text-align: center; color: var(--green); }

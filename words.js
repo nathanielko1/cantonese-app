@@ -62,14 +62,18 @@ function wordButton(content, word) {
 // Cantonese with Jyutping under each word. Punctuation stays as plain text.
 function tappableCantonese(item) {
   const node = element("div", "tappable");
-  let rest = item.characters;
-  for (const word of item.words) {
-    const start = rest.indexOf(word.characters);
-    if (start > 0) node.append(element("span", "characters", rest.slice(0, start)));
-    node.append(wordButton(cantonese(word, true), word));
-    rest = rest.slice(start + word.characters.length);
-  }
-  if (rest) node.append(element("span", "characters", rest));
+  let end = 0;
+  item.words.forEach((word, i) => {
+    end = item.characters.indexOf(word.characters, end) + word.characters.length;
+    const next = item.words[i + 1];
+    const nextStart = next ? item.characters.indexOf(next.characters, end) : item.characters.length;
+
+    // Keep any punctuation attached to the word before it.
+    const unit = element("span", "unit");
+    unit.append(wordButton(cantonese(word, true), word));
+    if (nextStart > end) unit.append(element("span", "characters", item.characters.slice(end, nextStart)));
+    node.append(unit);
+  });
   return node;
 }
 
