@@ -235,6 +235,11 @@ progress::-moz-progress-bar { background: var(--green); }
 .pairs .cantonese { flex: none; }
 .pairs .cantonese span { display: inline; margin-right: 0.4rem; font-size: 1rem; }
 
+/* Speaking */
+.recording { background: var(--red); border-color: var(--red); }
+.voices { display: flex; gap: 0.6rem; margin-bottom: 0.6rem; }
+.primary:disabled { opacity: 0.6; }
+
 /* Check and Continue stay within reach at the bottom of the screen */
 #bottom-bar {
   position: sticky;
@@ -248,7 +253,7 @@ progress::-moz-progress-bar { background: var(--green); }
 #bottom-bar.wrong { background: var(--red-tint); border-top: 2px solid var(--red); }
 #bottom-bar.right strong { color: var(--green); }
 #bottom-bar.wrong strong { color: var(--red); }
-#action:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
+#action:disabled { opacity: 1; background: transparent; border-color: var(--line); color: var(--muted); }
 #feedback:not(:empty) { margin-bottom: 0.75rem; }
 
 .answer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }

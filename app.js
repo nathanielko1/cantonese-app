@@ -31,7 +31,7 @@ function shuffle(items) {
 }
 
 function showScreen(id) {
-  stopAudio();
+  resetAudio();
   for (const section of document.querySelectorAll("section")) section.hidden = section.id !== id;
   showMessage("");
   window.scrollTo(0, 0);
@@ -202,7 +202,7 @@ function showExercise() {
   const exercise = run.queue[0];
   const type = EXERCISE_TYPES[exercise.type];
 
-  stopAudio();
+  resetAudio();
   showMessage("");
   $("progress").max = run.finished + run.queue.length;
   $("progress").value = run.finished;
@@ -211,8 +211,8 @@ function showExercise() {
   $("bottom-bar").className = "";
   $("action").textContent = "Check";
   $("action").disabled = true;
-  $("skip").hidden = exercise.type !== "listen";
-  $("skip").textContent = "I can't listen now";
+  $("skip").hidden = !type.skip;
+  $("skip").textContent = type.skip ?? "";
 
   $("area").replaceChildren();
   markAnswer = type.show(exercise, {
@@ -229,8 +229,11 @@ function showExercise() {
 }
 
 $("skip").addEventListener("click", () => {
-  stopListening();
-  showExercise();
+  if (run.queue[0].type === "listen") stopListening();
+  else run.queue = run.queue.filter((exercise) => exercise.type !== "speak");
+
+  if (run.queue.length > 0) showExercise();
+  else finishRun();
 });
 
 $("action").addEventListener("click", () => {
@@ -240,11 +243,13 @@ $("action").addEventListener("click", () => {
 
 function checkAnswer() {
   const exercise = run.queue[0];
+  const { selfRated } = EXERCISE_TYPES[exercise.type];
   const isRight = markAnswer();
   markAnswer = null;
 
-  if (!exercise.attempted) {
-    exercise.attempted = true;
+  const isFirstTry = !exercise.attempted;
+  exercise.attempted = true;
+  if (isFirstTry && !selfRated) {
     run.scored++;
     if (isRight) run.firstTry++;
     else {
@@ -257,9 +262,11 @@ function checkAnswer() {
 
   showMessage("");
   $("skip").hidden = true;
-  $("bottom-bar").className = isRight ? "right" : "wrong";
+  let verdict = isRight ? "Correct" : "Not quite. This one will come back.";
+  if (selfRated) verdict = isRight ? "Nice work" : "Keep at it. This one will come back.";
+  $("bottom-bar").className = isRight ? "right" : selfRated ? "" : "wrong";
   $("feedback").replaceChildren(
-    element("strong", "", isRight ? "Correct" : "Not quite. This one will come back."),
+    element("strong", "", verdict),
     exercise.items ? pairDetails(exercise.items) : answerDetails(exercise.item)
   );
   $("action").textContent = "Continue";

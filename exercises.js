@@ -8,6 +8,7 @@ const CHOICES = 4;
 const PAIRS = 4;
 const SENTENCES_PER_LESSON = 2;
 const EXTRA_TILES = 2;
+const SPEAKING_PER_LESSON = 2;
 
 // ---------- Choosing the exercises ----------
 
@@ -34,8 +35,11 @@ function buildLesson(lesson, alreadyLearned) {
 
   // Fill in the blank comes first, because it shows what the other words mean.
   const sentences = shuffle(lesson.sentences).slice(0, SENTENCES_PER_LESSON);
+  const speaking = shuffle(lesson.phrases).slice(0, SPEAKING_PER_LESSON);
   for (const item of sentences) exercises.push({ type: "fill", item });
+  for (const item of speaking.slice(0, 1)) exercises.push({ type: "speak", item });
   for (const item of sentences) exercises.push({ type: "build", item });
+  for (const item of speaking.slice(1)) exercises.push({ type: "speak", item });
 
   return exercises;
 }
@@ -84,8 +88,8 @@ function button(className, content, onClick) {
   return node;
 }
 
-// A list where you pick one. Returns a function that marks it and says if you were right.
-function addChoices(area, choices, rightChoice, makeContent, ready) {
+// A list where you pick one.
+function addPicker(area, choices, makeContent, ready) {
   let chosen = null;
   const buttons = choices.map((choice) => {
     const node = button("option", makeContent(choice), () => {
@@ -100,9 +104,15 @@ function addChoices(area, choices, rightChoice, makeContent, ready) {
   const group = element("div", "options");
   group.append(...buttons);
   area.append(group);
+  return { buttons, getChosen: () => chosen };
+}
 
+// A picker with one right answer. Returns a function that marks it and says if you were right.
+function addChoices(area, choices, rightChoice, makeContent, ready) {
+  const picker = addPicker(area, choices, makeContent, ready);
   return () => {
-    buttons.forEach((node, i) => {
+    const chosen = picker.getChosen();
+    picker.buttons.forEach((node, i) => {
       node.disabled = true;
       if (choices[i] === rightChoice) node.classList.add("right");
       else if (choices[i] === chosen) node.classList.add("wrong");
@@ -119,6 +129,8 @@ function addMeaningChoices(item, { area, ready, lesson }) {
 //
 // show() draws the exercise and returns a function that marks the answer (true if right).
 // It calls ready(true) once there's an answer to check.
+// skip is the label of a button that skips every exercise of that type.
+// selfRated types don't count towards your accuracy.
 
 const EXERCISE_TYPES = {
   new: {
@@ -138,6 +150,7 @@ const EXERCISE_TYPES = {
 
   listen: {
     instruction: "What do you hear?",
+    skip: "I can't listen now",
     show({ item }, tools) {
       tools.area.append(button("primary", "Play audio", () => play(item.characters)));
       play(item.characters);
@@ -161,6 +174,64 @@ const EXERCISE_TYPES = {
       area.append(element("p", "prompt-english", item.english));
       const choices = pickChoices(item, lesson, "characters");
       return addChoices(area, choices, item, (choice) => cantonese(choice, true), ready);
+    },
+  },
+
+  speak: {
+    instruction: "Say it out loud",
+    skip: "I can't speak now",
+    selfRated: true,
+    show({ item }, { area, ready, canListen }) {
+      const prompt = element("div", "prompt");
+      prompt.append(cantonese(item, true), element("p", "", item.english));
+
+      let isRecording = false;
+      let picker = null;
+      const review = element("div"); // appears once there's a recording
+
+      const voices = element("div", "voices"); // the app's voice, with yours beside it
+      const appVoice = button("secondary", "Play app voice", () => play(item.characters));
+      voices.append(appVoice);
+      const record = button("primary", "Record", () => {
+        if (isRecording) {
+          stopRecording();
+          return;
+        }
+        record.disabled = true; // until the browser has the microphone
+        startRecording(onStart, onStop).finally(() => {
+          record.disabled = false;
+        });
+      });
+
+      function onStart() {
+        isRecording = true;
+        record.textContent = "Stop recording";
+        record.classList.add("recording");
+        appVoice.disabled = true;
+        voices.replaceChildren(appVoice);
+        review.replaceChildren();
+        picker = null;
+        ready(false);
+      }
+
+      function onStop(recording) {
+        isRecording = false;
+        record.textContent = "Record again";
+        record.classList.remove("recording");
+        appVoice.disabled = false;
+        voices.append(button("secondary", "Play my voice", () => playRecording(recording)));
+        review.append(element("h2", "", "Compare the two. How did you do?"));
+        picker = addPicker(review, ["Sounded close", "Needs more practice"], (choice) => choice, ready);
+      }
+
+      area.append(prompt, voices, record, review);
+      if (canListen) play(item.characters);
+
+      return () => {
+        record.disabled = true;
+        for (const node of picker.buttons) node.disabled = true;
+        return picker.getChosen() === "Sounded close";
+      };
     },
   },
 

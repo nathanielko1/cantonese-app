@@ -1,4 +1,4 @@
-// Playing Cantonese with the browser's own voice.
+// Playing Cantonese with the browser's own voice, and recording yours.
 
 const synth = window.speechSynthesis;
 if (synth) synth.getVoices(); // browsers load voices late, so ask early
@@ -6,6 +6,8 @@ if (synth) synth.getVoices(); // browsers load voices late, so ask early
 const NO_VOICE =
   "This browser has no Cantonese (zh-HK) voice. On Windows, try Microsoft Edge. " +
   "On a phone, add a Cantonese (Hong Kong) voice in its text-to-speech settings.";
+
+let player = null; // plays back your recording
 
 // Only accept Hong Kong Cantonese. Other Chinese voices would speak Mandarin.
 function findCantoneseVoice(voices) {
@@ -21,6 +23,11 @@ function hasCantoneseAudio() {
 
 function stopAudio() {
   if (synth) synth.cancel();
+  if (player) {
+    player.pause();
+    URL.revokeObjectURL(player.src);
+    player = null;
+  }
 }
 
 function play(text) {
@@ -42,4 +49,79 @@ function play(text) {
     showMessage("The audio didn't play. Check your internet connection and try again.");
   };
   synth.speak(speech);
+}
+
+// ---------- Recording ----------
+//
+// Recordings only exist in this page's memory. They're never saved or sent anywhere.
+
+const MAX_RECORDING_MS = 10000;
+let recorder = null;
+let recordingId = 0; // goes up when a recording is started or abandoned
+
+// Calls onStart when the microphone is live, then onStop with the recording.
+async function startRecording(onStart, onStop) {
+  const id = ++recordingId;
+  stopAudio();
+  showMessage("");
+
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (id !== recordingId) {
+      // You moved on while the browser was asking for permission.
+      turnOffMicrophone(stream);
+      return;
+    }
+
+    const current = new MediaRecorder(stream);
+    const chunks = [];
+    const timer = setTimeout(stopRecording, MAX_RECORDING_MS);
+    current.ondataavailable = (event) => chunks.push(event.data);
+    current.onstop = () => {
+      clearTimeout(timer);
+      turnOffMicrophone(stream);
+      if (id === recordingId) onStop(new Blob(chunks, { type: current.mimeType }));
+    };
+    current.start();
+    recorder = current;
+    onStart();
+  } catch (error) {
+    console.warn("Couldn't record", error);
+    if (stream) turnOffMicrophone(stream);
+    if (id === recordingId) showMessage(recordingProblem(error));
+  }
+}
+
+function turnOffMicrophone(stream) {
+  for (const track of stream.getTracks()) track.stop();
+}
+
+function recordingProblem(error) {
+  if (error.name === "NotAllowedError") {
+    return "The microphone is blocked. Allow it in your browser's site settings, or skip speaking for now.";
+  }
+  if (error.name === "NotFoundError") return "No microphone was found. Connect one, or skip speaking for now.";
+  return "This browser couldn't record. You can skip speaking for now.";
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === "recording") recorder.stop();
+}
+
+// Stop everything and throw away any recording in progress.
+function resetAudio() {
+  recordingId++;
+  stopRecording();
+  stopAudio();
+}
+
+function playRecording(recording) {
+  stopAudio();
+  showMessage("");
+  player = new Audio(URL.createObjectURL(recording));
+  player.play().catch((error) => {
+    // AbortError just means something else was played before this started.
+    if (error.name !== "AbortError") showMessage("Your recording didn't play. Try recording it again.");
+  });
 }
