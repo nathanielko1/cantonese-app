@@ -34,6 +34,7 @@ function shuffle(items) {
 
 function showScreen(id) {
   resetAudio();
+  hideWordHelp();
   for (const section of document.querySelectorAll("section")) section.hidden = section.id !== id;
   showMessage("");
   window.scrollTo(0, 0);
@@ -267,6 +268,7 @@ function showExercise() {
   const type = EXERCISE_TYPES[exercise.type];
 
   resetAudio();
+  hideWordHelp();
   showMessage("");
   showProgress();
   $("instruction").textContent = type.instruction;
@@ -281,9 +283,8 @@ function showExercise() {
   markAnswer = type.show(exercise, {
     area: $("area"),
     lesson: run.lesson,
-    say: (item) => {
-      if (run.canListen) play(item.characters);
-    },
+    hints: run.kind === "lesson",
+    say,
     ready: (isReady) => {
       $("action").disabled = !isReady;
     },
@@ -291,6 +292,11 @@ function showExercise() {
 
   window.scrollTo(0, 0);
   $("instruction").focus({ preventScroll: true });
+}
+
+// Pronounce something automatically, unless you've said you can't listen.
+function say(item) {
+  if (run.canListen) play(item.characters);
 }
 
 $("skip").addEventListener("click", () => {
@@ -346,7 +352,8 @@ function checkAnswer() {
   $("bottom-bar").className = isRight ? "right" : selfRated ? "" : "wrong";
   $("feedback").replaceChildren(
     element("strong", "", verdict),
-    exercise.items ? pairDetails(exercise.items) : answerDetails(exercise.item)
+    exercise.items ? pairDetails(exercise.items) : answerDetails(exercise.item),
+    ...(exercise.type === "new" ? wordNotes(exercise.item) : [])
   );
   $("action").textContent = "Continue";
   $("action").focus({ preventScroll: true });
@@ -355,7 +362,7 @@ function checkAnswer() {
 // The right answer: characters, Jyutping, English and a way to hear it.
 function answerDetails(item) {
   const text = element("div");
-  text.append(cantonese(item, true), element("div", "", item.english));
+  text.append(tappableCantonese(item), tappableEnglish(item));
   if (item.verified === false) text.append(element("small", "", "Not yet checked by a Cantonese speaker"));
   const details = element("div", "answer");
   details.append(text, button("secondary", "Play", () => play(item.characters)));
@@ -382,6 +389,7 @@ function finishRun() {
   const percent = Math.round((firstTry / scored) * 100);
   delete unfinished[`${kind} ${lesson.name}`];
 
+  let isSuccess = true;
   let title = "Lesson complete";
   let text = `First-try accuracy: ${firstTry} of ${scored} right the first time.`;
   let main = ["Take the quiz", () => startQuiz(lesson)];
@@ -398,6 +406,7 @@ function finishRun() {
     // Keep the best score, so a worse retry never locks a lesson again.
     bestScores[lesson.name] = Math.max(percent, bestScores[lesson.name] ?? 0);
 
+    isSuccess = passed;
     title = passed ? "Quiz passed" : "Not there yet";
     text = `You got ${firstTry} of ${scored} right the first time. `;
     if (!passed) text += `You need ${PASS_PERCENT}% to pass.`;
@@ -425,6 +434,7 @@ function finishRun() {
     })
   );
   showScreen("result");
+  if (isSuccess && !run.isQuiet) playCompleteSound();
 }
 
 $("result-home").addEventListener("click", showHome);
@@ -437,33 +447,35 @@ function groupIntoLessons({ phrases, sentences = [] }) {
   for (const phrase of phrases) {
     const name = phrase.category;
     if (!byName.has(name)) byName.set(name, { name, phrases: [], sentences: [] });
-    byName.get(name).phrases.push(phrase);
+    byName.get(name).phrases.push(readItem(phrase));
   }
   for (const sentence of sentences) {
     const lesson = byName.get(sentence.category);
-    if (lesson) lesson.sentences.push(readSentence(sentence));
+    if (lesson) lesson.sentences.push(readItem(sentence));
     else console.warn("No lesson has this sentence's category", sentence);
   }
   return [...byName.values()];
 }
 
-// phrases.json keeps words short, as ["characters", "jyutping", "meaning"].
-function readSentence(sentence) {
-  const toWord = ([characters, jyutping, meaning]) => ({ characters, jyutping, meaning });
-  const words = sentence.words.map(toWord);
+// phrases.json keeps words short, as ["characters", "jyutping", "meaning", "matching English"].
+function readItem(item) {
+  const toWord = ([characters, jyutping, meaning, english]) => ({ characters, jyutping, meaning, english });
+  // A phrase with no words listed counts as a single word.
+  const words = (item.words ?? [[item.characters, item.jyutping, item.english, item.english]]).map(toWord);
   return {
-    ...sentence,
+    ...item,
     words,
-    wrong: sentence.wrong.map(toWord),
-    jyutping: words.map((word) => word.jyutping).join(" "),
+    wrong: (item.wrong ?? []).map(toWord),
+    jyutping: item.jyutping ?? words.map((word) => word.jyutping).join(" "),
   };
 }
-
 async function start() {
   try {
     const response = await fetch("phrases.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    lessons = groupIntoLessons(await response.json());
+    const data = await response.json();
+    lessons = groupIntoLessons(data);
+    notes = data.notes ?? {};
     if (lessons.length === 0) throw new Error("phrases.json has no phrases");
   } catch (error) {
     console.error(error);

@@ -1,28 +1,35 @@
 {
   "phrases": [
-    { "english": "Hello", "characters": "你好", "jyutping": "nei5 hou2", "category": "Greetings" },
-    { "english": "Good morning", "characters": "早晨", "jyutping": "zou2 san4", "category": "Greetings" },
-    { "english": "Bye-bye", "characters": "拜拜", "jyutping": "baai1 baai3", "category": "Greetings" },
-    { "english": "Thank you / please (for help or service)", "characters": "唔該", "jyutping": "m4 goi1", "category": "Greetings" },
-    { "english": "Thank you (for a gift or compliment)", "characters": "多謝", "jyutping": "do1 ze6", "category": "Greetings" },
-    { "english": "Sorry", "characters": "對唔住", "jyutping": "deoi3 m4 zyu6", "category": "Greetings" },
-    { "english": "I don't understand", "characters": "我唔明", "jyutping": "ngo5 m4 ming4", "category": "Greetings" },
+    { "english": "Hello", "characters": "你好", "jyutping": "nei5 hou2", "category": "Greetings", "verified": false,
+      "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]] },
+    { "english": "Good morning", "characters": "早晨", "jyutping": "zou2 san4", "category": "Greetings", "verified": false },
+    { "english": "Bye-bye", "characters": "拜拜", "jyutping": "baai1 baai3", "category": "Greetings", "verified": false },
+    { "english": "Thank you / please (for help or service)", "characters": "唔該", "jyutping": "m4 goi1", "category": "Greetings", "verified": false },
+    { "english": "Thank you (for a gift or compliment)", "characters": "多謝", "jyutping": "do1 ze6", "category": "Greetings", "verified": false },
+    { "english": "Sorry", "characters": "對唔住", "jyutping": "deoi3 m4 zyu6", "category": "Greetings", "verified": false },
+    { "english": "I don't understand", "characters": "我唔明", "jyutping": "ngo5 m4 ming4", "category": "Greetings", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["明", "ming4", "understand", "understand"]] },
 
-    { "english": "One", "characters": "一", "jyutping": "jat1", "category": "Numbers" },
-    { "english": "Two", "characters": "二", "jyutping": "ji6", "category": "Numbers" },
-    { "english": "Three", "characters": "三", "jyutping": "saam1", "category": "Numbers" },
-    { "english": "Four", "characters": "四", "jyutping": "sei3", "category": "Numbers" },
-    { "english": "Five", "characters": "五", "jyutping": "ng5", "category": "Numbers" },
-    { "english": "Ten", "characters": "十", "jyutping": "sap6", "category": "Numbers" },
-    { "english": "How much is it?", "characters": "幾多錢呀？", "jyutping": "gei2 do1 cin2 aa3", "category": "Numbers" },
+    { "english": "One", "characters": "一", "jyutping": "jat1", "category": "Numbers", "verified": false },
+    { "english": "Two", "characters": "二", "jyutping": "ji6", "category": "Numbers", "verified": false },
+    { "english": "Three", "characters": "三", "jyutping": "saam1", "category": "Numbers", "verified": false },
+    { "english": "Four", "characters": "四", "jyutping": "sei3", "category": "Numbers", "verified": false },
+    { "english": "Five", "characters": "五", "jyutping": "ng5", "category": "Numbers", "verified": false },
+    { "english": "Ten", "characters": "十", "jyutping": "sap6", "category": "Numbers", "verified": false },
+    { "english": "How much is it?", "characters": "幾多錢呀？", "jyutping": "gei2 do1 cin2 aa3", "category": "Numbers", "verified": false,
+      "words": [["幾多", "gei2 do1", "how much", "How much"], ["錢", "cin2", "money"], ["呀", "aa3", "(softens a question)"]] },
 
-    { "english": "Tea", "characters": "茶", "jyutping": "caa4", "category": "Food" },
-    { "english": "Cooked rice", "characters": "飯", "jyutping": "faan6", "category": "Food" },
-    { "english": "Dim sum", "characters": "點心", "jyutping": "dim2 sam1", "category": "Food" },
-    { "english": "I'm hungry", "characters": "我肚餓", "jyutping": "ngo5 tou5 ngo6", "category": "Food" },
-    { "english": "Very tasty", "characters": "好好食", "jyutping": "hou2 hou2 sik6", "category": "Food" },
-    { "english": "The bill, please", "characters": "唔該埋單", "jyutping": "m4 goi1 maai4 daan1", "category": "Food" },
-    { "english": "Where is the toilet?", "characters": "洗手間喺邊度呀？", "jyutping": "sai2 sau2 gaan1 hai2 bin1 dou6 aa3", "category": "Food" }
+    { "english": "Tea", "characters": "茶", "jyutping": "caa4", "category": "Food", "verified": false },
+    { "english": "Cooked rice", "characters": "飯", "jyutping": "faan6", "category": "Food", "verified": false },
+    { "english": "Dim sum", "characters": "點心", "jyutping": "dim2 sam1", "category": "Food", "verified": false },
+    { "english": "I'm hungry", "characters": "我肚餓", "jyutping": "ngo5 tou5 ngo6", "category": "Food", "verified": false,
+      "words": [["我", "ngo5", "I", "I'm"], ["肚餓", "tou5 ngo6", "hungry", "hungry"]] },
+    { "english": "Very tasty", "characters": "好好食", "jyutping": "hou2 hou2 sik6", "category": "Food", "verified": false,
+      "words": [["好", "hou2", "very", "Very"], ["好食", "hou2 sik6", "tasty", "tasty"]] },
+    { "english": "The bill, please", "characters": "唔該埋單", "jyutping": "m4 goi1 maai4 daan1", "category": "Food", "verified": false,
+      "words": [["唔該", "m4 goi1", "please", "please"], ["埋單", "maai4 daan1", "the bill", "The bill"]] },
+    { "english": "Where is the toilet?", "characters": "洗手間喺邊度呀？", "jyutping": "sai2 sau2 gaan1 hai2 bin1 dou6 aa3", "category": "Food", "verified": false,
+      "words": [["洗手間", "sai2 sau2 gaan1", "toilet", "the toilet"], ["喺", "hai2", "is at", "is"], ["邊度", "bin1 dou6", "where", "Where"], ["呀", "aa3", "(softens a question)"]] }
   ],
 
   "sentences": [
@@ -30,7 +37,7 @@
       "category": "Greetings",
       "english": "Sorry, I don't understand.",
       "characters": "對唔住，我唔明。",
-      "words": [["對唔住", "deoi3 m4 zyu6", "sorry"], ["我", "ngo5", "I"], ["唔", "m4", "not"], ["明", "ming4", "understand"]],
+      "words": [["對唔住", "deoi3 m4 zyu6", "sorry", "Sorry"], ["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["明", "ming4", "understand", "understand"]],
       "blank": 0,
       "wrong": [["早晨", "zou2 san4"], ["拜拜", "baai1 baai3"], ["你好", "nei5 hou2"]],
       "verified": false
@@ -39,7 +46,7 @@
       "category": "Greetings",
       "english": "Thank you for helping me.",
       "characters": "多謝你幫我。",
-      "words": [["多謝", "do1 ze6", "thank you"], ["你", "nei5", "you"], ["幫", "bong1", "help"], ["我", "ngo5", "me"]],
+      "words": [["多謝", "do1 ze6", "thank you", "Thank you"], ["你", "nei5", "you"], ["幫", "bong1", "help", "helping"], ["我", "ngo5", "me", "me"]],
       "blank": 0,
       "wrong": [["對唔住", "deoi3 m4 zyu6"], ["拜拜", "baai1 baai3"], ["早晨", "zou2 san4"]],
       "verified": false
@@ -48,7 +55,7 @@
       "category": "Greetings",
       "english": "Bye-bye, see you tomorrow.",
       "characters": "拜拜，聽日見。",
-      "words": [["拜拜", "baai1 baai3", "bye-bye"], ["聽日", "ting1 jat6", "tomorrow"], ["見", "gin3", "see"]],
+      "words": [["拜拜", "baai1 baai3", "bye-bye", "Bye-bye"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["見", "gin3", "see", "see you"]],
       "blank": 0,
       "wrong": [["早晨", "zou2 san4"], ["對唔住", "deoi3 m4 zyu6"], ["唔該", "m4 goi1"]],
       "verified": false
@@ -57,7 +64,7 @@
       "category": "Greetings",
       "english": "Excuse me, do you speak English?",
       "characters": "唔該，你識唔識講英文呀？",
-      "words": [["唔該", "m4 goi1", "excuse me"], ["你", "nei5", "you"], ["識唔識", "sik1 m4 sik1", "know how to?"], ["講", "gong2", "speak"], ["英文", "jing1 man2", "English"], ["呀", "aa3", "(softens a question)"]],
+      "words": [["唔該", "m4 goi1", "excuse me", "Excuse me"], ["你", "nei5", "you", "you"], ["識唔識", "sik1 m4 sik1", "know how to?", "do"], ["講", "gong2", "speak", "speak"], ["英文", "jing1 man2", "English", "English"], ["呀", "aa3", "(softens a question)"]],
       "blank": 0,
       "wrong": [["拜拜", "baai1 baai3"], ["多謝", "do1 ze6"], ["早晨", "zou2 san4"]],
       "verified": false
@@ -67,7 +74,7 @@
       "category": "Numbers",
       "english": "This one is ten dollars.",
       "characters": "呢個十蚊。",
-      "words": [["呢個", "ni1 go3", "this one"], ["十", "sap6", "ten"], ["蚊", "man1", "dollars"]],
+      "words": [["呢個", "ni1 go3", "this one", "This one"], ["十", "sap6", "ten", "ten"], ["蚊", "man1", "dollars", "dollars"]],
       "blank": 1,
       "wrong": [["三", "saam1"], ["四", "sei3"], ["五", "ng5"]],
       "verified": false
@@ -76,7 +83,7 @@
       "category": "Numbers",
       "english": "I want three.",
       "characters": "我要三個。",
-      "words": [["我", "ngo5", "I"], ["要", "jiu3", "want"], ["三", "saam1", "three"], ["個", "go3", "(counting word)"]],
+      "words": [["我", "ngo5", "I", "I"], ["要", "jiu3", "want", "want"], ["三", "saam1", "three", "three"], ["個", "go3", "(counting word)"]],
       "blank": 2,
       "wrong": [["四", "sei3"], ["五", "ng5"], ["十", "sap6"]],
       "verified": false
@@ -85,7 +92,7 @@
       "category": "Numbers",
       "english": "It's five o'clock now.",
       "characters": "而家五點。",
-      "words": [["而家", "ji4 gaa1", "now"], ["五", "ng5", "five"], ["點", "dim2", "o'clock"]],
+      "words": [["而家", "ji4 gaa1", "now", "now"], ["五", "ng5", "five", "five"], ["點", "dim2", "o'clock", "o'clock"]],
       "blank": 1,
       "wrong": [["一", "jat1"], ["三", "saam1"], ["十", "sap6"]],
       "verified": false
@@ -94,7 +101,7 @@
       "category": "Numbers",
       "english": "How much is this one?",
       "characters": "呢個幾多錢呀？",
-      "words": [["呢個", "ni1 go3", "this one"], ["幾多", "gei2 do1", "how much"], ["錢", "cin2", "money"], ["呀", "aa3", "(softens a question)"]],
+      "words": [["呢個", "ni1 go3", "this one", "this one"], ["幾多", "gei2 do1", "how much", "How much"], ["錢", "cin2", "money"], ["呀", "aa3", "(softens a question)"]],
       "blank": 1,
       "wrong": [["五", "ng5"], ["二", "ji6"], ["十", "sap6"]],
       "verified": false
@@ -104,7 +111,7 @@
       "category": "Food",
       "english": "I'd like a cup of tea.",
       "characters": "我想要一杯茶。",
-      "words": [["我", "ngo5", "I"], ["想要", "soeng2 jiu3", "would like"], ["一", "jat1", "one"], ["杯", "bui1", "cup"], ["茶", "caa4", "tea"]],
+      "words": [["我", "ngo5", "I", "I'd"], ["想要", "soeng2 jiu3", "would like", "like"], ["一", "jat1", "one", "a"], ["杯", "bui1", "cup", "cup"], ["茶", "caa4", "tea", "tea"]],
       "blank": 4,
       "wrong": [["飯", "faan6"], ["點心", "dim2 sam1"], ["洗手間", "sai2 sau2 gaan1"]],
       "verified": false
@@ -113,7 +120,7 @@
       "category": "Food",
       "english": "The dim sum is very tasty.",
       "characters": "啲點心好好食。",
-      "words": [["啲", "di1", "the (some)"], ["點心", "dim2 sam1", "dim sum"], ["好", "hou2", "very"], ["好食", "hou2 sik6", "tasty"]],
+      "words": [["啲", "di1", "the (some)", "The"], ["點心", "dim2 sam1", "dim sum", "dim sum"], ["好", "hou2", "very", "very"], ["好食", "hou2 sik6", "tasty", "tasty"]],
       "blank": 1,
       "wrong": [["茶", "caa4"], ["飯", "faan6"], ["洗手間", "sai2 sau2 gaan1"]],
       "verified": false
@@ -122,7 +129,7 @@
       "category": "Food",
       "english": "I want to eat dim sum.",
       "characters": "我想食點心。",
-      "words": [["我", "ngo5", "I"], ["想", "soeng2", "want to"], ["食", "sik6", "eat"], ["點心", "dim2 sam1", "dim sum"]],
+      "words": [["我", "ngo5", "I", "I"], ["想", "soeng2", "want to", "want to"], ["食", "sik6", "eat", "eat"], ["點心", "dim2 sam1", "dim sum", "dim sum"]],
       "blank": 3,
       "wrong": [["飯", "faan6"], ["茶", "caa4"], ["埋單", "maai4 daan1"]],
       "verified": false
@@ -131,10 +138,23 @@
       "category": "Food",
       "english": "Have you eaten yet?",
       "characters": "你食咗飯未呀？",
-      "words": [["你", "nei5", "you"], ["食", "sik6", "eat"], ["咗", "zo2", "(done)"], ["飯", "faan6", "rice, a meal"], ["未", "mei6", "yet?"], ["呀", "aa3", "(softens a question)"]],
+      "words": [["你", "nei5", "you", "you"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)", "Have"], ["飯", "faan6", "rice, a meal"], ["未", "mei6", "yet?", "yet"], ["呀", "aa3", "(softens a question)"]],
       "blank": 3,
       "wrong": [["茶", "caa4"], ["洗手間", "sai2 sau2 gaan1"], ["埋單", "maai4 daan1"]],
       "verified": false
     }
-  ]
+  ],
+
+  "notes": {
+    "唔": "唔 (m4) means “not”. Put it before a word to make it negative. 明 (ming4) means “understand”, so 唔明 (m4 ming4) means “don't understand”.",
+    "唔該": "Learn 唔該 as one word. It starts with 唔 (“not”), but it isn't negative here.",
+    "對唔住": "Learn 對唔住 as one word. It has 唔 (“not”) in the middle, but it just means “sorry”.",
+    "識唔識": "識 (sik1) means “know how to”. Repeating it with 唔 (“not”) in the middle asks “do you know how, or not?”. Many yes/no questions work this way.",
+    "呀": "呀 (aa3) goes at the end of a question to make it sound softer. English has no word for it.",
+    "個": "個 (go3) is a counting word. Cantonese puts one after a number when you count things.",
+    "咗": "咗 (zo2) goes after an action to show it's done. 食 (sik6) is “eat”, and 食咗 (sik6 zo2) is “have eaten”.",
+    "肚餓": "肚餓 is literally “stomach hungry”. You don't need a word for “am” here.",
+    "好食": "好 (hou2) means “good” and 食 (sik6) means “eat”, so 好食 is “good to eat”. Another 好 in front means “very”.",
+    "邊度": "邊度 (bin1 dou6) means “where”. It goes where the answer would go, so the question is literally “toilet is at where?”."
+  }
 }

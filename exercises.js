@@ -127,6 +127,17 @@ function addCantoneseChoices(choices, rightChoice, { area, ready, say }) {
   return addChoices(area, choices, rightChoice, (choice) => cantonese(choice, true), ready, say);
 }
 
+function addCantonesePrompt(item, { area, hints }) {
+  const prompt = element("div", "prompt");
+  prompt.append(hints ? tappableCantonese(item) : cantonese(item, true));
+  if (hints) prompt.append(element("p", "tip", "Tap a word for help"));
+  area.append(prompt);
+}
+
+function addEnglishPrompt(item, { area, hints }) {
+  area.append(hints ? tappableEnglish(item, "prompt-english") : element("div", "prompt-english", item.english));
+}
+
 function addMeaningChoices(item, { area, ready, lesson }) {
   return addChoices(area, pickChoices(item, lesson, "english"), item, (choice) => choice.english, ready);
 }
@@ -135,6 +146,7 @@ function addMeaningChoices(item, { area, ready, lesson }) {
 //
 // show() draws the exercise and returns a function that marks the answer (true if right).
 // It calls ready(true) once there's an answer to check.
+// hints is true if words in the question can be tapped for help. Quizzes don't allow it.
 // say(item) pronounces it automatically, unless you've chosen "I can't listen now".
 // skip is the label of a button that skips every exercise of that type.
 // selfRated types don't count towards your accuracy.
@@ -143,13 +155,11 @@ const EXERCISE_TYPES = {
   new: {
     instruction: "New word: what does this mean?",
     show({ item }, tools) {
-      const prompt = element("div", "prompt");
-      prompt.append(cantonese(item, true));
-
+      addCantonesePrompt(item, tools);
       const meaning = button("link", "Show me the meaning", () => {
         meaning.replaceWith(element("p", "", `It means “${item.english}”`));
       });
-      tools.area.append(prompt, button("secondary", "Play audio", () => play(item.characters)), meaning);
+      tools.area.append(button("secondary", "Play audio", () => play(item.characters)), meaning);
       tools.say(item);
       return addMeaningChoices(item, tools);
     },
@@ -168,9 +178,8 @@ const EXERCISE_TYPES = {
   read: {
     instruction: "What does this mean?",
     show({ item }, tools) {
-      const prompt = element("div", "prompt");
-      prompt.append(cantonese(item, false));
-      tools.area.append(prompt, button("secondary", "Play audio", () => play(item.characters)));
+      addCantonesePrompt(item, tools);
+      tools.area.append(button("secondary", "Play audio", () => play(item.characters)));
       return addMeaningChoices(item, tools);
     },
   },
@@ -178,7 +187,7 @@ const EXERCISE_TYPES = {
   pick: {
     instruction: "How do you say this in Cantonese?",
     show({ item }, tools) {
-      tools.area.append(element("p", "prompt-english", item.english));
+      addEnglishPrompt(item, tools);
       return addCantoneseChoices(pickChoices(item, tools.lesson, "characters"), item, tools);
     },
   },
@@ -187,9 +196,10 @@ const EXERCISE_TYPES = {
     instruction: "Say it out loud",
     skip: "I can't speak now",
     selfRated: true,
-    show({ item }, { area, ready, say }) {
-      const prompt = element("div", "prompt");
-      prompt.append(cantonese(item, true), element("p", "", item.english));
+    show({ item }, tools) {
+      const { area, ready } = tools;
+      addCantonesePrompt(item, tools);
+      area.append(element("p", "prompt", item.english));
 
       let isRecording = false;
       let picker = null;
@@ -230,8 +240,8 @@ const EXERCISE_TYPES = {
         picker = addPicker(review, ["Sounded close", "Needs more practice"], (choice) => choice, ready);
       }
 
-      area.append(prompt, voices, record, review);
-      say(item);
+      area.append(voices, record, review);
+      tools.say(item);
 
       return () => {
         record.disabled = true;
@@ -316,10 +326,12 @@ const EXERCISE_TYPES = {
           continue;
         }
         const node = element("span", "word");
-        node.append(cantonese(word, true), element("small", "", word.meaning));
+        node.append(tools.hints ? wordButton(cantonese(word, true), word) : cantonese(word, true));
+        node.append(element("small", "", word.meaning));
         sentence.append(node);
       }
-      tools.area.append(element("p", "prompt-english", item.english), sentence);
+      addEnglishPrompt(item, tools);
+      tools.area.append(sentence);
 
       const mark = addCantoneseChoices(shuffle([missing, ...item.wrong]), missing, tools);
       return () => {
@@ -333,7 +345,8 @@ const EXERCISE_TYPES = {
 
   build: {
     instruction: "Tap the words in order",
-    show({ item }, { area, ready, say }) {
+    show({ item }, tools) {
+      const { area, ready, say } = tools;
       const words = shuffle([...item.words, ...shuffle(item.wrong).slice(0, EXTRA_TILES)]);
       const picked = []; // words in the order they were tapped
       const answer = element("div", "answer-tiles");
@@ -367,7 +380,8 @@ const EXERCISE_TYPES = {
         ready(picked.length > 0);
       }
 
-      area.append(element("p", "prompt-english", item.english), answer, bank);
+      addEnglishPrompt(item, tools);
+      area.append(answer, bank);
       update();
 
       return () => {

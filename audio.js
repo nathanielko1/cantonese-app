@@ -55,13 +55,25 @@ function play(text) {
 
 let soundContext = null;
 
-// Made from plain tones, so there are no sound files to load.
-function playResultSound(isRight) {
+// Sounds are made from plain tones, so there are no files to load.
+// Returns false if this browser can't make them.
+function readySounds() {
   const Context = window.AudioContext || window.webkitAudioContext;
-  if (!Context) return;
+  if (!Context) return false;
   soundContext = soundContext || new Context();
   soundContext.resume(); // browsers pause sound until you've pressed something
+  return true;
+}
 
+// A short run up the scale that lands on a chord
+function playCompleteSound() {
+  if (!readySounds()) return;
+  [523, 659, 784].forEach((note, i) => playTone(note, i * 0.12, 0.22, "triangle"));
+  for (const note of [523, 659, 784, 1047]) playTone(note, 0.4, 1.1, "triangle");
+}
+
+function playResultSound(isRight) {
+  if (!readySounds()) return;
   if (isRight) {
     // A bright chime going up
     playTone(659, 0, 0.18, "sine");

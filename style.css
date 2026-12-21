@@ -282,3 +282,37 @@ dialog h2 { margin-top: 0; }
 dialog form { display: grid; gap: 0.75rem; }
 
 #home, #result { padding-bottom: 2rem; }
+
+/* Tappable words and their help bubble */
+.word-button {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--green);
+  background: none;
+  text-align: inherit;
+}
+
+.word-button[aria-expanded="true"] { background: var(--tint); }
+.tappable { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.35rem 0.6rem; }
+.tappable .jyutping { white-space: nowrap; }
+.prompt .tappable { justify-content: center; }
+.prompt .word-button { text-align: center; }
+.tip { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.note { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+
+#word-help {
+  position: fixed;
+  z-index: 1;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--green);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.2);
+}
+
+#word-help p { margin: 0.25rem 0 0; }
+#word-help p.note { margin-top: 0.5rem; }
+#word-help .characters { font-size: 1.75rem; }
+#word-help .jyutping { font-size: 1.1rem; }
