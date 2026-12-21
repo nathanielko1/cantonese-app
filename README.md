@@ -12,7 +12,10 @@ Opening `index.html` directly won't work, because browsers block pages opened th
 
 ## How it works
 
-Lessons are grouped into chapters. Chapter 1, The basics, has Greetings, Numbers and Food, then a chapter quiz. Only the first lesson is open to begin with.
+Lessons are grouped into chapters, and each chapter ends with a quiz. Only the first lesson is open to begin with.
+
+1. **The basics:** greetings, numbers and food
+2. **Real conversations:** I am and you are, meeting people, all the numbers, how are you, have and want and like, question words, and keeping a chat going
 
 ### Lessons
 
@@ -40,7 +43,7 @@ After a lesson there's a quiz of up to 10 listening and reading questions. Misse
 
 ### Chapter quizzes
 
-Pass every lesson in a chapter to open its quiz. It has up to 15 questions: listening and reading from the whole chapter, plus two kinds of conversation:
+Pass every lesson in a chapter to open its quiz. It has up to 15 questions, or 20 if the chapter has more than five lessons: listening and reading from the whole chapter, plus two kinds of conversation:
 
 - **What do you say back?** Someone speaks to you, and you pick the reply that fits.
 - **Complete your reply.** You see what you want to say in English, and pick the missing word.
@@ -128,7 +131,7 @@ The `category` is the lesson name. A new category makes a new lesson, which you 
 
 Give each one a different `setting`, and give one of your lines `wrong` choices, because that's the line you'll be asked about. On its own, `wrong` lists whole replies. Add a `blank` to that line to ask for a missing word instead. Each quiz uses up to four of each kind.
 
-**`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after you answer a "new word" question that includes it.
+**`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after the first "new word" question in each chapter that includes it.
 
 **Nothing here has been checked by a Cantonese speaker yet**, including the notes. The app says so when it shows an unverified answer. Change `verified` to `true` once someone has checked a phrase, sentence or conversation.
 

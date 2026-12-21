@@ -1,6 +1,7 @@
 {
   "chapters": [
-    { "name": "The basics", "lessons": ["Greetings", "Numbers", "Food"] }
+    { "name": "The basics", "lessons": ["Greetings", "Numbers", "Food"] },
+    { "name": "Real conversations", "lessons": ["I am, you are", "Meeting people", "Numbers to 99", "Bigger numbers", "How are you?", "Have, want and like", "Question words", "Keep the chat going"] }
   ],
 
   "phrases": [
@@ -33,7 +34,112 @@
     { "english": "The bill, please", "characters": "唔該埋單", "jyutping": "m4 goi1 maai4 daan1", "category": "Food", "verified": false,
       "words": [["唔該", "m4 goi1", "please", "please"], ["埋單", "maai4 daan1", "the bill", "The bill"]] },
     { "english": "Where is the toilet?", "characters": "洗手間喺邊度呀？", "jyutping": "sai2 sau2 gaan1 hai2 bin1 dou6 aa3", "category": "Food", "verified": false,
-      "words": [["洗手間", "sai2 sau2 gaan1", "toilet", "the toilet"], ["喺", "hai2", "is at", "is"], ["邊度", "bin1 dou6", "where", "Where"], ["呀", "aa3", "(softens a question)"]] }
+      "words": [["洗手間", "sai2 sau2 gaan1", "toilet", "the toilet"], ["喺", "hai2", "is at", "is"], ["邊度", "bin1 dou6", "where", "Where"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "I am", "characters": "我係", "jyutping": "ngo5 hai6", "category": "I am, you are", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["係", "hai6", "am, are, is", "am"]] },
+    { "english": "You are", "characters": "你係", "jyutping": "nei5 hai6", "category": "I am, you are", "verified": false,
+      "words": [["你", "nei5", "you", "You"], ["係", "hai6", "am, are, is", "are"]] },
+    { "english": "He or she is", "characters": "佢係", "jyutping": "keoi5 hai6", "category": "I am, you are", "verified": false,
+      "words": [["佢", "keoi5", "he, she", "He or she"], ["係", "hai6", "am, are, is", "is"]] },
+    { "english": "We are", "characters": "我哋係", "jyutping": "ngo5 dei6 hai6", "category": "I am, you are", "verified": false,
+      "words": [["我哋", "ngo5 dei6", "we", "We"], ["係", "hai6", "am, are, is", "are"]] },
+    { "english": "They are", "characters": "佢哋係", "jyutping": "keoi5 dei6 hai6", "category": "I am, you are", "verified": false,
+      "words": [["佢哋", "keoi5 dei6", "they", "They"], ["係", "hai6", "am, are, is", "are"]] },
+    { "english": "I am not", "characters": "我唔係", "jyutping": "ngo5 m4 hai6", "category": "I am, you are", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["唔係", "m4 hai6", "am not, are not, is not", "am not"]] },
+    { "english": "Are you a student?", "characters": "你係唔係學生呀？", "jyutping": "nei5 hai6 m4 hai6 hok6 saang1 aa3", "category": "I am, you are", "verified": false,
+      "words": [["你", "nei5", "you", "you"], ["係唔係", "hai6 m4 hai6", "are or aren't?", "Are"], ["學生", "hok6 saang1", "student", "student"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "What's your name?", "characters": "你叫咩名呀？", "jyutping": "nei5 giu3 me1 meng2 aa3", "category": "Meeting people", "verified": false,
+      "words": [["你", "nei5", "you", "your"], ["叫", "giu3", "be called"], ["咩", "me1", "what", "What's"], ["名", "meng2", "name", "name"], ["呀", "aa3", "(softens a question)"]] },
+    { "english": "My name is", "characters": "我叫", "jyutping": "ngo5 giu3", "category": "Meeting people", "verified": false,
+      "words": [["我", "ngo5", "I", "My"], ["叫", "giu3", "be called", "name is"]] },
+    { "english": "Nice to meet you", "characters": "好高興認識你", "jyutping": "hou2 gou1 hing3 jing6 sik1 nei5", "category": "Meeting people", "verified": false,
+      "words": [["好", "hou2", "very"], ["高興", "gou1 hing3", "happy", "Nice"], ["認識", "jing6 sik1", "get to know", "meet"], ["你", "nei5", "you", "you"]] },
+    { "english": "Where are you from?", "characters": "你係邊度人呀？", "jyutping": "nei5 hai6 bin1 dou6 jan4 aa3", "category": "Meeting people", "verified": false,
+      "words": [["你", "nei5", "you", "you"], ["係", "hai6", "are", "are"], ["邊度", "bin1 dou6", "where", "Where"], ["人", "jan4", "person"], ["呀", "aa3", "(softens a question)"]] },
+    { "english": "I'm from Hong Kong", "characters": "我係香港人", "jyutping": "ngo5 hai6 hoeng1 gong2 jan4", "category": "Meeting people", "verified": false,
+      "words": [["我", "ngo5", "I", "I'm"], ["係", "hai6", "am", "I'm"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"], ["人", "jan4", "person"]] },
+    { "english": "Friend", "characters": "朋友", "jyutping": "pang4 jau5", "category": "Meeting people", "verified": false },
+    { "english": "This is my friend", "characters": "呢個係我朋友", "jyutping": "ni1 go3 hai6 ngo5 pang4 jau5", "category": "Meeting people", "verified": false,
+      "words": [["呢個", "ni1 go3", "this one", "This"], ["係", "hai6", "is", "is"], ["我", "ngo5", "my", "my"], ["朋友", "pang4 jau5", "friend", "friend"]] },
+
+    { "english": "Zero", "characters": "零", "jyutping": "ling4", "category": "Numbers to 99", "verified": false },
+    { "english": "Six", "characters": "六", "jyutping": "luk6", "category": "Numbers to 99", "verified": false },
+    { "english": "Seven", "characters": "七", "jyutping": "cat1", "category": "Numbers to 99", "verified": false },
+    { "english": "Eight", "characters": "八", "jyutping": "baat3", "category": "Numbers to 99", "verified": false },
+    { "english": "Nine", "characters": "九", "jyutping": "gau2", "category": "Numbers to 99", "verified": false },
+    { "english": "Eleven", "characters": "十一", "jyutping": "sap6 jat1", "category": "Numbers to 99", "verified": false,
+      "words": [["十", "sap6", "ten", "Eleven"], ["一", "jat1", "one", "Eleven"]] },
+    { "english": "Twenty-five", "characters": "二十五", "jyutping": "ji6 sap6 ng5", "category": "Numbers to 99", "verified": false,
+      "words": [["二", "ji6", "two", "Twenty-five"], ["十", "sap6", "ten", "Twenty-five"], ["五", "ng5", "five", "Twenty-five"]] },
+
+    { "english": "Two (of something)", "characters": "兩", "jyutping": "loeng5", "category": "Bigger numbers", "verified": false },
+    { "english": "Fifty", "characters": "五十", "jyutping": "ng5 sap6", "category": "Bigger numbers", "verified": false,
+      "words": [["五", "ng5", "five", "Fifty"], ["十", "sap6", "ten", "Fifty"]] },
+    { "english": "Ninety-nine", "characters": "九十九", "jyutping": "gau2 sap6 gau2", "category": "Bigger numbers", "verified": false,
+      "words": [["九", "gau2", "nine", "Ninety-nine"], ["十", "sap6", "ten", "Ninety-nine"], ["九", "gau2", "nine", "Ninety-nine"]] },
+    { "english": "One hundred", "characters": "一百", "jyutping": "jat1 baak3", "category": "Bigger numbers", "verified": false,
+      "words": [["一", "jat1", "one", "One"], ["百", "baak3", "hundred", "hundred"]] },
+    { "english": "One hundred and one", "characters": "一百零一", "jyutping": "jat1 baak3 ling4 jat1", "category": "Bigger numbers", "verified": false,
+      "words": [["一", "jat1", "one", "One hundred"], ["百", "baak3", "hundred", "One hundred"], ["零", "ling4", "zero", "and"], ["一", "jat1", "one", "one"]] },
+    { "english": "One thousand", "characters": "一千", "jyutping": "jat1 cin1", "category": "Bigger numbers", "verified": false,
+      "words": [["一", "jat1", "one", "One"], ["千", "cin1", "thousand", "thousand"]] },
+    { "english": "Ten thousand", "characters": "一萬", "jyutping": "jat1 maan6", "category": "Bigger numbers", "verified": false,
+      "words": [["一", "jat1", "one", "Ten thousand"], ["萬", "maan6", "ten thousand", "Ten thousand"]] },
+
+    { "english": "Long time no see", "characters": "好耐冇見", "jyutping": "hou2 noi6 mou5 gin3", "category": "How are you?", "verified": false,
+      "words": [["好耐", "hou2 noi6", "a long time", "Long time"], ["冇", "mou5", "haven't", "no"], ["見", "gin3", "see", "see"]] },
+    { "english": "How have you been?", "characters": "你最近點呀？", "jyutping": "nei5 zeoi3 gan6 dim2 aa3", "category": "How are you?", "verified": false,
+      "words": [["你", "nei5", "you", "you"], ["最近", "zeoi3 gan6", "recently"], ["點", "dim2", "how", "How"], ["呀", "aa3", "(softens a question)"]] },
+    { "english": "Pretty good", "characters": "幾好", "jyutping": "gei2 hou2", "category": "How are you?", "verified": false,
+      "words": [["幾", "gei2", "quite", "Pretty"], ["好", "hou2", "good", "good"]] },
+    { "english": "And you?", "characters": "你呢？", "jyutping": "nei5 ne1", "category": "How are you?", "verified": false,
+      "words": [["你", "nei5", "you", "you"], ["呢", "ne1", "(asks it back)", "And"]] },
+    { "english": "I'm tired", "characters": "我好攰", "jyutping": "ngo5 hou2 gui6", "category": "How are you?", "verified": false,
+      "words": [["我", "ngo5", "I", "I'm"], ["好", "hou2", "very"], ["攰", "gui6", "tired", "tired"]] },
+    { "english": "It's OK, no worries", "characters": "唔緊要", "jyutping": "m4 gan2 jiu3", "category": "How are you?", "verified": false },
+    { "english": "Good night", "characters": "早唞", "jyutping": "zou2 tau2", "category": "How are you?", "verified": false },
+
+    { "english": "I have", "characters": "我有", "jyutping": "ngo5 jau5", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["有", "jau5", "have", "have"]] },
+    { "english": "I don't have", "characters": "我冇", "jyutping": "ngo5 mou5", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["冇", "mou5", "don't have", "don't have"]] },
+    { "english": "I like", "characters": "我鍾意", "jyutping": "ngo5 zung1 ji3", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["鍾意", "zung1 ji3", "like", "like"]] },
+    { "english": "I don't like", "characters": "我唔鍾意", "jyutping": "ngo5 m4 zung1 ji3", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["鍾意", "zung1 ji3", "like", "like"]] },
+    { "english": "I want to go", "characters": "我想去", "jyutping": "ngo5 soeng2 heoi3", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["想", "soeng2", "want to", "want to"], ["去", "heoi3", "go", "go"]] },
+    { "english": "I don't know", "characters": "我唔知", "jyutping": "ngo5 m4 zi1", "category": "Have, want and like", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["知", "zi1", "know", "know"]] },
+    { "english": "Do you have time?", "characters": "你有冇時間呀？", "jyutping": "nei5 jau5 mou5 si4 gaan3 aa3", "category": "Have, want and like", "verified": false,
+      "words": [["你", "nei5", "you", "you"], ["有冇", "jau5 mou5", "have or not?", "have"], ["時間", "si4 gaan3", "time", "time"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "What", "characters": "乜嘢", "jyutping": "mat1 je5", "category": "Question words", "verified": false },
+    { "english": "Who", "characters": "邊個", "jyutping": "bin1 go3", "category": "Question words", "verified": false },
+    { "english": "Where", "characters": "邊度", "jyutping": "bin1 dou6", "category": "Question words", "verified": false },
+    { "english": "When", "characters": "幾時", "jyutping": "gei2 si4", "category": "Question words", "verified": false },
+    { "english": "Why", "characters": "點解", "jyutping": "dim2 gaai2", "category": "Question words", "verified": false },
+    { "english": "How", "characters": "點樣", "jyutping": "dim2 joeng2", "category": "Question words", "verified": false },
+    { "english": "What is this?", "characters": "呢個係乜嘢呀？", "jyutping": "ni1 go3 hai6 mat1 je5 aa3", "category": "Question words", "verified": false,
+      "words": [["呢個", "ni1 go3", "this one", "this"], ["係", "hai6", "is", "is"], ["乜嘢", "mat1 je5", "what", "What"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "Please speak slower", "characters": "唔該講慢啲", "jyutping": "m4 goi1 gong2 maan6 di1", "category": "Keep the chat going", "verified": false,
+      "words": [["唔該", "m4 goi1", "please", "Please"], ["講", "gong2", "speak", "speak"], ["慢啲", "maan6 di1", "slower", "slower"]] },
+    { "english": "Please say it again", "characters": "唔該再講一次", "jyutping": "m4 goi1 zoi3 gong2 jat1 ci3", "category": "Keep the chat going", "verified": false,
+      "words": [["唔該", "m4 goi1", "please", "Please"], ["再", "zoi3", "again", "again"], ["講", "gong2", "say", "say"], ["一次", "jat1 ci3", "one time"]] },
+    { "english": "What does that mean?", "characters": "咩意思呀？", "jyutping": "me1 ji3 si1 aa3", "category": "Keep the chat going", "verified": false,
+      "words": [["咩", "me1", "what", "What"], ["意思", "ji3 si1", "meaning", "mean"], ["呀", "aa3", "(softens a question)"]] },
+    { "english": "How do you say this?", "characters": "呢個點講呀？", "jyutping": "ni1 go3 dim2 gong2 aa3", "category": "Keep the chat going", "verified": false,
+      "words": [["呢個", "ni1 go3", "this one", "this"], ["點", "dim2", "how", "How"], ["講", "gong2", "say", "say"], ["呀", "aa3", "(softens a question)"]] },
+    { "english": "I know a little Cantonese", "characters": "我識少少廣東話", "jyutping": "ngo5 sik1 siu2 siu2 gwong2 dung1 waa2", "category": "Keep the chat going", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["識", "sik1", "know how to", "know"], ["少少", "siu2 siu2", "a little", "a little"], ["廣東話", "gwong2 dung1 waa2", "Cantonese", "Cantonese"]] },
+    { "english": "I'm learning Cantonese", "characters": "我學緊廣東話", "jyutping": "ngo5 hok6 gan2 gwong2 dung1 waa2", "category": "Keep the chat going", "verified": false,
+      "words": [["我", "ngo5", "I", "I'm"], ["學", "hok6", "learn", "learning"], ["緊", "gan2", "(happening now)"], ["廣東話", "gwong2 dung1 waa2", "Cantonese", "Cantonese"]] },
+    { "english": "Wait a moment", "characters": "等陣", "jyutping": "dang2 zan6", "category": "Keep the chat going", "verified": false,
+      "words": [["等", "dang2", "wait", "Wait"], ["陣", "zan6", "a moment", "a moment"]] }
   ],
 
   "sentences": [
@@ -145,6 +251,223 @@
       "words": [["你", "nei5", "you", "you"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)", "Have"], ["飯", "faan6", "rice, a meal"], ["未", "mei6", "yet?", "yet"], ["呀", "aa3", "(softens a question)"]],
       "blank": 3,
       "wrong": [["茶", "caa4"], ["洗手間", "sai2 sau2 gaan1"], ["埋單", "maai4 daan1"]],
+      "verified": false
+    },
+
+    {
+      "category": "I am, you are",
+      "english": "I am a student.",
+      "characters": "我係學生。",
+      "words": [["我", "ngo5", "I", "I"], ["係", "hai6", "am", "am"], ["學生", "hok6 saang1", "student", "student"]],
+      "blank": 1,
+      "wrong": [["有", "jau5"], ["想", "soeng2"], ["食", "sik6"]],
+      "verified": false
+    },
+    {
+      "category": "I am, you are",
+      "english": "She is my friend.",
+      "characters": "佢係我朋友。",
+      "words": [["佢", "keoi5", "she", "She"], ["係", "hai6", "is", "is"], ["我", "ngo5", "my", "my"], ["朋友", "pang4 jau5", "friend", "friend"]],
+      "blank": 0,
+      "wrong": [["我", "ngo5"], ["你", "nei5"], ["我哋", "ngo5 dei6"]],
+      "verified": false
+    },
+    {
+      "category": "I am, you are",
+      "english": "They are not teachers.",
+      "characters": "佢哋唔係老師。",
+      "words": [["佢哋", "keoi5 dei6", "they", "They"], ["唔係", "m4 hai6", "are not", "are not"], ["老師", "lou5 si1", "teacher", "teachers"]],
+      "blank": 1,
+      "wrong": [["係", "hai6"], ["唔該", "m4 goi1"], ["好", "hou2"]],
+      "verified": false
+    },
+    {
+      "category": "Meeting people",
+      "english": "My friend is from Hong Kong.",
+      "characters": "我朋友係香港人。",
+      "words": [["我", "ngo5", "my", "My"], ["朋友", "pang4 jau5", "friend", "friend"], ["係", "hai6", "is", "is"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"], ["人", "jan4", "person"]],
+      "blank": 4,
+      "wrong": [["名", "meng2"], ["個", "go3"], ["蚊", "man1"]],
+      "verified": false
+    },
+    {
+      "category": "Meeting people",
+      "english": "What's her name?",
+      "characters": "佢叫咩名呀？",
+      "words": [["佢", "keoi5", "she", "her"], ["叫", "giu3", "be called"], ["咩", "me1", "what", "What's"], ["名", "meng2", "name", "name"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["食", "sik6"], ["講", "gong2"], ["見", "gin3"]],
+      "verified": false
+    },
+    {
+      "category": "Meeting people",
+      "english": "Hello, nice to meet you!",
+      "characters": "你好，好高興認識你！",
+      "words": [["你好", "nei5 hou2", "hello", "Hello"], ["好", "hou2", "very"], ["高興", "gou1 hing3", "happy", "nice"], ["認識", "jing6 sik1", "get to know", "meet"], ["你", "nei5", "you", "you"]],
+      "blank": 3,
+      "wrong": [["食", "sik6"], ["埋單", "maai4 daan1"], ["多謝", "do1 ze6"]],
+      "verified": false
+    },
+    {
+      "category": "Numbers to 99",
+      "english": "I'm twenty-eight years old.",
+      "characters": "我二十八歲。",
+      "words": [["我", "ngo5", "I", "I'm"], ["二十八", "ji6 sap6 baat3", "twenty-eight", "twenty-eight"], ["歲", "seoi3", "years old", "years old"]],
+      "blank": 2,
+      "wrong": [["蚊", "man1"], ["個", "go3"], ["點", "dim2"]],
+      "verified": false
+    },
+    {
+      "category": "Numbers to 99",
+      "english": "It's nine o'clock now.",
+      "characters": "而家九點。",
+      "words": [["而家", "ji4 gaa1", "now", "now"], ["九", "gau2", "nine", "nine"], ["點", "dim2", "o'clock", "o'clock"]],
+      "blank": 1,
+      "wrong": [["六", "luk6"], ["七", "cat1"], ["八", "baat3"]],
+      "verified": false
+    },
+    {
+      "category": "Numbers to 99",
+      "english": "This one is sixteen dollars.",
+      "characters": "呢個十六蚊。",
+      "words": [["呢個", "ni1 go3", "this one", "This one"], ["十六", "sap6 luk6", "sixteen", "sixteen"], ["蚊", "man1", "dollars", "dollars"]],
+      "blank": 1,
+      "wrong": [["六十", "luk6 sap6"], ["十七", "sap6 cat1"], ["六", "luk6"]],
+      "verified": false
+    },
+    {
+      "category": "Bigger numbers",
+      "english": "I want two.",
+      "characters": "我要兩個。",
+      "words": [["我", "ngo5", "I", "I"], ["要", "jiu3", "want", "want"], ["兩", "loeng5", "two (of something)", "two"], ["個", "go3", "(counting word)"]],
+      "blank": 2,
+      "wrong": [["二", "ji6"], ["三", "saam1"], ["十", "sap6"]],
+      "verified": false
+    },
+    {
+      "category": "Bigger numbers",
+      "english": "This one is three hundred dollars.",
+      "characters": "呢個三百蚊。",
+      "words": [["呢個", "ni1 go3", "this one", "This one"], ["三百", "saam1 baak3", "three hundred", "three hundred"], ["蚊", "man1", "dollars", "dollars"]],
+      "blank": 1,
+      "wrong": [["三十", "saam1 sap6"], ["三千", "saam1 cin1"], ["一百", "jat1 baak3"]],
+      "verified": false
+    },
+    {
+      "category": "Bigger numbers",
+      "english": "I have two friends.",
+      "characters": "我有兩個朋友。",
+      "words": [["我", "ngo5", "I", "I"], ["有", "jau5", "have", "have"], ["兩", "loeng5", "two (of something)", "two"], ["個", "go3", "(counting word)"], ["朋友", "pang4 jau5", "friend", "friends"]],
+      "blank": 1,
+      "wrong": [["係", "hai6"], ["食", "sik6"], ["叫", "giu3"]],
+      "verified": false
+    },
+    {
+      "category": "How are you?",
+      "english": "I'm pretty good, and you?",
+      "characters": "我幾好，你呢？",
+      "words": [["我", "ngo5", "I", "I'm"], ["幾", "gei2", "quite", "pretty"], ["好", "hou2", "good", "good"], ["你", "nei5", "you", "you"], ["呢", "ne1", "(asks it back)", "and"]],
+      "blank": 4,
+      "wrong": [["個", "go3"], ["蚊", "man1"], ["冇", "mou5"]],
+      "verified": false
+    },
+    {
+      "category": "How are you?",
+      "english": "She is very tired.",
+      "characters": "佢好攰。",
+      "words": [["佢", "keoi5", "she", "She"], ["好", "hou2", "very", "very"], ["攰", "gui6", "tired", "tired"]],
+      "blank": 1,
+      "wrong": [["係", "hai6"], ["有", "jau5"], ["個", "go3"]],
+      "verified": false
+    },
+    {
+      "category": "How are you?",
+      "english": "Are you tired?",
+      "characters": "你攰唔攰呀？",
+      "words": [["你", "nei5", "you", "you"], ["攰唔攰", "gui6 m4 gui6", "tired or not?", "tired"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["係唔係", "hai6 m4 hai6"], ["識唔識", "sik1 m4 sik1"], ["早唞", "zou2 tau2"]],
+      "verified": false
+    },
+    {
+      "category": "Have, want and like",
+      "english": "I like dim sum.",
+      "characters": "我鍾意點心。",
+      "words": [["我", "ngo5", "I", "I"], ["鍾意", "zung1 ji3", "like", "like"], ["點心", "dim2 sam1", "dim sum", "dim sum"]],
+      "blank": 1,
+      "wrong": [["係", "hai6"], ["叫", "giu3"], ["去", "heoi3"]],
+      "verified": false
+    },
+    {
+      "category": "Have, want and like",
+      "english": "I don't have time.",
+      "characters": "我冇時間。",
+      "words": [["我", "ngo5", "I", "I"], ["冇", "mou5", "don't have", "don't have"], ["時間", "si4 gaan3", "time", "time"]],
+      "blank": 1,
+      "wrong": [["唔", "m4"], ["係", "hai6"], ["鍾意", "zung1 ji3"]],
+      "verified": false
+    },
+    {
+      "category": "Have, want and like",
+      "english": "I want to go to Hong Kong.",
+      "characters": "我想去香港。",
+      "words": [["我", "ngo5", "I", "I"], ["想", "soeng2", "want to", "want to"], ["去", "heoi3", "go", "go to"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"]],
+      "blank": 2,
+      "wrong": [["食", "sik6"], ["叫", "giu3"], ["飲", "jam2"]],
+      "verified": false
+    },
+    {
+      "category": "Question words",
+      "english": "Who is she?",
+      "characters": "佢係邊個呀？",
+      "words": [["佢", "keoi5", "she", "she"], ["係", "hai6", "is", "is"], ["邊個", "bin1 go3", "who", "Who"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 2,
+      "wrong": [["邊度", "bin1 dou6"], ["幾時", "gei2 si4"], ["點解", "dim2 gaai2"]],
+      "verified": false
+    },
+    {
+      "category": "Question words",
+      "english": "When are you leaving?",
+      "characters": "你幾時走呀？",
+      "words": [["你", "nei5", "you", "you"], ["幾時", "gei2 si4", "when", "When"], ["走", "zau2", "leave", "leaving"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["邊個", "bin1 go3"], ["乜嘢", "mat1 je5"], ["邊度", "bin1 dou6"]],
+      "verified": false
+    },
+    {
+      "category": "Question words",
+      "english": "Where do you live?",
+      "characters": "你住喺邊度呀？",
+      "words": [["你", "nei5", "you", "you"], ["住", "zyu6", "live", "live"], ["喺", "hai2", "at"], ["邊度", "bin1 dou6", "where", "Where"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 3,
+      "wrong": [["邊個", "bin1 go3"], ["幾時", "gei2 si4"], ["點樣", "dim2 joeng2"]],
+      "verified": false
+    },
+    {
+      "category": "Keep the chat going",
+      "english": "Sorry, please say it again.",
+      "characters": "對唔住，唔該再講一次。",
+      "words": [["對唔住", "deoi3 m4 zyu6", "sorry", "Sorry"], ["唔該", "m4 goi1", "please", "please"], ["再", "zoi3", "again", "again"], ["講", "gong2", "say", "say"], ["一次", "jat1 ci3", "one time"]],
+      "blank": 2,
+      "wrong": [["唔", "m4"], ["好", "hou2"], ["冇", "mou5"]],
+      "verified": false
+    },
+    {
+      "category": "Keep the chat going",
+      "english": "I know a little English.",
+      "characters": "我識少少英文。",
+      "words": [["我", "ngo5", "I", "I"], ["識", "sik1", "know how to", "know"], ["少少", "siu2 siu2", "a little", "a little"], ["英文", "jing1 man2", "English", "English"]],
+      "blank": 1,
+      "wrong": [["係", "hai6"], ["叫", "giu3"], ["去", "heoi3"]],
+      "verified": false
+    },
+    {
+      "category": "Keep the chat going",
+      "english": "Can you speak slower?",
+      "characters": "你可唔可以講慢啲呀？",
+      "words": [["你", "nei5", "you", "you"], ["可唔可以", "ho2 m4 ho2 ji5", "can or can't?", "Can"], ["講", "gong2", "speak", "speak"], ["慢啲", "maan6 di1", "slower", "slower"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["係唔係", "hai6 m4 hai6"], ["有冇", "jau5 mou5"], ["攰唔攰", "gui6 m4 gui6"]],
       "verified": false
     }
   ],
@@ -273,6 +596,129 @@
           "blank": 2, "wrong": [["食", "sik6"], ["講", "gong2"], ["見", "gin3"]] }
       ],
       "verified": false
+    },
+
+    {
+      "chapter": "Real conversations",
+      "setting": "It's your first day of class, and your name is Siu Ming.",
+      "lines": [
+        { "speaker": "Classmate", "english": "What's your name?", "characters": "你叫咩名呀？", "words": [["你", "nei5", "you", "your"], ["叫", "giu3", "be called"], ["咩", "me1", "what", "What's"], ["名", "meng2", "name", "name"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "My name is Siu Ming.", "characters": "我叫小明。", "words": [["我", "ngo5", "I", "My"], ["叫", "giu3", "be called", "name is"], ["小明", "siu2 ming4", "Siu Ming", "Siu Ming"]],
+          "wrong": [["我係學生。", "ngo5 hai6 hok6 saang1"], ["幾好。", "gei2 hou2"], ["十六蚊。", "sap6 luk6 man1"]] },
+        { "speaker": "Classmate", "english": "Nice to meet you!", "characters": "好高興認識你！", "words": [["好", "hou2", "very"], ["高興", "gou1 hing3", "happy", "Nice"], ["認識", "jing6 sik1", "get to know", "meet"], ["你", "nei5", "you", "you"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "You grew up in Hong Kong. A new friend is curious about you.",
+      "lines": [
+        { "speaker": "Friend", "english": "Where are you from?", "characters": "你係邊度人呀？", "words": [["你", "nei5", "you", "you"], ["係", "hai6", "are", "are"], ["邊度", "bin1 dou6", "where", "Where"], ["人", "jan4", "person"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I'm from Hong Kong.", "characters": "我係香港人。", "words": [["我", "ngo5", "I", "I'm"], ["係", "hai6", "am", "I'm"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"], ["人", "jan4", "person"]],
+          "wrong": [["我好攰。", "ngo5 hou2 gui6"], ["我有時間。", "ngo5 jau5 si4 gaan3"], ["九點。", "gau2 dim2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "You bump into an old friend after months apart.",
+      "lines": [
+        { "speaker": "Friend", "english": "Long time no see! How have you been?", "characters": "好耐冇見！你最近點呀？", "words": [["好耐", "hou2 noi6", "a long time", "Long time"], ["冇", "mou5", "haven't", "no"], ["見", "gin3", "see", "see"], ["你", "nei5", "you", "you"], ["最近", "zeoi3 gan6", "recently"], ["點", "dim2", "how", "How"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Pretty good, and you?", "characters": "幾好，你呢？", "words": [["幾", "gei2", "quite", "Pretty"], ["好", "hou2", "good", "good"], ["你", "nei5", "you", "you"], ["呢", "ne1", "(asks it back)", "and"]],
+          "wrong": [["早唞！", "zou2 tau2"], ["我唔係。", "ngo5 m4 hai6"], ["我鍾意點心。", "ngo5 zung1 ji3 dim2 sam1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "Someone steps on your foot by accident, but it doesn't hurt.",
+      "lines": [
+        { "speaker": "Stranger", "english": "Sorry!", "characters": "對唔住！", "words": [["對唔住", "deoi3 m4 zyu6", "sorry", "Sorry"]] },
+        { "speaker": "You", "english": "It's OK, no worries.", "characters": "唔緊要。", "words": [["唔緊要", "m4 gan2 jiu3", "it's OK, no worries", "It's OK, no worries"]],
+          "wrong": [["唔該埋單。", "m4 goi1 maai4 daan1"], ["好耐冇見！", "hou2 noi6 mou5 gin3"], ["早晨！", "zou2 san4"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "It's late, and your friend is off to bed.",
+      "lines": [
+        { "speaker": "Friend", "english": "I'm tired, good night!", "characters": "我好攰，早唞！", "words": [["我", "ngo5", "I", "I'm"], ["好", "hou2", "very"], ["攰", "gui6", "tired", "tired"], ["早唞", "zou2 tau2", "good night", "good night"]] },
+        { "speaker": "You", "english": "Good night!", "characters": "早唞！", "words": [["早唞", "zou2 tau2", "good night", "Good night"]],
+          "wrong": [["早晨！", "zou2 san4"], ["你好！", "nei5 hou2"], ["多謝！", "do1 ze6"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "Dim sum is your favourite food.",
+      "lines": [
+        { "speaker": "Friend", "english": "Do you like dim sum?", "characters": "你鍾唔鍾意點心呀？", "words": [["你", "nei5", "you", "you"], ["鍾唔鍾意", "zung1 m4 zung1 ji3", "like or not?", "like"], ["點心", "dim2 sam1", "dim sum", "dim sum"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Yes, I like it!", "characters": "鍾意呀！", "words": [["鍾意", "zung1 ji3", "like", "like"], ["呀", "aa3", "(softens a sentence)"]],
+          "wrong": [["唔鍾意。", "m4 zung1 ji3"], ["我唔知。", "ngo5 m4 zi1"], ["八點。", "baat3 dim2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "Someone at school thinks you work there, but you're a student.",
+      "lines": [
+        { "speaker": "Visitor", "english": "Are you a teacher?", "characters": "你係唔係老師呀？", "words": [["你", "nei5", "you", "you"], ["係唔係", "hai6 m4 hai6", "are or aren't?", "Are"], ["老師", "lou5 si1", "teacher", "teacher"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "No, I'm a student.", "characters": "唔係，我係學生。", "words": [["唔係", "m4 hai6", "am not", "No"], ["我", "ngo5", "I", "I'm"], ["係", "hai6", "am", "I'm"], ["學生", "hok6 saang1", "student", "student"]],
+          "blank": 2, "wrong": [["有", "jau5"], ["去", "heoi3"], ["叫", "giu3"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "A shop assistant is talking to you too quickly.",
+      "lines": [
+        { "speaker": "Assistant", "english": "Do you speak Cantonese?", "characters": "你識唔識講廣東話呀？", "words": [["你", "nei5", "you", "you"], ["識唔識", "sik1 m4 sik1", "know how to?", "Do"], ["講", "gong2", "speak", "speak"], ["廣東話", "gwong2 dung1 waa2", "Cantonese", "Cantonese"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "A little. Please speak slower.", "characters": "識少少。唔該講慢啲。", "words": [["識", "sik1", "know how to"], ["少少", "siu2 siu2", "a little", "A little"], ["唔該", "m4 goi1", "please", "Please"], ["講", "gong2", "speak", "speak"], ["慢啲", "maan6 di1", "slower", "slower"]],
+          "blank": 4, "wrong": [["埋單", "maai4 daan1"], ["早唞", "zou2 tau2"], ["朋友", "pang4 jau5"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "You're buying buns for yourself and a friend.",
+      "lines": [
+        { "speaker": "Baker", "english": "How many do you want?", "characters": "你要幾多個呀？", "words": [["你", "nei5", "you", "you"], ["要", "jiu3", "want", "want"], ["幾多", "gei2 do1", "how many", "How many"], ["個", "go3", "(counting word)"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I want two.", "characters": "我要兩個。", "words": [["我", "ngo5", "I", "I"], ["要", "jiu3", "want", "want"], ["兩", "loeng5", "two (of something)", "two"], ["個", "go3", "(counting word)"]],
+          "blank": 2, "wrong": [["二", "ji6"], ["三", "saam1"], ["九", "gau2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "Your friend wants to meet up, but you're busy all day.",
+      "lines": [
+        { "speaker": "Friend", "english": "Do you have time today?", "characters": "你今日有冇時間呀？", "words": [["你", "nei5", "you", "you"], ["今日", "gam1 jat6", "today", "today"], ["有冇", "jau5 mou5", "have or not?", "have"], ["時間", "si4 gaan3", "time", "time"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Sorry, I don't have time.", "characters": "對唔住，我冇時間。", "words": [["對唔住", "deoi3 m4 zyu6", "sorry", "Sorry"], ["我", "ngo5", "I", "I"], ["冇", "mou5", "don't have", "don't have"], ["時間", "si4 gaan3", "time", "time"]],
+          "blank": 2, "wrong": [["有", "jau5"], ["唔", "m4"], ["係", "hai6"]] },
+        { "speaker": "Friend", "english": "It's OK, no worries.", "characters": "唔緊要。", "words": [["唔緊要", "m4 gan2 jiu3", "it's OK, no worries", "It's OK, no worries"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "Someone notices a photo of you with a woman they don't know.",
+      "lines": [
+        { "speaker": "Classmate", "english": "Who is she?", "characters": "佢係邊個呀？", "words": [["佢", "keoi5", "she", "she"], ["係", "hai6", "is", "is"], ["邊個", "bin1 go3", "who", "Who"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "She is my friend.", "characters": "佢係我朋友。", "words": [["佢", "keoi5", "she", "She"], ["係", "hai6", "is", "is"], ["我", "ngo5", "my", "my"], ["朋友", "pang4 jau5", "friend", "friend"]],
+          "blank": 3, "wrong": [["名", "meng2"], ["時間", "si4 gaan3"], ["廣東話", "gwong2 dung1 waa2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Real conversations",
+      "setting": "You're filling in a form together, and it asks for your age.",
+      "lines": [
+        { "speaker": "Friend", "english": "How old are you?", "characters": "你幾多歲呀？", "words": [["你", "nei5", "you", "you"], ["幾多", "gei2 do1", "how many", "How"], ["歲", "seoi3", "years old", "old"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I'm twenty-five years old.", "characters": "我二十五歲。", "words": [["我", "ngo5", "I", "I'm"], ["二十五", "ji6 sap6 ng5", "twenty-five", "twenty-five"], ["歲", "seoi3", "years old", "years old"]],
+          "blank": 2, "wrong": [["蚊", "man1"], ["點", "dim2"], ["個", "go3"]] }
+      ],
+      "verified": false
     }
   ],
 
@@ -286,6 +732,26 @@
     "咗": "咗 (zo2) goes after an action to show it's done. 食 (sik6) is “eat”, and 食咗 (sik6 zo2) is “have eaten”.",
     "肚餓": "肚餓 is literally “stomach hungry”. You don't need a word for “am” here.",
     "好食": "好 (hou2) means “good” and 食 (sik6) means “eat”, so 好食 is “good to eat”. Another 好 in front means “very”.",
-    "邊度": "邊度 (bin1 dou6) means “where”. It goes where the answer would go, so the question is literally “toilet is at where?”."
+    "邊度": "邊度 (bin1 dou6) means “where”. It goes where the answer would go. “Where is the toilet?” is literally “toilet is at where?”.",
+    "係": "係 (hai6) means “am”, “are” and “is”. It never changes, whoever you're talking about. For “not”, say 唔係 (m4 hai6).",
+    "佢": "佢 (keoi5) means both “he” and “she”.",
+    "我哋": "Add 哋 (dei6) to a person to mean more than one: 我 (I) becomes 我哋 (we), 你 (you) becomes 你哋 (you all), and 佢 (he, she) becomes 佢哋 (they).",
+    "係唔係": "Put 唔 in the middle of 係 and 係 to ask a yes/no question: “are you, or aren't you?”. Answer 係 for yes or 唔係 for no.",
+    "叫": "叫 (giu3) means “to be called”. Say 我叫 and then your name. You don't need 係 as well.",
+    "人": "人 (jan4) means “person”. Put it after a place to say where someone is from: 香港人 is “Hong Kong person”.",
+    "十": "十 (sap6) builds the numbers up to 99. A number after it is added: 十一 is “ten one”, 11. A number before it multiplies: 二十 is “two ten”, 20. So 二十五 is 25.",
+    "零": "零 (ling4) also fills a gap inside a number: 一百零一 is 101. Without it, 一百一 means 110.",
+    "兩": "Use 兩 (loeng5) to count two of something, as in 兩個. Use 二 (ji6) for the number itself, and in numbers like 12 and 20.",
+    "百": "Hundreds work like tens: 三百 is 300, and 三百五十 is 350.",
+    "萬": "Cantonese has its own word for ten thousand, and bigger numbers count in it. 20,000 is 兩萬, “two ten-thousands”.",
+    "呢": "Add 呢 (ne1) to ask the same question back: 你呢？ is “and you?”.",
+    "攰": "There's no 係 here. Descriptions usually take 好 (hou2) instead, so “I'm tired” is literally “I very tired”.",
+    "唔緊要": "A friendly reply to “sorry”. It's literally “not important”.",
+    "冇": "冇 (mou5) is the opposite of 有 (jau5), “have”. Use it instead of putting 唔 in front of 有.",
+    "有冇": "Put 有 (have) and 冇 (don't have) together to ask “do you have?”.",
+    "鍾唔鍾意": "To say yes to a question like this, repeat the main word: 鍾意. For no, say 唔鍾意.",
+    "乜嘢": "乜嘢 (mat1 je5) is often shortened to 咩 (me1), as in 咩名, “what name”.",
+    "慢啲": "啲 (di1) after a description means “a bit more”. 慢 is “slow”, so 慢啲 is “slower”.",
+    "緊": "Add 緊 (gan2) after an action that's happening now, like “-ing” in English. 學 is “learn”, and 學緊 is “learning”."
   }
 }

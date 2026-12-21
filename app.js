@@ -386,7 +386,7 @@ function checkAnswer() {
   $("feedback").replaceChildren(
     element("strong", "", verdict),
     feedbackDetails(exercise),
-    ...(exercise.type === "new" ? wordNotes(exercise.item) : [])
+    ...(exercise.type === "new" ? wordNotes(exercise.item, run.lesson) : [])
   );
   $("action").textContent = "Continue";
   $("action").focus({ preventScroll: true });

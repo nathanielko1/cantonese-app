@@ -6,6 +6,7 @@
 
 const MAX_QUIZ_QUESTIONS = 10;
 const CHAPTER_QUIZ_QUESTIONS = 15;
+const LONG_CHAPTER_QUIZ_QUESTIONS = 20; // for chapters with more than five lessons
 const REPLIES_PER_CHAPTER_QUIZ = 4;
 const GAPS_PER_CHAPTER_QUIZ = 4;
 const CHOICES = 4;
@@ -72,14 +73,15 @@ function buildChapterQuiz(chapter, canListen) {
   ];
 
   // Take one phrase from each lesson in turn, so none is left out.
-  const piles = chapter.lessons.map((lesson) => shuffle(lesson.phrases));
+  const total = chapter.lessons.length > 5 ? LONG_CHAPTER_QUIZ_QUESTIONS : CHAPTER_QUIZ_QUESTIONS;
+  const piles = shuffle(chapter.lessons).map((lesson) => shuffle(lesson.phrases));
   const longest = Math.max(...piles.map((pile) => pile.length));
   const phrases = [];
   for (let i = 0; i < longest; i++) {
     for (const pile of piles) if (pile[i]) phrases.push(pile[i]);
   }
   const others = phrases
-    .slice(0, CHAPTER_QUIZ_QUESTIONS - conversations.length)
+    .slice(0, total - conversations.length)
     .map((item, i) => ({ type: canListen && i % 2 === 0 ? "listen" : "read", item }));
 
   return shuffle([...conversations, ...others]);
