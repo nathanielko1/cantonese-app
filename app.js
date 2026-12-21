@@ -3,10 +3,12 @@
 const PASS_PERCENT = 80;
 const SCORES_KEY = "cantonese-progress"; // { Greetings: 90 }, the best quiz scores
 const LEARNED_KEY = "cantonese-learned"; // ["Greetings"], the lessons finished at least once
+const UNFINISHED_KEY = "cantonese-unfinished"; // lessons and quizzes you're partway through
 
 let lessons = []; // [{ name: "Greetings", phrases: [...], sentences: [...] }, ...] in path order
 let bestScores = {};
 let learned = [];
+let unfinished = {}; // { "lesson Greetings": {...}, "quiz Greetings": {...} }
 
 // ---------- Helpers ----------
 
@@ -74,10 +76,53 @@ function saveProgress() {
   try {
     localStorage.setItem(SCORES_KEY, JSON.stringify(bestScores));
     localStorage.setItem(LEARNED_KEY, JSON.stringify(learned));
+    localStorage.setItem(UNFINISHED_KEY, JSON.stringify(unfinished));
     return true;
   } catch (error) {
     console.error("Couldn't save progress", error);
     return false;
+  }
+}
+
+// Remember where you are in the current run. Phrases are saved by their characters.
+function saveRun() {
+  const names = (items) => items.map((item) => item.characters);
+  unfinished[`${run.kind} ${run.lesson.name}`] = {
+    queue: run.queue.map(({ type, item, items, attempted }) => ({
+      type,
+      attempted: Boolean(attempted),
+      isGroup: Boolean(items),
+      items: names(items ?? [item]),
+    })),
+    finished: run.finished,
+    scored: run.scored,
+    firstTry: run.firstTry,
+    missed: names(run.missed),
+  };
+  return saveProgress();
+}
+
+// Rebuild a saved run. Returns null if there isn't one, or if its phrases have since changed.
+function loadRun(kind, lesson) {
+  const saved = unfinished[`${kind} ${lesson.name}`];
+  if (!saved) return null;
+
+  const find = (characters) => {
+    const item = [...lesson.phrases, ...lesson.sentences].find((other) => other.characters === characters);
+    if (!item) throw new Error(`${characters} is no longer in this lesson`);
+    return item;
+  };
+  try {
+    const queue = saved.queue.map(({ type, attempted, isGroup, items }) => {
+      if (!EXERCISE_TYPES[type]) throw new Error(`Unknown exercise type ${type}`);
+      const found = items.map(find);
+      return { type, attempted, ...(isGroup ? { items: found } : { item: found[0] }) };
+    });
+    const { finished, scored, firstTry } = saved;
+    return { queue, finished, scored, firstTry, missed: saved.missed.map(find) };
+  } catch (error) {
+    console.warn("Couldn't pick up where you left off, so starting again", error);
+    return null;
   }
 }
 
@@ -98,6 +143,10 @@ function isUnlocked(position) {
 
 function lessonStatus(lesson, position) {
   const best = bestScores[lesson.name];
+  const started = loadRun("lesson", lesson);
+  if (isUnlocked(position) && started) {
+    return `In progress. ${started.finished} of ${started.finished + started.queue.length} done`;
+  }
   if (!isUnlocked(position)) return `Locked. Score ${PASS_PERCENT}% in the ${lessons[position - 1].name} quiz to open`;
   if (isPassed(lesson)) return `Passed. Best score ${best}%`;
   if (best !== undefined) return `Best score ${best}%. You need ${PASS_PERCENT}%`;
@@ -121,8 +170,9 @@ function showHome() {
       const row = element("li", isPassed(lesson) ? "passed" : "");
       row.append(open);
       if (isUnlocked(position) && isLearned(lesson)) {
-        const quiz = button("secondary quiz-button", "Take the quiz", () => startQuiz(lesson));
-        quiz.setAttribute("aria-label", `Take the ${lesson.name} quiz`);
+        const verb = loadRun("quiz", lesson) ? "Continue" : "Take";
+        const quiz = button("secondary quiz-button", `${verb} the quiz`, () => startQuiz(lesson));
+        quiz.setAttribute("aria-label", `${verb} the ${lesson.name} quiz`);
         row.append(quiz);
       }
       return row;
@@ -134,7 +184,7 @@ function showHome() {
     passedCount === 0
       ? "Finish a lesson, then pass its quiz to open the next one."
       : `${passedCount} of ${lessons.length} lessons passed.`;
-  $("reset").hidden = !lessons.some(isLearned);
+  $("reset").hidden = !lessons.some(isLearned) && Object.keys(unfinished).length === 0;
   showScreen("home");
 }
 
@@ -142,13 +192,14 @@ $("reset").addEventListener("click", () => {
   askToConfirm(
     {
       title: "Reset all progress?",
-      text: "This clears your scores and locks every lesson except the first. You can't undo it.",
+      text: "This clears your scores and unfinished lessons, and locks every lesson except the first. You can't undo it.",
       yes: "Reset progress",
       no: "Keep my progress",
     },
     () => {
       bestScores = {};
       learned = [];
+      unfinished = {};
       const saved = saveProgress();
       showHome();
       if (!saved) showMessage("Your browser wouldn't save the reset, so old scores may come back.");
@@ -159,37 +210,50 @@ $("reset").addEventListener("click", () => {
 // ---------- The player ----------
 //
 // A run is one go at a lesson or quiz. The first exercise in the queue is on screen.
-// Right answers leave the queue. Wrong ones go to the back, to be asked again.
+// Checking an answer takes it off the queue. Wrong ones go to the back, to be asked again.
+// Your place is saved after every answer, so you can leave or close the page at any point.
 
 let run = null;
 let markAnswer = null; // marks the exercise on screen; null once it's been marked
 
+// Both of these carry on from where you left off, if you did.
 function startLesson(lesson) {
-  startRun("lesson", lesson, buildLesson(lesson, isLearned(lesson)));
+  startRun("lesson", lesson, loadRun("lesson", lesson) ?? newRun(buildLesson(lesson, isLearned(lesson))));
 }
 
 function startQuiz(lesson) {
-  startRun("quiz", lesson, buildQuiz(lesson, hasCantoneseAudio()));
+  startRun("quiz", lesson, loadRun("quiz", lesson) ?? newRun(buildQuiz(lesson, hasCantoneseAudio())));
 }
 
-function startRun(kind, lesson, exercises) {
-  run = {
-    kind,
-    lesson,
+function newRun(exercises) {
+  return {
     queue: exercises,
-    canListen: true,
     finished: 0,
     scored: 0, // exercises that count towards the score
     firstTry: 0, // how many of those were right the first time
     missed: [],
   };
+}
+
+function startRun(kind, lesson, progress) {
+  run = { kind, lesson, canListen: true, isQuiet: false, ...progress };
   $("context").textContent = kind === "quiz" ? `${lesson.name} quiz` : lesson.name;
   if (!hasCantoneseAudio()) {
     stopListening();
     $("context").textContent += ". No Cantonese voice found, so there are no listening questions.";
   }
   showScreen("exercise");
-  showExercise();
+  showNext();
+}
+
+function showNext() {
+  if (run.queue.length > 0) showExercise();
+  else finishRun();
+}
+
+function showProgress() {
+  $("progress").max = run.finished + run.queue.length;
+  $("progress").value = run.finished;
 }
 
 // Turn the listening questions that are left into reading ones.
@@ -204,8 +268,7 @@ function showExercise() {
 
   resetAudio();
   showMessage("");
-  $("progress").max = run.finished + run.queue.length;
-  $("progress").value = run.finished;
+  showProgress();
   $("instruction").textContent = type.instruction;
   $("feedback").replaceChildren();
   $("bottom-bar").className = "";
@@ -218,7 +281,9 @@ function showExercise() {
   markAnswer = type.show(exercise, {
     area: $("area"),
     lesson: run.lesson,
-    canListen: run.canListen,
+    say: (item) => {
+      if (run.canListen) play(item.characters);
+    },
     ready: (isReady) => {
       $("action").disabled = !isReady;
     },
@@ -229,20 +294,27 @@ function showExercise() {
 }
 
 $("skip").addEventListener("click", () => {
-  if (run.queue[0].type === "listen") stopListening();
-  else run.queue = run.queue.filter((exercise) => exercise.type !== "speak");
-
-  if (run.queue.length > 0) showExercise();
-  else finishRun();
+  if (run.queue[0].type === "listen") {
+    stopListening();
+    run.isQuiet = true;
+  } else {
+    run.queue = run.queue.filter((exercise) => exercise.type !== "speak");
+  }
+  if (hasStarted()) saveRun();
+  showNext();
 });
+
+function hasStarted() {
+  return run.finished > 0 || run.queue.some((exercise) => exercise.attempted);
+}
 
 $("action").addEventListener("click", () => {
   if (markAnswer) checkAnswer();
-  else continueRun();
+  else showNext();
 });
 
 function checkAnswer() {
-  const exercise = run.queue[0];
+  const exercise = run.queue.shift();
   const { selfRated } = EXERCISE_TYPES[exercise.type];
   const isRight = markAnswer();
   markAnswer = null;
@@ -258,9 +330,16 @@ function checkAnswer() {
       }
     }
   }
-  exercise.isRight = isRight;
+  if (isRight) run.finished++;
+  else run.queue.push(exercise);
+  const saved = saveRun();
 
-  showMessage("");
+  stopAudio();
+  // Rating yourself "needs more practice" isn't a wrong answer, so it gets no sound.
+  if (!run.isQuiet && (isRight || !selfRated)) playResultSound(isRight);
+
+  showProgress();
+  showMessage(saved ? "" : "Your browser wouldn't save your place, so finish before you close the page.");
   $("skip").hidden = true;
   let verdict = isRight ? "Correct" : "Not quite. This one will come back.";
   if (selfRated) verdict = isRight ? "Nice work" : "Keep at it. This one will come back.";
@@ -294,37 +373,14 @@ function pairDetails(items) {
   return list;
 }
 
-function continueRun() {
-  const exercise = run.queue.shift();
-  if (exercise.isRight) run.finished++;
-  else run.queue.push(exercise);
-
-  if (run.queue.length > 0) showExercise();
-  else finishRun();
-}
-
-$("leave").addEventListener("click", () => {
-  const started = run.finished > 0 || run.queue.some((exercise) => exercise.attempted);
-  if (!started) {
-    showHome();
-    return;
-  }
-  askToConfirm(
-    {
-      title: `Leave this ${run.kind}?`,
-      text: "You'll start it from the beginning next time.",
-      yes: "Leave",
-      no: "Keep going",
-    },
-    showHome
-  );
-});
+$("leave").addEventListener("click", showHome);
 
 // ---------- Results ----------
 
 function finishRun() {
   const { kind, lesson, firstTry, scored, missed } = run;
   const percent = Math.round((firstTry / scored) * 100);
+  delete unfinished[`${kind} ${lesson.name}`];
 
   let title = "Lesson complete";
   let text = `First-try accuracy: ${firstTry} of ${scored} right the first time.`;
@@ -422,6 +478,7 @@ async function start() {
 
   bestScores = load(SCORES_KEY, {});
   learned = load(LEARNED_KEY, []);
+  unfinished = load(UNFINISHED_KEY, {});
   showHome();
 }
 

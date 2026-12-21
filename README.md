@@ -28,6 +28,8 @@ New phrases are introduced with Jyutping, audio and a **Show me the meaning** bu
 - Tap words in order to build a sentence
 - Say a phrase, compare your recording with the app's voice, and rate yourself
 
+Tapping a Cantonese choice, pair or word tile says it aloud, and you hear one sound for right answers and another for wrong ones.
+
 At the end you see your first-try accuracy. Speaking isn't included, because you rate it yourself. If you repeat a lesson, extra practice replaces the "new word" questions.
 
 ### Quizzes
@@ -36,11 +38,11 @@ After a lesson there's a quiz of up to 10 listening and reading questions. Misse
 
 ### If you can't listen or speak
 
-**I can't listen now** switches the remaining listening questions to reading. **I can't speak now** skips the rest of the speaking. If the browser has no Cantonese voice, there are no listening questions.
+**I can't listen now** switches the remaining listening questions to reading, and turns off automatic audio and the right and wrong sounds until you leave or finish. **I can't speak now** skips the rest of the speaking. If the browser has no Cantonese voice, there are no listening questions.
 
 ### Your progress
 
-The app saves your best quiz scores and finished lessons in your browser. A lower score later won't lock anything. Progress stays on that browser and device, and clearing your browsing data erases it. **Reset progress** on the home screen starts you over.
+The app saves your place after every answer, so you can leave a lesson or quiz, or close the browser, and carry on later. It also saves your best quiz scores and finished lessons. A lower score later won't lock anything. Progress stays on that browser and device. Clearing your browsing data or using a private window loses it. **Reset progress** on the home screen starts you over.
 
 ### Your recordings
 
@@ -96,6 +98,6 @@ Everything is written the way Cantonese is spoken, in traditional characters. Fo
 - `style.css`: how it looks
 - `app.js`: the screens, saved progress, and running a lesson or quiz
 - `exercises.js`: the exercise types, and which ones a lesson or quiz uses
-- `audio.js`: the Cantonese voice and recording
+- `audio.js`: the Cantonese voice, sound effects and recording
 - `phrases.json`: the phrases and sentences
 - `start.cmd` and `serve.ps1`: run the app on Windows

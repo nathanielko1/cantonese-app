@@ -51,6 +51,44 @@ function play(text) {
   synth.speak(speech);
 }
 
+// ---------- Right and wrong sounds ----------
+
+let soundContext = null;
+
+// Made from plain tones, so there are no sound files to load.
+function playResultSound(isRight) {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  soundContext = soundContext || new Context();
+  soundContext.resume(); // browsers pause sound until you've pressed something
+
+  if (isRight) {
+    // A bright chime going up
+    playTone(659, 0, 0.18, "sine");
+    playTone(880, 0.09, 0.18, "sine");
+    playTone(1319, 0.18, 0.4, "sine");
+  } else {
+    // Two soft, low notes going down
+    playTone(233, 0, 0.2, "triangle");
+    playTone(175, 0.16, 0.35, "triangle");
+  }
+}
+
+// Times are in seconds. The volume fades out so the note doesn't click.
+function playTone(frequency, delay, length, shape) {
+  const start = soundContext.currentTime + delay;
+  const tone = soundContext.createOscillator();
+  const volume = soundContext.createGain();
+  tone.type = shape;
+  tone.frequency.value = frequency;
+  volume.gain.setValueAtTime(0.0001, start);
+  volume.gain.exponentialRampToValueAtTime(0.2, start + 0.015);
+  volume.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  tone.connect(volume).connect(soundContext.destination);
+  tone.start(start);
+  tone.stop(start + length);
+}
+
 // ---------- Recording ----------
 //
 // Recordings only exist in this page's memory. They're never saved or sent anywhere.
