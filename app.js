@@ -1,31 +1,23 @@
-const $ = (id) => document.getElementById(id);
-const synth = window.speechSynthesis;
+// The screens, saved progress, and the player that runs a lesson or quiz.
 
 const PASS_PERCENT = 80;
-const MAX_QUESTIONS = 10;
-const OPTIONS_PER_QUESTION = 4;
-const STORAGE_KEY = "cantonese-progress";
-
-const NO_VOICE =
-  "This browser has no Cantonese (zh-HK) voice. On Windows, try Microsoft Edge. " +
-  "On a phone, add a Cantonese (Hong Kong) voice in its text-to-speech settings.";
+const SCORES_KEY = "cantonese-progress"; // { Greetings: 90 }, the best quiz scores
+const LEARNED_KEY = "cantonese-learned"; // ["Greetings"], the lessons finished at least once
 
 let lessons = []; // [{ name: "Greetings", phrases: [...] }, ...] in path order
-let bestScores = {}; // { Greetings: 90 }, saved in the browser
-let lesson = null; // the lesson that's open
+let bestScores = {};
+let learned = [];
 
 // ---------- Helpers ----------
+
+function $(id) {
+  return document.getElementById(id);
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text) node.textContent = text;
-  return node;
-}
-
-function charactersElement(phrase) {
-  const node = element("span", "characters", phrase.characters);
-  node.lang = "zh-HK";
   return node;
 }
 
@@ -39,7 +31,7 @@ function shuffle(items) {
 }
 
 function showScreen(id) {
-  if (synth) synth.cancel();
+  stopAudio();
   for (const section of document.querySelectorAll("section")) section.hidden = section.id !== id;
   showMessage("");
   window.scrollTo(0, 0);
@@ -52,22 +44,36 @@ function showMessage(text) {
   if (message) message.textContent = text;
 }
 
-// ---------- Progress ----------
+function askToConfirm({ title, text, yes, no }, onYes) {
+  const dialog = $("confirm");
+  $("confirm-title").textContent = title;
+  $("confirm-text").textContent = text;
+  $("confirm-yes").textContent = yes;
+  $("confirm-no").textContent = no;
+  dialog.returnValue = "";
+  dialog.onclose = () => {
+    if (dialog.returnValue === "yes") onYes();
+  };
+  dialog.showModal();
+}
 
-function loadProgress() {
+// ---------- Saved progress ----------
+
+function load(key, fallback) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved && typeof saved === "object") return saved;
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && Array.isArray(saved) === Array.isArray(fallback) && typeof saved === "object") return saved;
   } catch (error) {
     console.error("Couldn't read saved progress", error);
   }
-  return {};
+  return fallback;
 }
 
 // Returns false if the browser wouldn't save it.
 function saveProgress() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bestScores));
+    localStorage.setItem(SCORES_KEY, JSON.stringify(bestScores));
+    localStorage.setItem(LEARNED_KEY, JSON.stringify(learned));
     return true;
   } catch (error) {
     console.error("Couldn't save progress", error);
@@ -75,8 +81,12 @@ function saveProgress() {
   }
 }
 
-function isPassed(item) {
-  return bestScores[item.name] >= PASS_PERCENT;
+function isLearned(lesson) {
+  return learned.includes(lesson.name) || bestScores[lesson.name] !== undefined;
+}
+
+function isPassed(lesson) {
+  return bestScores[lesson.name] >= PASS_PERCENT;
 }
 
 function isUnlocked(position) {
@@ -84,70 +94,37 @@ function isUnlocked(position) {
   return position === 0 || isPassed(lessons[position - 1]) || isPassed(lessons[position]);
 }
 
-// ---------- Audio ----------
-
-// Only accept Hong Kong Cantonese. Other Chinese voices would speak Mandarin.
-function findCantoneseVoice(voices) {
-  return voices.find((voice) => /^(zh[-_]HK|yue)/i.test(voice.lang));
-}
-
-function hasCantoneseAudio() {
-  if (!synth) return false;
-  const voices = synth.getVoices();
-  // An empty list can mean the voices are still loading, so give it a chance.
-  return voices.length === 0 || Boolean(findCantoneseVoice(voices));
-}
-
-function play(phrase) {
-  if (!hasCantoneseAudio()) {
-    showMessage(NO_VOICE);
-    return;
-  }
-
-  showMessage("");
-  synth.cancel(); // stop anything still playing
-
-  const speech = new SpeechSynthesisUtterance(phrase.characters);
-  const voice = findCantoneseVoice(synth.getVoices());
-  speech.lang = "zh-HK";
-  speech.rate = 0.85; // a little slower than normal, for learners
-  if (voice) speech.voice = voice;
-  speech.onerror = (event) => {
-    // These two just mean we stopped the audio ourselves.
-    if (event.error === "canceled" || event.error === "interrupted") return;
-    showMessage("The audio didn't play. Check your internet connection and try again.");
-  };
-  synth.speak(speech);
-}
-
 // ---------- Home ----------
+
+function lessonStatus(lesson, position) {
+  const best = bestScores[lesson.name];
+  if (!isUnlocked(position)) return `Locked. Score ${PASS_PERCENT}% in the ${lessons[position - 1].name} quiz to open`;
+  if (isPassed(lesson)) return `Passed. Best score ${best}%`;
+  if (best !== undefined) return `Best score ${best}%. You need ${PASS_PERCENT}%`;
+  if (isLearned(lesson)) return "Lesson done. Now pass the quiz";
+  return `${lesson.phrases.length} new phrases`;
+}
 
 function showHome() {
   $("lessons").replaceChildren(
-    ...lessons.map((item, position) => {
-      const passed = isPassed(item);
-      const unlocked = isUnlocked(position);
-      const best = bestScores[item.name];
-
-      let status = `${item.phrases.length} phrases and a quiz`;
-      if (!unlocked) status = `Locked. Score ${PASS_PERCENT}% in ${lessons[position - 1].name} to open`;
-      else if (passed) status = `Passed. Best score ${best}%`;
-      else if (best !== undefined) status = `Best score ${best}%. You need ${PASS_PERCENT}%`;
-
+    ...lessons.map((lesson, position) => {
       const text = element("span");
-      text.append(element("strong", "", item.name), element("small", "", status));
+      text.append(element("strong", "", lesson.name), element("small", "", lessonStatus(lesson, position)));
 
-      const badge = element("span", "badge", passed ? "✓" : String(position + 1));
+      const badge = element("span", "badge", isPassed(lesson) ? "✓" : String(position + 1));
       badge.setAttribute("aria-hidden", "true");
 
-      const button = element("button", "lesson");
-      button.type = "button";
-      button.disabled = !unlocked;
-      button.append(badge, text);
-      button.addEventListener("click", () => openLesson(item));
+      const open = button("lesson", badge, () => startLesson(lesson));
+      open.append(text);
+      open.disabled = !isUnlocked(position);
 
-      const row = element("li", passed ? "passed" : "");
-      row.append(button);
+      const row = element("li", isPassed(lesson) ? "passed" : "");
+      row.append(open);
+      if (isUnlocked(position) && isLearned(lesson)) {
+        const quiz = button("secondary quiz-button", "Take the quiz", () => startQuiz(lesson));
+        quiz.setAttribute("aria-label", `Take the ${lesson.name} quiz`);
+        row.append(quiz);
+      }
       return row;
     })
   );
@@ -155,270 +132,242 @@ function showHome() {
   const passedCount = lessons.filter(isPassed).length;
   $("intro").textContent =
     passedCount === 0
-      ? "Learn the flashcards, then pass the quiz to open the next lesson."
+      ? "Finish a lesson, then pass its quiz to open the next one."
       : `${passedCount} of ${lessons.length} lessons passed.`;
-  $("reset").hidden = Object.keys(bestScores).length === 0;
+  $("reset").hidden = !lessons.some(isLearned);
   showScreen("home");
 }
 
 $("reset").addEventListener("click", () => {
-  $("reset-dialog").returnValue = "";
-  $("reset-dialog").showModal();
-});
-
-$("reset-dialog").addEventListener("close", () => {
-  if ($("reset-dialog").returnValue !== "reset") return;
-  bestScores = {};
-  const saved = saveProgress();
-  showHome();
-  if (!saved) showMessage("Your browser wouldn't save the reset, so old scores may come back.");
-});
-
-// ---------- Flashcards ----------
-
-let cardIndex = 0;
-let revealed = false;
-let mode = "english"; // which side shows first: english, characters or sound
-
-function openLesson(item) {
-  lesson = item;
-  mode = document.querySelector("input[name=mode]:checked").value;
-  $("cards-title").textContent = lesson.name;
-  showScreen("cards");
-  goToCard(0);
-}
-
-function goToCard(newIndex) {
-  cardIndex = newIndex;
-  revealed = false;
-  if (synth) synth.cancel();
-  showMessage("");
-  renderCard();
-}
-
-function renderCard() {
-  const phrase = lesson.phrases[cardIndex];
-  const isLast = cardIndex === lesson.phrases.length - 1;
-
-  $("characters").textContent = phrase.characters;
-  $("jyutping").textContent = phrase.jyutping;
-  $("english").textContent = phrase.english;
-
-  $("characters").hidden = !revealed && mode !== "characters";
-  $("jyutping").hidden = !revealed;
-  $("english").hidden = !revealed && mode !== "english";
-
-  const prompts = {
-    english: "Say it aloud, then tap to check",
-    characters: "Read it aloud, then tap to check",
-    sound: "Play the audio, then tap to check",
-  };
-  $("hint").textContent = revealed ? "Tap to hide" : prompts[mode];
-
-  $("card-progress").textContent = `${cardIndex + 1} of ${lesson.phrases.length}`;
-  $("previous").disabled = cardIndex === 0;
-  $("next").textContent = isLast ? "Start quiz" : "Next";
-  $("next").className = isLast ? "primary" : "secondary";
-}
-
-$("card").addEventListener("click", () => {
-  revealed = !revealed;
-  renderCard();
-});
-$("play").addEventListener("click", () => play(lesson.phrases[cardIndex]));
-$("previous").addEventListener("click", () => goToCard(cardIndex - 1));
-$("next").addEventListener("click", () => {
-  if (cardIndex === lesson.phrases.length - 1) startQuiz();
-  else goToCard(cardIndex + 1);
-});
-$("modes").addEventListener("change", (event) => {
-  mode = event.target.value;
-  goToCard(cardIndex);
-});
-
-// ---------- Quiz ----------
-
-let questions = []; // [{ phrase, type: "listening" or "reading", options }]
-let questionIndex = 0;
-let correctCount = 0;
-let missed = [];
-
-function buildQuiz(canListen) {
-  const phrases = shuffle(lesson.phrases);
-  const typeAt = (i) => (i % 2 === 0 ? "listening" : "reading");
-
-  // Ask every phrase once, alternating the two types.
-  let picked = phrases.map((phrase, i) => ({ phrase, type: canListen ? typeAt(i) : "reading" }));
-  // If there's room, ask some again the other way round.
-  if (canListen) picked = picked.concat(phrases.map((phrase, i) => ({ phrase, type: typeAt(i + 1) })));
-
-  return shuffle(picked.slice(0, MAX_QUESTIONS)).map((question) => ({
-    ...question,
-    options: buildOptions(question.phrase),
-  }));
-}
-
-function buildOptions(phrase) {
-  // Wrong answers come from this lesson first, then from others if it's a short one.
-  const others = lessons.filter((item) => item !== lesson).flatMap((item) => item.phrases);
-  const candidates = [...shuffle(lesson.phrases), ...shuffle(others)].map((item) => item.english);
-  const wrong = [...new Set(candidates)].filter((english) => english !== phrase.english);
-  return shuffle([phrase.english, ...wrong.slice(0, OPTIONS_PER_QUESTION - 1)]);
-}
-
-function startQuiz() {
-  const canListen = hasCantoneseAudio();
-  questions = buildQuiz(canListen);
-  questionIndex = 0;
-  correctCount = 0;
-  missed = [];
-  $("quiz-title").textContent = `${lesson.name} quiz`;
-  $("quiz-notice").hidden = canListen;
-  showScreen("quiz");
-  showQuestion();
-}
-
-function showQuestion() {
-  const { phrase, type, options } = questions[questionIndex];
-  const listening = type === "listening";
-
-  if (synth) synth.cancel();
-  showMessage("");
-  $("quiz-progress").textContent = `${questionIndex + 1} of ${questions.length}`;
-  $("question").textContent = listening ? "What do you hear?" : "What does this mean?";
-  $("quiz-characters").textContent = phrase.characters;
-  $("quiz-characters").hidden = listening;
-  $("quiz-play").hidden = !listening;
-  $("no-audio").hidden = !listening;
-  $("feedback").replaceChildren();
-  $("quiz-next").hidden = true;
-
-  $("options").replaceChildren(
-    ...options.map((english) => {
-      const button = element("button", "option", english);
-      button.type = "button";
-      button.addEventListener("click", () => answer(english));
-      return button;
-    })
+  askToConfirm(
+    {
+      title: "Reset all progress?",
+      text: "This clears your scores and locks every lesson except the first. You can't undo it.",
+      yes: "Reset progress",
+      no: "Keep my progress",
+    },
+    () => {
+      bestScores = {};
+      learned = [];
+      const saved = saveProgress();
+      showHome();
+      if (!saved) showMessage("Your browser wouldn't save the reset, so old scores may come back.");
+    }
   );
-
-  $("question").focus({ preventScroll: true });
-  if (listening) play(phrase);
-}
-
-function answer(choice) {
-  const { phrase, type } = questions[questionIndex];
-  const isRight = choice === phrase.english;
-  if (isRight) correctCount++;
-  else if (!missed.includes(phrase)) missed.push(phrase);
-
-  for (const button of $("options").children) {
-    button.disabled = true;
-    if (button.textContent === phrase.english) button.classList.add("right");
-    else if (button.textContent === choice) button.classList.add("wrong");
-  }
-
-  const verdict = element("p");
-  verdict.append(element("strong", "", isRight ? "Correct" : `Not quite. It means “${phrase.english}”`));
-  const details = element("p");
-  details.append(charactersElement(phrase), " ", element("span", "jyutping", phrase.jyutping));
-  $("feedback").replaceChildren(verdict, details);
-
-  if (type === "reading") {
-    // Hearing it now helps, and can't give the answer away.
-    const listen = element("button", "secondary", "Play audio");
-    listen.type = "button";
-    listen.addEventListener("click", () => play(phrase));
-    $("feedback").append(listen);
-  }
-
-  $("no-audio").hidden = true;
-  $("quiz-next").textContent = questionIndex === questions.length - 1 ? "See my score" : "Next question";
-  $("quiz-next").hidden = false;
-  $("quiz-next").focus({ preventScroll: true });
-  $("quiz-next").scrollIntoView({ block: "nearest" });
-}
-
-$("quiz-play").addEventListener("click", () => play(questions[questionIndex].phrase));
-
-$("no-audio").addEventListener("click", () => {
-  // Turn this question and the rest into reading questions.
-  for (const question of questions.slice(questionIndex)) question.type = "reading";
-  showQuestion();
 });
 
-$("quiz-next").addEventListener("click", () => {
-  questionIndex++;
-  if (questionIndex < questions.length) showQuestion();
-  else finishQuiz();
+// ---------- The player ----------
+//
+// A run is one go at a lesson or quiz. The first exercise in the queue is on screen.
+// Right answers leave the queue. Wrong ones go to the back, to be asked again.
+
+let run = null;
+let markAnswer = null; // marks the exercise on screen; null once it's been marked
+
+function startLesson(lesson) {
+  startRun("lesson", lesson, buildLesson(lesson, isLearned(lesson)));
+}
+
+function startQuiz(lesson) {
+  startRun("quiz", lesson, buildQuiz(lesson, hasCantoneseAudio()));
+}
+
+function startRun(kind, lesson, exercises) {
+  run = {
+    kind,
+    lesson,
+    queue: exercises,
+    canListen: true,
+    finished: 0,
+    scored: 0, // exercises that count towards the score
+    firstTry: 0, // how many of those were right the first time
+    missed: [],
+  };
+  $("context").textContent = kind === "quiz" ? `${lesson.name} quiz` : lesson.name;
+  if (!hasCantoneseAudio()) {
+    stopListening();
+    $("context").textContent += ". No Cantonese voice found, so there are no listening questions.";
+  }
+  showScreen("exercise");
+  showExercise();
+}
+
+// Turn the listening questions that are left into reading ones.
+function stopListening() {
+  run.canListen = false;
+  for (const exercise of run.queue) if (exercise.type === "listen") exercise.type = "read";
+}
+
+function showExercise() {
+  const exercise = run.queue[0];
+  const type = EXERCISE_TYPES[exercise.type];
+
+  stopAudio();
+  showMessage("");
+  $("progress").max = run.finished + run.queue.length;
+  $("progress").value = run.finished;
+  $("instruction").textContent = type.instruction;
+  $("feedback").replaceChildren();
+  $("bottom-bar").className = "";
+  $("action").textContent = "Check";
+  $("action").disabled = true;
+  $("skip").hidden = exercise.type !== "listen";
+  $("skip").textContent = "I can't listen now";
+
+  $("area").replaceChildren();
+  markAnswer = type.show(exercise, {
+    area: $("area"),
+    lesson: run.lesson,
+    canListen: run.canListen,
+    ready: (isReady) => {
+      $("action").disabled = !isReady;
+    },
+  });
+
+  window.scrollTo(0, 0);
+  $("instruction").focus({ preventScroll: true });
+}
+
+$("skip").addEventListener("click", () => {
+  stopListening();
+  showExercise();
 });
 
-// ---------- Result ----------
+$("action").addEventListener("click", () => {
+  if (markAnswer) checkAnswer();
+  else continueRun();
+});
 
-function finishQuiz() {
-  const percent = Math.round((correctCount / questions.length) * 100);
-  const passed = percent >= PASS_PERCENT;
-  const position = lessons.indexOf(lesson);
-  const nextLesson = lessons[position + 1];
-  const wasNextLocked = nextLesson && !isUnlocked(position + 1);
+function checkAnswer() {
+  const exercise = run.queue[0];
+  const isRight = markAnswer();
+  markAnswer = null;
 
-  // Keep the best score, so a worse retry never locks a lesson again.
-  bestScores[lesson.name] = Math.max(percent, bestScores[lesson.name] ?? 0);
-  const saved = saveProgress();
+  if (!exercise.attempted) {
+    exercise.attempted = true;
+    run.scored++;
+    if (isRight) run.firstTry++;
+    else if (!run.missed.includes(exercise.item)) run.missed.push(exercise.item);
+  }
+  exercise.isRight = isRight;
 
-  $("result-title").textContent = passed ? "Lesson passed" : "Not there yet";
+  showMessage("");
+  $("skip").hidden = true;
+  $("bottom-bar").className = isRight ? "right" : "wrong";
+  $("feedback").replaceChildren(
+    element("strong", "", isRight ? "Correct" : "Not quite. This one will come back."),
+    answerDetails(exercise.item)
+  );
+  $("action").textContent = "Continue";
+  $("action").focus({ preventScroll: true });
+}
+
+// The right answer: characters, Jyutping, English and a way to hear it.
+function answerDetails(item) {
+  const text = element("div");
+  text.append(cantonese(item, true), element("div", "", item.english));
+  const details = element("div", "answer");
+  details.append(text, button("secondary", "Play", () => play(item.characters)));
+  return details;
+}
+
+function continueRun() {
+  const exercise = run.queue.shift();
+  if (exercise.isRight) run.finished++;
+  else run.queue.push(exercise);
+
+  if (run.queue.length > 0) showExercise();
+  else finishRun();
+}
+
+$("leave").addEventListener("click", () => {
+  const started = run.finished > 0 || run.queue.some((exercise) => exercise.attempted);
+  if (!started) {
+    showHome();
+    return;
+  }
+  askToConfirm(
+    {
+      title: `Leave this ${run.kind}?`,
+      text: "You'll start it from the beginning next time.",
+      yes: "Leave",
+      no: "Keep going",
+    },
+    showHome
+  );
+});
+
+// ---------- Results ----------
+
+function finishRun() {
+  const { kind, lesson, firstTry, scored, missed } = run;
+  const percent = Math.round((firstTry / scored) * 100);
+
+  let title = "Lesson complete";
+  let text = `First-try accuracy: ${firstTry} of ${scored} right the first time.`;
+  let main = ["Take the quiz", () => startQuiz(lesson)];
+  let again = ["Practise this lesson again", () => startLesson(lesson)];
+
+  if (kind === "lesson") {
+    if (!learned.includes(lesson.name)) learned.push(lesson.name);
+  } else {
+    const position = lessons.indexOf(lesson);
+    const next = lessons[position + 1];
+    const nextWasLocked = next && !isUnlocked(position + 1);
+    const passed = percent >= PASS_PERCENT;
+
+    // Keep the best score, so a worse retry never locks a lesson again.
+    bestScores[lesson.name] = Math.max(percent, bestScores[lesson.name] ?? 0);
+
+    title = passed ? "Quiz passed" : "Not there yet";
+    text = `You got ${firstTry} of ${scored} right the first time. `;
+    if (!passed) text += `You need ${PASS_PERCENT}% to pass.`;
+    else if (!next) text += "That's the last lesson for now.";
+    else if (nextWasLocked) text += `${next.name} is now open.`;
+
+    if (passed && next) main = [`Start ${next.name}`, () => startLesson(next)];
+    else main = ["Try the quiz again", () => startQuiz(lesson)];
+  }
+
+  if (!saveProgress()) text += " Your browser wouldn't save this, so it will be lost when you close the page.";
+
+  $("result-title").textContent = title;
   $("score").textContent = `${percent}%`;
-
-  let text = `You got ${correctCount} of ${questions.length} right. `;
-  if (!passed) text += `You need ${PASS_PERCENT}% to pass.`;
-  else if (!nextLesson) text += "That's the last lesson for now.";
-  else if (wasNextLocked) text += `${nextLesson.name} is now open.`;
-  if (!saved) text += " Your browser wouldn't save this score, so it will be lost when you close the page.";
   $("result-text").textContent = text;
+  [$("result-main").textContent, $("result-main").onclick] = main;
+  [$("result-again").textContent, $("result-again").onclick] = again;
 
   $("missed").hidden = missed.length === 0;
   $("missed-list").replaceChildren(
-    ...missed.map((phrase) => {
+    ...missed.map((item) => {
       const row = element("li");
-      row.append(
-        charactersElement(phrase), " ",
-        element("span", "jyutping", phrase.jyutping),
-        element("div", "", phrase.english)
-      );
+      row.append(answerDetails(item));
       return row;
     })
   );
-
-  const goNext = passed && nextLesson;
-  $("result-main").textContent = goNext ? `Start ${nextLesson.name}` : "Try the quiz again";
-  $("result-main").onclick = goNext ? () => openLesson(nextLesson) : startQuiz;
   showScreen("result");
 }
 
-$("result-review").addEventListener("click", () => openLesson(lesson));
 $("result-home").addEventListener("click", showHome);
-for (const button of document.querySelectorAll(".back")) button.addEventListener("click", showHome);
 
 // ---------- Start ----------
 
 // Each category is a lesson. Lessons follow the order they first appear in phrases.json.
 function groupIntoLessons(phrases) {
-  const groups = new Map();
+  const byName = new Map();
   for (const phrase of phrases) {
-    if (!groups.has(phrase.category)) groups.set(phrase.category, []);
-    groups.get(phrase.category).push(phrase);
+    if (!byName.has(phrase.category)) byName.set(phrase.category, { name: phrase.category, phrases: [] });
+    byName.get(phrase.category).phrases.push(phrase);
   }
-  return [...groups].map(([name, items]) => ({ name, phrases: items }));
+  return [...byName.values()];
 }
 
 async function start() {
-  if (synth) synth.getVoices(); // browsers load voices late, so ask early
-
   try {
     const response = await fetch("phrases.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     lessons = groupIntoLessons(await response.json());
-    if (lessons.length === 0) throw new Error("phrases.json is empty");
+    if (lessons.length === 0) throw new Error("phrases.json has no phrases");
   } catch (error) {
     console.error(error);
     $("intro").textContent = "Couldn't load the lessons.";
@@ -430,7 +379,8 @@ async function start() {
     return;
   }
 
-  bestScores = loadProgress();
+  bestScores = load(SCORES_KEY, {});
+  learned = load(LEARNED_KEY, []);
   showHome();
 }
 

@@ -7,6 +7,8 @@
   --muted: #52625b;
   --line: #b9c9c0;
   --red: #a92b20;
+  --tint: #d9eade;
+  --red-tint: #f8e1dd;
 }
 
 * { box-sizing: border-box; }
@@ -22,20 +24,12 @@ body {
 main {
   max-width: 30rem;
   margin: 0 auto;
-  padding: 1rem 1rem 2rem;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
+  padding: 1rem 1rem 0;
 }
 
 h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
 h2 { margin: 1.25rem 0 0.75rem; font-size: 1.15rem; line-height: 1.3; }
 h1:focus, h2:focus { outline: none; }
-header p { margin: 0; color: var(--muted); white-space: nowrap; }
 
 /* Buttons */
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -56,7 +50,7 @@ button:disabled { cursor: default; }
 .secondary:disabled { opacity: 0.45; }
 .danger { background: var(--red); border-color: var(--red); color: #fff; }
 
-.back, .link {
+.link {
   min-height: 2.75rem;
   padding: 0;
   border: 0;
@@ -129,87 +123,103 @@ button:disabled { cursor: default; }
 .lesson:disabled { border-color: var(--line); background: var(--paper); color: var(--muted); }
 .lesson:disabled .badge { border-color: var(--line); background: var(--paper); color: var(--muted); }
 
-/* Flashcards */
-fieldset { display: flex; margin: 1rem 0; padding: 0; border: 0; }
-legend { padding: 0 0 0.35rem; color: var(--muted); }
-fieldset label { flex: 1; position: relative; cursor: pointer; }
-fieldset input { position: absolute; opacity: 0; }
-
-fieldset span {
-  display: grid;
-  place-items: center;
-  min-height: 2.75rem;
-  border: 1px solid var(--green);
-  margin-left: -1px;
-  background: var(--card);
-}
-
-fieldset label:first-of-type span { border-radius: 0.5rem 0 0 0.5rem; margin-left: 0; }
-fieldset label:last-of-type span { border-radius: 0 0.5rem 0.5rem 0; }
-fieldset input:checked + span { background: var(--green); color: #fff; }
-fieldset input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 3px; }
-
-#card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  position: relative;
-  width: 100%;
-  min-height: 18rem;
-  margin-bottom: 1rem;
-  padding: 2rem 1.25rem 3rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  text-align: center;
-  text-wrap: balance;
-}
-
-#hint { position: absolute; bottom: 1rem; color: var(--muted); }
-#english { font-size: 1.4rem; line-height: 1.3; }
-
-nav { display: flex; gap: 0.75rem; margin: 0.75rem 0 1.5rem; }
+.quiz-button { position: relative; margin-top: 0.5rem; background: var(--paper); }
 
 summary { min-height: 2.75rem; padding: 0.6rem 0; cursor: pointer; }
+details { margin-bottom: 1rem; }
 details p { margin: 0 0 0.5rem; }
 details ol { margin: 0; padding-left: 1.5rem; }
 
-/* Quiz */
-#quiz-notice { margin: 0.75rem 0 0; color: var(--muted); }
-#quiz-characters { margin: 1rem 0; text-align: center; text-wrap: balance; }
-#options { display: grid; gap: 0.6rem; margin-top: 1rem; }
+/* Exercises */
+#exercise {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 1rem);
+  min-height: calc(100dvh - 1rem);
+}
+
+#top-bar { display: flex; align-items: center; gap: 1rem; }
+
+progress {
+  flex: 1;
+  height: 0.9rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--line);
+  appearance: none;
+}
+
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--green); }
+progress::-moz-progress-bar { background: var(--green); }
+
+#context { margin: 0.25rem 0; color: var(--muted); }
+#instruction { margin-bottom: 1rem; font-size: 1.35rem; }
+
+.cantonese { display: inline-block; }
+.cantonese .characters, .cantonese .jyutping { display: block; }
+
+.prompt { margin: 0.5rem 0 1rem; text-align: center; text-wrap: balance; }
+.prompt-english { margin: 0.5rem 0 1rem; font-size: 1.5rem; line-height: 1.3; }
+
+.options { display: grid; gap: 0.6rem; margin-top: 1rem; }
 
 .option {
+  position: relative;
   min-height: 3.25rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--green);
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  border: 2px solid var(--line);
   border-radius: 0.75rem;
   background: var(--card);
   text-align: left;
 }
 
-.option:disabled { border-color: var(--line); color: var(--muted); }
-.option.right { border: 2px solid var(--green); color: var(--green); font-weight: 600; }
-.option.wrong { border: 2px solid var(--red); color: var(--red); }
+.option .characters { font-size: 1.5rem; }
+.option .jyutping { font-size: 1rem; }
+.option[aria-pressed="true"] { border-color: var(--green); background: var(--tint); }
+.option:disabled { color: var(--muted); }
+.option.right { border-color: var(--green); background: var(--tint); color: var(--green); font-weight: 600; }
+.option.wrong { border-color: var(--red); background: var(--red-tint); color: var(--red); }
 
-#feedback { margin: 1rem 0; }
-#feedback:empty { margin: 0; }
-#feedback p { margin: 0; }
-#feedback .characters { font-size: 1.75rem; }
-#feedback button { margin-top: 0.75rem; }
+/* A tick or cross, so marking doesn't rely on colour alone */
+.option.right::after, .option.wrong::after {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  transform: translateY(-50%);
+}
+.option.right::after { content: "✓"; }
+.option.wrong::after { content: "✗"; }
 
+/* Check and Continue stay within reach at the bottom of the screen */
+#bottom-bar {
+  position: sticky;
+  bottom: 0;
+  margin: auto -1rem 0;
+  padding: 1rem;
+  background: var(--paper);
+}
+
+#bottom-bar.right { background: var(--tint); border-top: 2px solid var(--green); }
+#bottom-bar.wrong { background: var(--red-tint); border-top: 2px solid var(--red); }
+#bottom-bar.right strong { color: var(--green); }
+#bottom-bar.wrong strong { color: var(--red); }
+#action:disabled { background: transparent; border-color: var(--line); color: var(--muted); }
+#feedback:not(:empty) { margin-bottom: 0.75rem; }
+
+.answer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.answer .characters { font-size: 1.5rem; }
+.answer .jyutping { font-size: 1rem; }
+.answer button { flex: none; width: auto; min-height: 2.75rem; }
 /* Result */
 #score { margin: 0.5rem 0 0; font-size: 3.5rem; font-weight: 700; line-height: 1.2; color: var(--green); }
 #result-text { margin: 0 0 1.5rem; }
 #missed-list { margin: 0 0 1.5rem; padding: 0; list-style: none; }
 #missed-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-#missed-list .characters { font-size: 1.5rem; }
-#missed-list .jyutping { font-size: 1rem; }
-#result button + button { margin-top: 0.75rem; }
+#result > button + button { margin-top: 0.75rem; }
 
-/* Reset dialog */
+/* Confirmation dialog */
 dialog {
   width: min(26rem, calc(100% - 2rem));
   padding: 1.25rem;
@@ -221,3 +231,5 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 dialog h2 { margin-top: 0; }
 dialog form { display: grid; gap: 0.75rem; }
+
+#home, #result { padding-bottom: 2rem; }
