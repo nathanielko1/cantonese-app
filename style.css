@@ -219,6 +219,22 @@ progress::-moz-progress-bar { background: var(--green); }
 .tile .jyutping { font-size: 0.95rem; }
 .tiles .tile:disabled { opacity: 0.3; }
 
+/* Matching */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.match-column { display: grid; grid-auto-rows: 1fr; gap: 0.6rem; }
+.match .tile { position: relative; padding-right: 1.75rem; text-align: left; line-height: 1.3; }
+.match .tile[aria-pressed="true"] { border-color: var(--green); background: var(--tint); }
+.match .tile:disabled { color: var(--ink); }
+.match .tile.wrong { border-color: var(--red); background: var(--red-tint); }
+.pair-number { position: absolute; top: 0.35rem; right: 0.6rem; font-weight: 700; color: var(--green); }
+.wrong .pair-number { color: var(--red); }
+.wrong .pair-number::after { content: " ✗"; }
+
+.pairs { margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.pairs li { display: flex; align-items: baseline; gap: 0.75rem; line-height: 1.4; }
+.pairs .cantonese { flex: none; }
+.pairs .cantonese span { display: inline; margin-right: 0.4rem; font-size: 1rem; }
+
 /* Check and Continue stay within reach at the bottom of the screen */
 #bottom-bar {
   position: sticky;

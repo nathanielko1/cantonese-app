@@ -247,7 +247,11 @@ function checkAnswer() {
     exercise.attempted = true;
     run.scored++;
     if (isRight) run.firstTry++;
-    else if (!run.missed.includes(exercise.item)) run.missed.push(exercise.item);
+    else {
+      for (const item of exercise.wrongItems ?? [exercise.item]) {
+        if (!run.missed.includes(item)) run.missed.push(item);
+      }
+    }
   }
   exercise.isRight = isRight;
 
@@ -256,7 +260,7 @@ function checkAnswer() {
   $("bottom-bar").className = isRight ? "right" : "wrong";
   $("feedback").replaceChildren(
     element("strong", "", isRight ? "Correct" : "Not quite. This one will come back."),
-    answerDetails(exercise.item)
+    exercise.items ? pairDetails(exercise.items) : answerDetails(exercise.item)
   );
   $("action").textContent = "Continue";
   $("action").focus({ preventScroll: true });
@@ -270,6 +274,17 @@ function answerDetails(item) {
   const details = element("div", "answer");
   details.append(text, button("secondary", "Play", () => play(item.characters)));
   return details;
+}
+
+// The right pairs, one to a line.
+function pairDetails(items) {
+  const list = element("ul", "pairs");
+  for (const item of items) {
+    const row = element("li");
+    row.append(cantonese(item, true), element("span", "", item.english));
+    list.append(row);
+  }
+  return list;
 }
 
 function continueRun() {

@@ -1,9 +1,11 @@
 // Which exercises a lesson or quiz contains, and how each type looks and is marked.
 //
 // An exercise is { type, item }, where item is the phrase or sentence it practises.
+// Matching has { type, items } instead, because it practises several at once.
 
 const MAX_QUIZ_QUESTIONS = 10;
 const CHOICES = 4;
+const PAIRS = 4;
 const SENTENCES_PER_LESSON = 2;
 const EXTRA_TILES = 2;
 
@@ -27,6 +29,8 @@ function buildLesson(lesson, alreadyLearned) {
     if (i > 0) exercises.push(second[i - 1]);
   });
   exercises.push(second[second.length - 1]);
+
+  exercises.push({ type: "match", items: shuffle(lesson.phrases).slice(0, PAIRS) });
 
   // Fill in the blank comes first, because it shows what the other words mean.
   const sentences = shuffle(lesson.sentences).slice(0, SENTENCES_PER_LESSON);
@@ -157,6 +161,67 @@ const EXERCISE_TYPES = {
       area.append(element("p", "prompt-english", item.english));
       const choices = pickChoices(item, lesson, "characters");
       return addChoices(area, choices, item, (choice) => cantonese(choice, true), ready);
+    },
+  },
+
+  match: {
+    instruction: "Match the pairs",
+    show(exercise, { area, ready }) {
+      const { items } = exercise;
+      const sides = { left: shuffle(items), right: shuffle(items) };
+      const pairs = []; // [{ left, right }], in the order they were made
+      let waiting = null; // the tile tapped first, as { side, item }
+
+      function tap(side, item) {
+        const paired = pairs.findIndex((pair) => pair[side] === item);
+        if (paired >= 0) {
+          pairs.splice(paired, 1); // tapping a finished pair splits it up again
+          waiting = null;
+        } else if (waiting && waiting.side !== side) {
+          pairs.push({ [side]: item, [waiting.side]: waiting.item });
+          waiting = null;
+        } else {
+          waiting = waiting && waiting.item === item ? null : { side, item };
+        }
+        update();
+      }
+
+      const tiles = [];
+      const board = element("div", "match");
+      for (const side of ["left", "right"]) {
+        const column = element("div", "match-column");
+        for (const item of sides[side]) {
+          const content = side === "left" ? cantonese(item, true) : item.english;
+          const node = button("tile", content, () => tap(side, item));
+          const number = element("span", "pair-number");
+          node.append(number);
+          column.append(node);
+          tiles.push({ side, item, node, number });
+        }
+        board.append(column);
+      }
+      area.append(element("p", "", "Tap one from each side. Tap a pair again to undo it."), board);
+
+      function update() {
+        for (const { side, item, node, number } of tiles) {
+          const position = pairs.findIndex((pair) => pair[side] === item);
+          const isWaiting = waiting !== null && waiting.side === side && waiting.item === item;
+          number.textContent = position >= 0 ? String(position + 1) : "";
+          node.setAttribute("aria-pressed", String(position >= 0 || isWaiting));
+        }
+        ready(pairs.length === items.length);
+      }
+      update();
+
+      return () => {
+        exercise.wrongItems = pairs.filter((pair) => pair.left !== pair.right).map((pair) => pair.left);
+        for (const { side, item, node } of tiles) {
+          const pair = pairs.find((other) => other[side] === item);
+          node.disabled = true;
+          node.classList.add(pair.left === pair.right ? "right" : "wrong");
+        }
+        return exercise.wrongItems.length === 0;
+      };
     },
   },
 
