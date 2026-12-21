@@ -50,6 +50,16 @@ Pass every lesson in a chapter to open its quiz. It has up to 15 questions, or 2
 
 After you check your answer, you see the whole conversation in both languages. Score 80% or higher to complete the chapter and open the next one.
 
+### Light and dark mode
+
+Use the link at the top of the home screen to switch. The app follows your computer's setting until you choose, then remembers your choice.
+
+### Test mode
+
+To look ahead at later lessons, press **Turn on test mode** at the bottom of the home screen. Every open lesson and quiz then gets a **Give me 100%** button, and there's a **Finish with 100%** link inside each one.
+
+Test mode uses a copy of your progress, so your real scores don't change. Turn it off to go back to them. Turning it on again starts a fresh copy.
+
 ### If you can't listen or speak
 
 **I can't listen now** switches the remaining listening questions to reading, and turns off automatic audio and the right and wrong sounds until you leave or finish. **I can't speak now** skips the rest of the speaking. If the browser has no Cantonese voice, there are no listening questions.
@@ -130,6 +140,8 @@ The `category` is the lesson name. A new category makes a new lesson, which you 
 ```
 
 Give each one a different `setting`, and give one of your lines `wrong` choices, because that's the line you'll be asked about. On its own, `wrong` lists whole replies. Add a `blank` to that line to ask for a missing word instead. Each quiz uses up to four of each kind.
+
+**`pictures`** sets the large faint character behind each lesson on the home screen. A lesson that isn't listed uses the first character of its first phrase.
 
 **`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after the first "new word" question in each chapter that includes it.
 

@@ -4,6 +4,12 @@
     { "name": "Real conversations", "lessons": ["I am, you are", "Meeting people", "Numbers to 99", "Bigger numbers", "How are you?", "Have, want and like", "Question words", "Keep the chat going"] }
   ],
 
+  "pictures": {
+    "Greetings": "你", "Numbers": "五", "Food": "食",
+    "I am, you are": "我", "Meeting people": "友", "Numbers to 99": "九", "Bigger numbers": "百",
+    "How are you?": "好", "Have, want and like": "想", "Question words": "邊", "Keep the chat going": "講"
+  },
+
   "phrases": [
     { "english": "Hello", "characters": "你好", "jyutping": "nei5 hou2", "category": "Greetings", "verified": false,
       "words": [["你", "nei5", "you", "Hello"], ["好", "hou2", "good", "Hello"]] },

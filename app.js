@@ -6,7 +6,12 @@ const SCORES_KEY = "cantonese-progress"; // { Greetings: 90 }, the best quiz sco
 const LEARNED_KEY = "cantonese-learned"; // ["Greetings"], the lessons finished at least once
 const UNFINISHED_KEY = "cantonese-unfinished"; // lessons and quizzes you're partway through
 
-let lessons = []; // [{ id: "Greetings", name: "Greetings", phrases: [...], sentences: [...] }, ...]
+const TEST_MODE_KEY = "cantonese-test-mode";
+const THEME_KEY = "cantonese-theme"; // index.html reads this too, before the page is drawn
+const COLOURS = 5; // how many lesson colours style.css has
+
+let lessons = [];
+let pictures = {}; // the character drawn behind each lesson // [{ id: "Greetings", name: "Greetings", phrases: [...], sentences: [...] }, ...]
 let chapters = []; // [{ id: "chapter The basics", name: "The basics", lessons: [...], dialogues: [...] }, ...]
 let path = []; // every step in order: a chapter's lessons, then the chapter itself for its quiz
 let bestScores = {};
@@ -36,6 +41,7 @@ function shuffle(items) {
 }
 
 function showScreen(id) {
+  document.querySelectorAll(".confetti").forEach((old) => old.remove());
   resetAudio();
   hideWordHelp();
   for (const section of document.querySelectorAll("section")) section.hidden = section.id !== id;
@@ -65,6 +71,36 @@ function askToConfirm({ title, text, yes, no }, onYes) {
 
 // ---------- Saved progress ----------
 
+// Test mode keeps its own copy of everything, so it never touches your real progress.
+let testMode = false;
+
+function progressKey(key) {
+  return testMode ? `${key}-test` : key;
+}
+
+function loadProgress() {
+  bestScores = load(progressKey(SCORES_KEY), {});
+  learned = load(progressKey(LEARNED_KEY), []);
+  unfinished = load(progressKey(UNFINISHED_KEY), {});
+}
+
+// For small choices, where it doesn't matter much if the browser won't save them.
+function loadSetting(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function saveSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn("Couldn't save that setting", error);
+  }
+}
+
 function load(key, fallback) {
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -78,9 +114,9 @@ function load(key, fallback) {
 // Returns false if the browser wouldn't save it.
 function saveProgress() {
   try {
-    localStorage.setItem(SCORES_KEY, JSON.stringify(bestScores));
-    localStorage.setItem(LEARNED_KEY, JSON.stringify(learned));
-    localStorage.setItem(UNFINISHED_KEY, JSON.stringify(unfinished));
+    localStorage.setItem(progressKey(SCORES_KEY), JSON.stringify(bestScores));
+    localStorage.setItem(progressKey(LEARNED_KEY), JSON.stringify(learned));
+    localStorage.setItem(progressKey(UNFINISHED_KEY), JSON.stringify(unfinished));
     return true;
   } catch (error) {
     console.error("Couldn't save progress", error);
@@ -191,7 +227,13 @@ function stepRow(step, label) {
   open.append(text);
   open.disabled = !isUnlocked(step);
 
-  const row = element("li", isPassed(step) ? "passed" : "");
+  // A big faint character, as decoration
+  const picture = element("span", "picture", step.isChapter ? "傾" : pictures[step.name] ?? step.phrases[0].characters[0]);
+  picture.lang = "zh-HK";
+  picture.setAttribute("aria-hidden", "true");
+  open.append(picture);
+
+  const row = element("li", `color-${step.colour}${isPassed(step) ? " passed" : ""}`);
   row.append(open);
   if (!step.isChapter && isUnlocked(step) && isLearned(step)) {
     const verb = loadRun("quiz", step) ? "Continue" : "Take";
@@ -199,8 +241,62 @@ function stepRow(step, label) {
     quiz.setAttribute("aria-label", `${verb} the ${quizName(step)}`);
     row.append(quiz);
   }
+  if (testMode && isUnlocked(step) && bestScores[step.id] !== 100) {
+    const pass = button("secondary test-button", "Give me 100%", () => passForTesting(step));
+    pass.setAttribute("aria-label", `Give me 100% in ${step.isChapter ? quizName(step) : step.name}`);
+    row.append(pass);
+  }
   return row;
 }
+
+// ---------- Test mode ----------
+
+function setTestMode(isOn) {
+  testMode = isOn;
+  saveSetting(TEST_MODE_KEY, isOn ? "on" : "off");
+  if (isOn) saveProgress(); // start from a copy of your real progress
+  else loadProgress(); // go back to your real progress
+  showHome();
+}
+
+function passForTesting(step) {
+  if (!step.isChapter && !learned.includes(step.name)) learned.push(step.name);
+  bestScores[step.id] = 100;
+  delete unfinished[`lesson ${step.id}`];
+  delete unfinished[`quiz ${step.id}`];
+  saveProgress();
+
+  // Stay where you are on the page, ready to press the next one.
+  const position = window.scrollY;
+  showHome();
+  window.scrollTo(0, position);
+  const next = document.querySelector(".test-button");
+  if (next) next.focus({ preventScroll: true });
+}
+
+$("test-mode").addEventListener("click", () => setTestMode(!testMode));
+
+$("finish-test").addEventListener("click", () => {
+  const total = run.finished + run.queue.length;
+  Object.assign(run, { queue: [], finished: total, scored: total, firstTry: total, missed: [] });
+  finishRun();
+});
+
+// ---------- Light and dark ----------
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+}
+
+$("theme").addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  saveSetting(THEME_KEY, theme);
+});
+setTheme(document.documentElement.dataset.theme);
+
+// ---------- Drawing the home screen ----------
 
 function showHome() {
   $("chapters").replaceChildren(
@@ -208,7 +304,16 @@ function showHome() {
       const steps = path.filter((step) => step === chapter || chapter.lessons.includes(step));
       const list = element("ol", "lessons");
       list.append(...steps.map((step, j) => stepRow(step, step.isChapter ? "★" : String(j + 1))));
-      return [element("h2", "", `Chapter ${i + 1}: ${chapter.name}`), list];
+
+      const done = steps.filter(isPassed).length;
+      const bar = element("progress");
+      bar.max = steps.length;
+      bar.value = done;
+      bar.setAttribute("aria-label", `${done} of ${steps.length} done`);
+
+      const heading = element("div", "chapter-heading");
+      heading.append(element("span", "chapter-number", `Chapter ${i + 1}`), element("h2", "", chapter.name), bar);
+      return [heading, list];
     })
   );
 
@@ -217,14 +322,16 @@ function showHome() {
     passedCount === 0
       ? "Finish a lesson, then pass its quiz to open the next one."
       : `${passedCount} of ${lessons.length} lessons passed.`;
+  $("test-mode").textContent = testMode ? "Turn off test mode" : "Turn on test mode";
+  $("test-notice").hidden = !testMode;
   $("reset").hidden = !lessons.some(isLearned) && Object.keys(unfinished).length === 0;
   showScreen("home");
 }
 $("reset").addEventListener("click", () => {
   askToConfirm(
     {
-      title: "Reset all progress?",
-      text: "This clears your scores and unfinished lessons, and locks every lesson except the first. You can't undo it.",
+      title: testMode ? "Reset test progress?" : "Reset all progress?",
+      text: testMode ? "This only clears your progress in test mode. Your real progress stays as it is." : "This clears your scores and unfinished lessons, and locks every lesson except the first. You can't undo it.",
       yes: "Reset progress",
       no: "Keep my progress",
     },
@@ -271,6 +378,8 @@ function newRun(exercises) {
 
 function startRun(kind, lesson, progress) {
   run = { kind, lesson, canListen: true, isQuiet: false, ...progress };
+  $("exercise").className = `color-${lesson.colour}`;
+  $("finish-test").hidden = !testMode;
   $("context").textContent = kind === "quiz" ? quizName(lesson) : lesson.name;
   if (!hasCantoneseAudio()) {
     stopListening();
@@ -480,8 +589,25 @@ function finishRun() {
       return row;
     })
   );
+  $("result").className = `color-${lesson.colour}`;
   showScreen("result");
+  if (isSuccess) showConfetti();
   if (isSuccess && !run.isQuiet) playCompleteSound();
+}
+
+function showConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const confetti = element("div", "confetti");
+  confetti.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 40; i++) {
+    const piece = element("span", `color-${(i % COLOURS) + 1}`);
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.animationDelay = `${Math.random() * 0.6}s`;
+    piece.style.animationDuration = `${1.6 + Math.random() * 1.2}s`;
+    confetti.append(piece);
+  }
+  document.body.append(confetti);
+  setTimeout(() => confetti.remove(), 3500);
 }
 
 $("result-home").addEventListener("click", showHome);
@@ -562,7 +688,11 @@ async function start() {
     lessons = groupIntoLessons(data);
     chapters = groupIntoChapters(data);
     path = chapters.flatMap((chapter) => (chapter.hasQuiz ? [...chapter.lessons, chapter] : chapter.lessons));
+    path.forEach((step, i) => {
+      step.colour = (i % COLOURS) + 1;
+    });
     notes = data.notes ?? {};
+    pictures = data.pictures ?? {};
     if (lessons.length === 0) throw new Error("phrases.json has no phrases");
   } catch (error) {
     console.error(error);
@@ -575,9 +705,8 @@ async function start() {
     return;
   }
 
-  bestScores = load(SCORES_KEY, {});
-  learned = load(LEARNED_KEY, []);
-  unfinished = load(UNFINISHED_KEY, {});
+  testMode = loadSetting(TEST_MODE_KEY) === "on";
+  loadProgress();
   showHome();
 }
 
