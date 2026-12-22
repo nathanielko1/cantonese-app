@@ -10,8 +10,8 @@ const TEST_MODE_KEY = "cantonese-test-mode";
 const THEME_KEY = "cantonese-theme"; // index.html reads this too, before the page is drawn
 const COLOURS = 5; // how many lesson colours style.css has
 
-let lessons = [];
-let pictures = {}; // the character drawn behind each lesson // [{ id: "Greetings", name: "Greetings", phrases: [...], sentences: [...] }, ...]
+let pictures = {}; // { Greetings: "你" }, the character drawn behind each lesson
+let lessons = []; // [{ id: "Greetings", name: "Greetings", phrases: [...], sentences: [...] }, ...]
 let chapters = []; // [{ id: "chapter The basics", name: "The basics", lessons: [...], dialogues: [...] }, ...]
 let path = []; // every step in order: a chapter's lessons, then the chapter itself for its quiz
 let bestScores = {};
@@ -153,6 +153,7 @@ function loadRun(kind, lesson) {
   if (!saved) return null;
 
   const everything = [...lesson.phrases, ...lesson.sentences, ...(lesson.dialogues ?? [])];
+  if (lesson.isChapter) everything.push(...earlierPhrases(lesson)); // for its review questions
   const find = (key) => {
     const item = everything.find((other) => itemKey(other) === key);
     if (!item) throw new Error(`${key} is no longer in this lesson`);
@@ -495,7 +496,7 @@ function checkAnswer() {
   $("feedback").replaceChildren(
     element("strong", "", verdict),
     feedbackDetails(exercise),
-    ...(exercise.type === "new" ? wordNotes(exercise.item, run.lesson) : [])
+    ...(exercise.type === "new" ? wordNotes(exercise.item) : [])
   );
   $("action").textContent = "Continue";
   $("action").focus({ preventScroll: true });

@@ -1,13 +1,16 @@
 {
   "chapters": [
     { "name": "The basics", "lessons": ["Greetings", "Numbers", "Food"] },
-    { "name": "Real conversations", "lessons": ["I am, you are", "Meeting people", "Numbers to 99", "Bigger numbers", "How are you?", "Have, want and like", "Question words", "Keep the chat going"] }
+    { "name": "Real conversations", "lessons": ["I am, you are", "Meeting people", "Numbers to 99", "Bigger numbers", "How are you?", "Have, want and like", "Question words", "Keep the chat going"] },
+    { "name": "Everyday life", "lessons": ["My family", "My day", "Days and times", "Done and not yet", "This, that and how many", "Getting around", "Finding your way", "Shopping"] }
   ],
 
   "pictures": {
     "Greetings": "你", "Numbers": "五", "Food": "食",
     "I am, you are": "我", "Meeting people": "友", "Numbers to 99": "九", "Bigger numbers": "百",
-    "How are you?": "好", "Have, want and like": "想", "Question words": "邊", "Keep the chat going": "講"
+    "How are you?": "好", "Have, want and like": "想", "Question words": "邊", "Keep the chat going": "講",
+    "My family": "家", "My day": "返", "Days and times": "日", "Done and not yet": "咗",
+    "This, that and how many": "杯", "Getting around": "車", "Finding your way": "路", "Shopping": "買"
   },
 
   "phrases": [
@@ -145,7 +148,90 @@
     { "english": "I'm learning Cantonese", "characters": "我學緊廣東話", "jyutping": "ngo5 hok6 gan2 gwong2 dung1 waa2", "category": "Keep the chat going", "verified": false,
       "words": [["我", "ngo5", "I", "I'm"], ["學", "hok6", "learn", "learning"], ["緊", "gan2", "(happening now)"], ["廣東話", "gwong2 dung1 waa2", "Cantonese", "Cantonese"]] },
     { "english": "Wait a moment", "characters": "等陣", "jyutping": "dang2 zan6", "category": "Keep the chat going", "verified": false,
-      "words": [["等", "dang2", "wait", "Wait"], ["陣", "zan6", "a moment", "a moment"]] }
+      "words": [["等", "dang2", "wait", "Wait"], ["陣", "zan6", "a moment", "a moment"]] },
+
+    { "english": "Mum", "characters": "媽媽", "jyutping": "maa4 maa1", "category": "My family", "verified": false },
+    { "english": "Dad", "characters": "爸爸", "jyutping": "baa4 baa1", "category": "My family", "verified": false },
+    { "english": "Older brother", "characters": "哥哥", "jyutping": "go4 go1", "category": "My family", "verified": false },
+    { "english": "Older sister", "characters": "家姐", "jyutping": "gaa1 ze1", "category": "My family", "verified": false },
+    { "english": "Younger brother", "characters": "細佬", "jyutping": "sai3 lou2", "category": "My family", "verified": false },
+    { "english": "Younger sister", "characters": "細妹", "jyutping": "sai3 mui2", "category": "My family", "verified": false },
+    { "english": "My family", "characters": "我屋企人", "jyutping": "ngo5 uk1 kei2 jan4", "category": "My family", "verified": false,
+      "words": [["我", "ngo5", "my", "My"], ["屋企人", "uk1 kei2 jan4", "family", "family"]] },
+
+    { "english": "Get up", "characters": "起身", "jyutping": "hei2 san1", "category": "My day", "verified": false },
+    { "english": "Go to work", "characters": "返工", "jyutping": "faan1 gung1", "category": "My day", "verified": false },
+    { "english": "Go to school", "characters": "返學", "jyutping": "faan1 hok6", "category": "My day", "verified": false },
+    { "english": "Go home", "characters": "返屋企", "jyutping": "faan1 uk1 kei2", "category": "My day", "verified": false,
+      "words": [["返", "faan1", "go back", "Go"], ["屋企", "uk1 kei2", "home", "home"]] },
+    { "english": "Watch TV", "characters": "睇電視", "jyutping": "tai2 din6 si6", "category": "My day", "verified": false,
+      "words": [["睇", "tai2", "watch, look at", "Watch"], ["電視", "din6 si6", "TV", "TV"]] },
+    { "english": "Buy things", "characters": "買嘢", "jyutping": "maai5 je5", "category": "My day", "verified": false,
+      "words": [["買", "maai5", "buy", "Buy"], ["嘢", "je5", "things", "things"]] },
+    { "english": "Sleep", "characters": "瞓覺", "jyutping": "fan3 gaau3", "category": "My day", "verified": false },
+
+    { "english": "Today", "characters": "今日", "jyutping": "gam1 jat6", "category": "Days and times", "verified": false },
+    { "english": "Tomorrow", "characters": "聽日", "jyutping": "ting1 jat6", "category": "Days and times", "verified": false },
+    { "english": "Yesterday", "characters": "尋日", "jyutping": "cam4 jat6", "category": "Days and times", "verified": false },
+    { "english": "Monday", "characters": "星期一", "jyutping": "sing1 kei4 jat1", "category": "Days and times", "verified": false },
+    { "english": "Sunday", "characters": "星期日", "jyutping": "sing1 kei4 jat6", "category": "Days and times", "verified": false },
+    { "english": "In the morning", "characters": "朝早", "jyutping": "ziu1 zou2", "category": "Days and times", "verified": false },
+    { "english": "Half past three", "characters": "三點半", "jyutping": "saam1 dim2 bun3", "category": "Days and times", "verified": false,
+      "words": [["三", "saam1", "three", "three"], ["點", "dim2", "o'clock"], ["半", "bun3", "half", "Half past"]] },
+
+    { "english": "I've eaten", "characters": "我食咗", "jyutping": "ngo5 sik6 zo2", "category": "Done and not yet", "verified": false,
+      "words": [["我", "ngo5", "I", "I've"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)"]] },
+    { "english": "Not yet", "characters": "未呀", "jyutping": "mei6 aa3", "category": "Done and not yet", "verified": false,
+      "words": [["未", "mei6", "not yet", "Not yet"], ["呀", "aa3", "(softens a sentence)"]] },
+    { "english": "I didn't go", "characters": "我冇去", "jyutping": "ngo5 mou5 heoi3", "category": "Done and not yet", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["冇去", "mou5 heoi3", "didn't go", "didn't go"]] },
+    { "english": "I've been to Hong Kong", "characters": "我去過香港", "jyutping": "ngo5 heoi3 gwo3 hoeng1 gong2", "category": "Done and not yet", "verified": false,
+      "words": [["我", "ngo5", "I", "I've"], ["去", "heoi3", "go", "been to"], ["過", "gwo3", "(have done before)"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"]] },
+    { "english": "Finished eating", "characters": "食完", "jyutping": "sik6 jyun4", "category": "Done and not yet", "verified": false,
+      "words": [["食", "sik6", "eat", "eating"], ["完", "jyun4", "finish", "Finished"]] },
+    { "english": "Already", "characters": "已經", "jyutping": "ji5 ging1", "category": "Done and not yet", "verified": false },
+    { "english": "Just now", "characters": "頭先", "jyutping": "tau4 sin1", "category": "Done and not yet", "verified": false },
+
+    { "english": "That one", "characters": "嗰個", "jyutping": "go2 go3", "category": "This, that and how many", "verified": false },
+    { "english": "These", "characters": "呢啲", "jyutping": "ni1 di1", "category": "This, that and how many", "verified": false },
+    { "english": "Those", "characters": "嗰啲", "jyutping": "go2 di1", "category": "This, that and how many", "verified": false },
+    { "english": "A cup of tea", "characters": "一杯茶", "jyutping": "jat1 bui1 caa4", "category": "This, that and how many", "verified": false,
+      "words": [["一", "jat1", "one", "A"], ["杯", "bui1", "cup of", "cup of"], ["茶", "caa4", "tea", "tea"]] },
+    { "english": "A bowl of rice", "characters": "一碗飯", "jyutping": "jat1 wun2 faan6", "category": "This, that and how many", "verified": false,
+      "words": [["一", "jat1", "one", "A"], ["碗", "wun2", "bowl of", "bowl of"], ["飯", "faan6", "cooked rice", "rice"]] },
+    { "english": "Two people", "characters": "兩個人", "jyutping": "loeng5 go3 jan4", "category": "This, that and how many", "verified": false,
+      "words": [["兩", "loeng5", "two (of something)", "Two"], ["個", "go3", "(counting word)"], ["人", "jan4", "person", "people"]] },
+    { "english": "How many people?", "characters": "幾多個人呀？", "jyutping": "gei2 do1 go3 jan4 aa3", "category": "This, that and how many", "verified": false,
+      "words": [["幾多", "gei2 do1", "how many", "How many"], ["個", "go3", "(counting word)"], ["人", "jan4", "person", "people"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "MTR (metro)", "characters": "地鐵", "jyutping": "dei6 tit3", "category": "Getting around", "verified": false },
+    { "english": "Bus", "characters": "巴士", "jyutping": "baa1 si2", "category": "Getting around", "verified": false },
+    { "english": "Taxi", "characters": "的士", "jyutping": "dik1 si2", "category": "Getting around", "verified": false },
+    { "english": "Station or stop", "characters": "站", "jyutping": "zaam6", "category": "Getting around", "verified": false },
+    { "english": "Take the bus", "characters": "搭巴士", "jyutping": "daap3 baa1 si2", "category": "Getting around", "verified": false,
+      "words": [["搭", "daap3", "take, ride", "Take"], ["巴士", "baa1 si2", "bus", "bus"]] },
+    { "english": "Get off", "characters": "落車", "jyutping": "lok6 ce1", "category": "Getting around", "verified": false },
+    { "english": "How do I get there?", "characters": "點去呀？", "jyutping": "dim2 heoi3 aa3", "category": "Getting around", "verified": false,
+      "words": [["點", "dim2", "how", "How"], ["去", "heoi3", "go", "get there"], ["呀", "aa3", "(softens a question)"]] },
+
+    { "english": "Turn left", "characters": "轉左", "jyutping": "zyun3 zo2", "category": "Finding your way", "verified": false },
+    { "english": "Turn right", "characters": "轉右", "jyutping": "zyun3 jau6", "category": "Finding your way", "verified": false },
+    { "english": "Go straight", "characters": "直行", "jyutping": "zik6 haang4", "category": "Finding your way", "verified": false },
+    { "english": "Here", "characters": "呢度", "jyutping": "ni1 dou6", "category": "Finding your way", "verified": false },
+    { "english": "There", "characters": "嗰度", "jyutping": "go2 dou6", "category": "Finding your way", "verified": false },
+    { "english": "Far", "characters": "遠", "jyutping": "jyun5", "category": "Finding your way", "verified": false },
+    { "english": "Near", "characters": "近", "jyutping": "kan5", "category": "Finding your way", "verified": false },
+
+    { "english": "Too expensive", "characters": "太貴", "jyutping": "taai3 gwai3", "category": "Shopping", "verified": false,
+      "words": [["太", "taai3", "too", "Too"], ["貴", "gwai3", "expensive", "expensive"]] },
+    { "english": "A bit cheaper", "characters": "平啲", "jyutping": "peng4 di1", "category": "Shopping", "verified": false },
+    { "english": "Big", "characters": "大", "jyutping": "daai6", "category": "Shopping", "verified": false },
+    { "english": "Small", "characters": "細", "jyutping": "sai3", "category": "Shopping", "verified": false },
+    { "english": "I'll take this one", "characters": "我要呢個", "jyutping": "ngo5 jiu3 ni1 go3", "category": "Shopping", "verified": false,
+      "words": [["我", "ngo5", "I", "I'll"], ["要", "jiu3", "want", "take"], ["呢個", "ni1 go3", "this one", "this one"]] },
+    { "english": "I don't want it", "characters": "我唔要", "jyutping": "ngo5 m4 jiu3", "category": "Shopping", "verified": false,
+      "words": [["我", "ngo5", "I", "I"], ["唔", "m4", "not", "don't"], ["要", "jiu3", "want", "want"]] },
+    { "english": "Have a look", "characters": "睇吓", "jyutping": "tai2 haa5", "category": "Shopping", "verified": false }
   ],
 
   "sentences": [
@@ -475,6 +561,229 @@
       "blank": 1,
       "wrong": [["係唔係", "hai6 m4 hai6"], ["有冇", "jau5 mou5"], ["攰唔攰", "gui6 m4 gui6"]],
       "verified": false
+    },
+
+    {
+      "category": "My family",
+      "english": "This is my mum.",
+      "characters": "呢個係我媽媽。",
+      "words": [["呢個", "ni1 go3", "this one", "This"], ["係", "hai6", "is", "is"], ["我", "ngo5", "my", "my"], ["媽媽", "maa4 maa1", "mum", "mum"]],
+      "blank": 3,
+      "wrong": [["爸爸", "baa4 baa1"], ["家姐", "gaa1 ze1"], ["細佬", "sai3 lou2"]],
+      "verified": false
+    },
+    {
+      "category": "My family",
+      "english": "I have two older sisters.",
+      "characters": "我有兩個家姐。",
+      "words": [["我", "ngo5", "I", "I"], ["有", "jau5", "have", "have"], ["兩", "loeng5", "two (of something)", "two"], ["個", "go3", "(counting word)"], ["家姐", "gaa1 ze1", "older sister", "older sisters"]],
+      "blank": 4,
+      "wrong": [["哥哥", "go4 go1"], ["細妹", "sai3 mui2"], ["細佬", "sai3 lou2"]],
+      "verified": false
+    },
+    {
+      "category": "My family",
+      "english": "My dad is a teacher.",
+      "characters": "我爸爸係老師。",
+      "words": [["我", "ngo5", "my", "My"], ["爸爸", "baa4 baa1", "dad", "dad"], ["係", "hai6", "is", "is"], ["老師", "lou5 si1", "teacher", "teacher"]],
+      "blank": 2,
+      "wrong": [["有", "jau5"], ["叫", "giu3"], ["想", "soeng2"]],
+      "verified": false
+    },
+    {
+      "category": "My day",
+      "english": "I want to go home.",
+      "characters": "我想返屋企。",
+      "words": [["我", "ngo5", "I", "I"], ["想", "soeng2", "want to", "want to"], ["返", "faan1", "go back", "go"], ["屋企", "uk1 kei2", "home", "home"]],
+      "blank": 3,
+      "wrong": [["電視", "din6 si6"], ["朋友", "pang4 jau5"], ["時間", "si4 gaan3"]],
+      "verified": false
+    },
+    {
+      "category": "My day",
+      "english": "My older brother likes watching TV.",
+      "characters": "我哥哥鍾意睇電視。",
+      "words": [["我", "ngo5", "my", "My"], ["哥哥", "go4 go1", "older brother", "older brother"], ["鍾意", "zung1 ji3", "like", "likes"], ["睇", "tai2", "watch, look at", "watching"], ["電視", "din6 si6", "TV", "TV"]],
+      "blank": 3,
+      "wrong": [["買", "maai5"], ["飲", "jam2"], ["講", "gong2"]],
+      "verified": false
+    },
+    {
+      "category": "My day",
+      "english": "What are you doing?",
+      "characters": "你做緊乜嘢呀？",
+      "words": [["你", "nei5", "you", "you"], ["做", "zou6", "do", "doing"], ["緊", "gan2", "(happening now)"], ["乜嘢", "mat1 je5", "what", "What"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 2,
+      "wrong": [["個", "go3"], ["係", "hai6"], ["冇", "mou5"]],
+      "verified": false
+    },
+    {
+      "category": "Days and times",
+      "english": "I'm going to work tomorrow.",
+      "characters": "我聽日返工。",
+      "words": [["我", "ngo5", "I", "I'm"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["返工", "faan1 gung1", "go to work", "going to work"]],
+      "blank": 1,
+      "wrong": [["尋日", "cam4 jat6"], ["今日", "gam1 jat6"], ["星期日", "sing1 kei4 jat6"]],
+      "alsoRight": ["聽日我返工"],
+      "verified": false
+    },
+    {
+      "category": "Days and times",
+      "english": "What day is it today?",
+      "characters": "今日星期幾呀？",
+      "words": [["今日", "gam1 jat6", "today", "today"], ["星期幾", "sing1 kei4 gei2", "which day of the week", "What day"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["幾多錢", "gei2 do1 cin2"], ["邊度", "bin1 dou6"], ["邊個", "bin1 go3"]],
+      "verified": false
+    },
+    {
+      "category": "Days and times",
+      "english": "I get up at half past six.",
+      "characters": "我六點半起身。",
+      "words": [["我", "ngo5", "I", "I"], ["六點半", "luk6 dim2 bun3", "half past six", "half past six"], ["起身", "hei2 san1", "get up", "get up"]],
+      "blank": 1,
+      "wrong": [["六點", "luk6 dim2"], ["七點半", "cat1 dim2 bun3"], ["十點半", "sap6 dim2 bun3"]],
+      "alsoRight": ["六點半我起身"],
+      "verified": false
+    },
+    {
+      "category": "Done and not yet",
+      "english": "I bought two.",
+      "characters": "我買咗兩個。",
+      "words": [["我", "ngo5", "I", "I"], ["買", "maai5", "buy", "bought"], ["咗", "zo2", "(done)"], ["兩", "loeng5", "two (of something)", "two"], ["個", "go3", "(counting word)"]],
+      "blank": 2,
+      "wrong": [["唔", "m4"], ["冇", "mou5"], ["呀", "aa3"]],
+      "verified": false
+    },
+    {
+      "category": "Done and not yet",
+      "english": "I didn't go to work yesterday.",
+      "characters": "我尋日冇返工。",
+      "words": [["我", "ngo5", "I", "I"], ["尋日", "cam4 jat6", "yesterday", "yesterday"], ["冇", "mou5", "didn't", "didn't"], ["返工", "faan1 gung1", "go to work", "go to work"]],
+      "blank": 2,
+      "wrong": [["咗", "zo2"], ["係", "hai6"], ["過", "gwo3"]],
+      "alsoRight": ["尋日我冇返工"],
+      "verified": false
+    },
+    {
+      "category": "Done and not yet",
+      "english": "Have you been to Hong Kong?",
+      "characters": "你去過香港未呀？",
+      "words": [["你", "nei5", "you", "you"], ["去", "heoi3", "go", "been to"], ["過", "gwo3", "(have done before)"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"], ["未", "mei6", "not yet?"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 2,
+      "wrong": [["緊", "gan2"], ["係", "hai6"], ["個", "go3"]],
+      "verified": false
+    },
+    {
+      "category": "This, that and how many",
+      "english": "I want that one.",
+      "characters": "我要嗰個。",
+      "words": [["我", "ngo5", "I", "I"], ["要", "jiu3", "want", "want"], ["嗰個", "go2 go3", "that one", "that one"]],
+      "blank": 2,
+      "wrong": [["呢個", "ni1 go3"], ["呢啲", "ni1 di1"], ["邊個", "bin1 go3"]],
+      "verified": false
+    },
+    {
+      "category": "This, that and how many",
+      "english": "Two cups of tea, please.",
+      "characters": "唔該，兩杯茶。",
+      "words": [["唔該", "m4 goi1", "please", "please"], ["兩", "loeng5", "two (of something)", "Two"], ["杯", "bui1", "cup of", "cups of"], ["茶", "caa4", "tea", "tea"]],
+      "blank": 2,
+      "wrong": [["碗", "wun2"], ["個", "go3"], ["人", "jan4"]],
+      "alsoRight": ["兩杯茶唔該"],
+      "verified": false
+    },
+    {
+      "category": "This, that and how many",
+      "english": "These are very tasty.",
+      "characters": "呢啲好好食。",
+      "words": [["呢啲", "ni1 di1", "these", "These"], ["好", "hou2", "very", "very"], ["好食", "hou2 sik6", "tasty", "tasty"]],
+      "blank": 0,
+      "wrong": [["幾時", "gei2 si4"], ["點解", "dim2 gaai2"], ["邊度", "bin1 dou6"]],
+      "verified": false
+    },
+    {
+      "category": "Getting around",
+      "english": "I take the MTR to work.",
+      "characters": "我搭地鐵返工。",
+      "words": [["我", "ngo5", "I", "I"], ["搭", "daap3", "take, ride", "take"], ["地鐵", "dei6 tit3", "MTR (metro)", "MTR"], ["返工", "faan1 gung1", "go to work", "to work"]],
+      "blank": 1,
+      "wrong": [["食", "sik6"], ["買", "maai5"], ["睇", "tai2"]],
+      "verified": false
+    },
+    {
+      "category": "Getting around",
+      "english": "Where is the MTR station?",
+      "characters": "地鐵站喺邊度呀？",
+      "words": [["地鐵站", "dei6 tit3 zaam6", "MTR station", "MTR station"], ["喺", "hai2", "at", "is"], ["邊度", "bin1 dou6", "where", "Where"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 2,
+      "wrong": [["邊個", "bin1 go3"], ["幾時", "gei2 si4"], ["點解", "dim2 gaai2"]],
+      "verified": false
+    },
+    {
+      "category": "Getting around",
+      "english": "I'm getting off at the next stop.",
+      "characters": "我下個站落車。",
+      "words": [["我", "ngo5", "I", "I'm"], ["下個站", "haa6 go3 zaam6", "next stop", "next stop"], ["落車", "lok6 ce1", "get off", "getting off"]],
+      "blank": 2,
+      "wrong": [["返工", "faan1 gung1"], ["瞓覺", "fan3 gaau3"], ["起身", "hei2 san1"]],
+      "alsoRight": ["下個站我落車"],
+      "verified": false
+    },
+    {
+      "category": "Finding your way",
+      "english": "Turn left here, please.",
+      "characters": "唔該喺呢度轉左。",
+      "words": [["唔該", "m4 goi1", "please", "please"], ["喺", "hai2", "at"], ["呢度", "ni1 dou6", "here", "here"], ["轉左", "zyun3 zo2", "turn left", "Turn left"]],
+      "blank": 3,
+      "wrong": [["轉右", "zyun3 jau6"], ["直行", "zik6 haang4"], ["落車", "lok6 ce1"]],
+      "alsoRight": ["喺呢度轉左唔該"],
+      "verified": false
+    },
+    {
+      "category": "Finding your way",
+      "english": "Is the MTR station far?",
+      "characters": "地鐵站遠唔遠呀？",
+      "words": [["地鐵站", "dei6 tit3 zaam6", "MTR station", "MTR station"], ["遠唔遠", "jyun5 m4 jyun5", "far or not?", "far"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["攰唔攰", "gui6 m4 gui6"], ["係唔係", "hai6 m4 hai6"], ["有冇", "jau5 mou5"]],
+      "verified": false
+    },
+    {
+      "category": "Finding your way",
+      "english": "The toilet is over there.",
+      "characters": "洗手間喺嗰度。",
+      "words": [["洗手間", "sai2 sau2 gaan1", "toilet", "toilet"], ["喺", "hai2", "at", "is"], ["嗰度", "go2 dou6", "there", "over there"]],
+      "blank": 2,
+      "wrong": [["呢度", "ni1 dou6"], ["邊度", "bin1 dou6"], ["幾時", "gei2 si4"]],
+      "verified": false
+    },
+    {
+      "category": "Shopping",
+      "english": "This one is too expensive.",
+      "characters": "呢個太貴。",
+      "words": [["呢個", "ni1 go3", "this one", "This one"], ["太", "taai3", "too", "too"], ["貴", "gwai3", "expensive", "expensive"]],
+      "blank": 2,
+      "wrong": [["大", "daai6"], ["細", "sai3"], ["遠", "jyun5"]],
+      "verified": false
+    },
+    {
+      "category": "Shopping",
+      "english": "Can it be a bit cheaper?",
+      "characters": "可唔可以平啲呀？",
+      "words": [["可唔可以", "ho2 m4 ho2 ji5", "can or can't?", "Can"], ["平啲", "peng4 di1", "a bit cheaper", "a bit cheaper"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["貴啲", "gwai3 di1"], ["慢啲", "maan6 di1"], ["大啲", "daai6 di1"]],
+      "verified": false
+    },
+    {
+      "category": "Shopping",
+      "english": "Do you have a bigger one?",
+      "characters": "有冇大啲呀？",
+      "words": [["有冇", "jau5 mou5", "have or not?", "Do you have"], ["大啲", "daai6 di1", "bigger", "bigger one"], ["呀", "aa3", "(softens a question)"]],
+      "blank": 1,
+      "wrong": [["細啲", "sai3 di1"], ["平啲", "peng4 di1"], ["慢啲", "maan6 di1"]],
+      "verified": false
     }
   ],
 
@@ -725,6 +1034,129 @@
           "blank": 2, "wrong": [["蚊", "man1"], ["點", "dim2"], ["個", "go3"]] }
       ],
       "verified": false
+    },
+
+    {
+      "chapter": "Everyday life",
+      "setting": "A new friend asks about your family. You have one younger brother.",
+      "lines": [
+        { "speaker": "Friend", "english": "Do you have any brothers or sisters?", "characters": "你有冇兄弟姊妹呀？", "words": [["你", "nei5", "you", "you"], ["有冇", "jau5 mou5", "have or not?", "have"], ["兄弟姊妹", "hing1 dai6 zi2 mui6", "brothers and sisters", "brothers or sisters"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I have a younger brother.", "characters": "我有一個細佬。", "words": [["我", "ngo5", "I", "I"], ["有", "jau5", "have", "have"], ["一", "jat1", "one", "a"], ["個", "go3", "(counting word)"], ["細佬", "sai3 lou2", "younger brother", "younger brother"]],
+          "wrong": [["我有時間。", "ngo5 jau5 si4 gaan3"], ["我搭巴士。", "ngo5 daap3 baa1 si2"], ["我唔要。", "ngo5 m4 jiu3"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "It's early afternoon, and you've just had lunch.",
+      "lines": [
+        { "speaker": "Friend", "english": "Have you eaten yet?", "characters": "你食咗飯未呀？", "words": [["你", "nei5", "you", "you"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)"], ["飯", "faan6", "cooked rice, a meal"], ["未", "mei6", "not yet?", "yet"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I've eaten, and you?", "characters": "我食咗，你呢？", "words": [["我", "ngo5", "I", "I've"], ["食", "sik6", "eat", "eaten"], ["咗", "zo2", "(done)"], ["你", "nei5", "you", "you"], ["呢", "ne1", "(asks it back)", "and"]],
+          "wrong": [["未呀。", "mei6 aa3"], ["聽日見。", "ting1 jat6 gin3"], ["我唔要。", "ngo5 m4 jiu3"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "A visitor stops you in the street. The MTR station is close by.",
+      "lines": [
+        { "speaker": "Visitor", "english": "Is the MTR station far?", "characters": "地鐵站遠唔遠呀？", "words": [["地鐵站", "dei6 tit3 zaam6", "MTR station", "MTR station"], ["遠唔遠", "jyun5 m4 jyun5", "far or not?", "far"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "No, it's very near.", "characters": "唔遠，好近。", "words": [["唔遠", "m4 jyun5", "not far", "No"], ["好", "hou2", "very", "very"], ["近", "kan5", "near", "near"]],
+          "wrong": [["太貴。", "taai3 gwai3"], ["三點半。", "saam1 dim2 bun3"], ["我唔要。", "ngo5 m4 jiu3"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You walk into a shop, but you're not ready to buy anything.",
+      "lines": [
+        { "speaker": "Assistant", "english": "What do you want to buy?", "characters": "你想買乜嘢呀？", "words": [["你", "nei5", "you", "you"], ["想", "soeng2", "want to", "want to"], ["買", "maai5", "buy", "buy"], ["乜嘢", "mat1 je5", "what", "What"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I'm having a look, thank you.", "characters": "我睇吓，唔該。", "words": [["我", "ngo5", "I", "I'm"], ["睇吓", "tai2 haa5", "have a look", "having a look"], ["唔該", "m4 goi1", "thank you (for help)", "thank you"]],
+          "wrong": [["我食咗。", "ngo5 sik6 zo2"], ["轉左。", "zyun3 zo2"], ["星期一。", "sing1 kei4 jat1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You arrive at a restaurant with one friend.",
+      "lines": [
+        { "speaker": "Waiter", "english": "How many people?", "characters": "幾多個人呀？", "words": [["幾多", "gei2 do1", "how many", "How many"], ["個", "go3", "(counting word)"], ["人", "jan4", "person", "people"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Two people.", "characters": "兩個人。", "words": [["兩", "loeng5", "two (of something)", "Two"], ["個", "go3", "(counting word)"], ["人", "jan4", "person", "people"]],
+          "wrong": [["兩點。", "loeng5 dim2"], ["二十蚊。", "ji6 sap6 man1"], ["兩杯茶。", "loeng5 bui1 caa4"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You're planning a day out with a friend, and you'd like to start early.",
+      "lines": [
+        { "speaker": "Friend", "english": "What time shall we meet on Sunday?", "characters": "我哋星期日幾點見呀？", "words": [["我哋", "ngo5 dei6", "we", "we"], ["星期日", "sing1 kei4 jat6", "Sunday", "Sunday"], ["幾點", "gei2 dim2", "what time", "What time"], ["見", "gin3", "meet, see", "meet"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Half past nine in the morning.", "characters": "朝早九點半。", "words": [["朝早", "ziu1 zou2", "in the morning", "in the morning"], ["九點半", "gau2 dim2 bun3", "half past nine", "Half past nine"]],
+          "wrong": [["尋日。", "cam4 jat6"], ["兩個人。", "loeng5 go3 jan4"], ["好遠。", "hou2 jyun5"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "Your friend sees a photo of you with your mum, who looks very young.",
+      "lines": [
+        { "speaker": "Friend", "english": "Is she your older sister?", "characters": "佢係唔係你家姐呀？", "words": [["佢", "keoi5", "she", "she"], ["係唔係", "hai6 m4 hai6", "is or isn't?", "Is"], ["你", "nei5", "your", "your"], ["家姐", "gaa1 ze1", "older sister", "older sister"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "No, she is my mum.", "characters": "唔係，佢係我媽媽。", "words": [["唔係", "m4 hai6", "is not", "No"], ["佢", "keoi5", "she", "she"], ["係", "hai6", "is", "is"], ["我", "ngo5", "my", "my"], ["媽媽", "maa4 maa1", "mum", "mum"]],
+          "blank": 4, "wrong": [["家姐", "gaa1 ze1"], ["爸爸", "baa4 baa1"], ["細妹", "sai3 mui2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "Your friend wants to meet up, and tomorrow is your day off.",
+      "lines": [
+        { "speaker": "Friend", "english": "Do you have time tomorrow?", "characters": "你聽日有冇時間呀？", "words": [["你", "nei5", "you", "you"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["有冇", "jau5 mou5", "have or not?", "have"], ["時間", "si4 gaan3", "time", "time"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Yes, I'm not going to work tomorrow.", "characters": "有，我聽日唔返工。", "words": [["有", "jau5", "have", "Yes"], ["我", "ngo5", "I", "I'm"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["唔", "m4", "not", "not"], ["返工", "faan1 gung1", "go to work", "going to work"]],
+          "blank": 3, "wrong": [["個", "go3"], ["咗", "zo2"], ["太", "taai3"]] },
+        { "speaker": "Friend", "english": "Great, see you tomorrow!", "characters": "好呀，聽日見！", "words": [["好呀", "hou2 aa3", "great", "Great"], ["聽日", "ting1 jat6", "tomorrow", "tomorrow"], ["見", "gin3", "see", "see"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You're in a taxi, and your building is round the corner on the left.",
+      "lines": [
+        { "speaker": "Driver", "english": "Left or right?", "characters": "轉左定轉右呀？", "words": [["轉左", "zyun3 zo2", "turn left", "Left"], ["定", "ding6", "or", "or"], ["轉右", "zyun3 jau6", "turn right", "right"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Turn left, please.", "characters": "唔該轉左。", "words": [["唔該", "m4 goi1", "please", "please"], ["轉左", "zyun3 zo2", "turn left", "Turn left"]],
+          "blank": 1, "wrong": [["轉右", "zyun3 jau6"], ["直行", "zik6 haang4"], ["落車", "lok6 ce1"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You like a bag at the market, but it costs more than you want to pay.",
+      "lines": [
+        { "speaker": "Seller", "english": "This one is five hundred dollars.", "characters": "呢個五百蚊。", "words": [["呢個", "ni1 go3", "this one", "This one"], ["五百", "ng5 baak3", "five hundred", "five hundred"], ["蚊", "man1", "dollars", "dollars"]] },
+        { "speaker": "You", "english": "Too expensive! Can it be a bit cheaper?", "characters": "太貴！可唔可以平啲呀？", "words": [["太", "taai3", "too", "Too"], ["貴", "gwai3", "expensive", "expensive"], ["可唔可以", "ho2 m4 ho2 ji5", "can or can't?", "Can"], ["平啲", "peng4 di1", "a bit cheaper", "a bit cheaper"], ["呀", "aa3", "(softens a question)"]],
+          "blank": 3, "wrong": [["貴啲", "gwai3 di1"], ["大啲", "daai6 di1"], ["慢啲", "maan6 di1"]] },
+        { "speaker": "Seller", "english": "OK, four hundred dollars.", "characters": "好，四百蚊。", "words": [["好", "hou2", "OK", "OK"], ["四百", "sei3 baak3", "four hundred", "four hundred"], ["蚊", "man1", "dollars", "dollars"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You and a friend sit down, and you both feel like tea.",
+      "lines": [
+        { "speaker": "Waiter", "english": "What do you want to drink?", "characters": "你哋想飲乜嘢呀？", "words": [["你哋", "nei5 dei6", "you (more than one)", "you"], ["想", "soeng2", "want to", "want to"], ["飲", "jam2", "drink", "drink"], ["乜嘢", "mat1 je5", "what", "What"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "Two cups of tea, please.", "characters": "唔該，兩杯茶。", "words": [["唔該", "m4 goi1", "please", "please"], ["兩", "loeng5", "two (of something)", "Two"], ["杯", "bui1", "cup of", "cups of"], ["茶", "caa4", "tea", "tea"]],
+          "blank": 2, "wrong": [["碗", "wun2"], ["個", "go3"], ["點", "dim2"]] }
+      ],
+      "verified": false
+    },
+    {
+      "chapter": "Everyday life",
+      "setting": "You went to Hong Kong last year and loved it.",
+      "lines": [
+        { "speaker": "Classmate", "english": "Have you been to Hong Kong?", "characters": "你去過香港未呀？", "words": [["你", "nei5", "you", "you"], ["去", "heoi3", "go", "been to"], ["過", "gwo3", "(have done before)"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"], ["未", "mei6", "not yet?"], ["呀", "aa3", "(softens a question)"]] },
+        { "speaker": "You", "english": "I've been. I really like Hong Kong.", "characters": "我去過，我好鍾意香港。", "words": [["我", "ngo5", "I", "I've"], ["去", "heoi3", "go", "been"], ["過", "gwo3", "(have done before)"], ["我", "ngo5", "I", "I"], ["好", "hou2", "very", "really"], ["鍾意", "zung1 ji3", "like", "like"], ["香港", "hoeng1 gong2", "Hong Kong", "Hong Kong"]],
+          "blank": 2, "wrong": [["緊", "gan2"], ["個", "go3"], ["唔", "m4"]] }
+      ],
+      "verified": false
     }
   ],
 
@@ -758,6 +1190,27 @@
     "鍾唔鍾意": "To say yes to a question like this, repeat the main word: 鍾意. For no, say 唔鍾意.",
     "乜嘢": "乜嘢 (mat1 je5) is often shortened to 咩 (me1), as in 咩名, “what name”.",
     "慢啲": "啲 (di1) after a description means “a bit more”. 慢 is “slow”, so 慢啲 is “slower”.",
-    "緊": "Add 緊 (gan2) after an action that's happening now, like “-ing” in English. 學 is “learn”, and 學緊 is “learning”."
+    "緊": "Add 緊 (gan2) after an action that's happening now, like “-ing” in English. 學 is “learn”, and 學緊 is “learning”.",
+    "哥哥": "Cantonese says whether a brother or sister is older or younger than you. There's no everyday word for just “brother”.",
+    "屋企人": "屋企 is “home” and 人 is “person”, so your family are your “home people”. With people close to you, “my” is just 我: 我媽媽 is “my mum”. For things, add 嘅 (ge3): 我嘅茶 is “my tea”.",
+    "返工": "返 (faan1) is “go back”. Use it for places you go to regularly: 返工 to work, 返學 to school and 返屋企 home.",
+    "聽日": "Say when before you say what: 我聽日返工 is “I tomorrow go to work”. The verb stays the same, whether it's yesterday, today or tomorrow.",
+    "星期一": "星期 (sing1 kei4) is “week”, and the days are numbered: Monday is 星期一, “week one”, up to 星期六 for Saturday.",
+    "星期日": "Sunday uses 日 (jat6), “sun”, instead of a number. It's close to Monday, 星期一 (jat1), so listen for the tone. Monday ends high and Sunday ends low.",
+    "半": "半 (bun3) is “half”. It goes after the hour: 三點半 is “three o'clock half”.",
+    "未": "未 (mei6) means “not yet”. At the end of a question, it asks “have you done it yet?”, as in 你食咗飯未呀？",
+    "冇去": "冇 (mou5) means “don't have”. Before an action, it means “didn't”: 我冇去 is “I didn't go”.",
+    "過": "過 (gwo3) after an action means you've done it at some point before. 去過 is “have been”.",
+    "完": "完 (jyun4) after an action means it's finished: 食完 is “finished eating”.",
+    "嗰個": "呢 (ni1) is “this” and 嗰 (go2) is “that”, so 呢個 is “this one” and 嗰個 is “that one”.",
+    "呢啲": "啲 (di1) takes the place of 個 when there's more than one: 呢個 is “this one”, and 呢啲 is “these”.",
+    "杯": "Different things need different counting words. Use 杯 (bui1) for cups and 碗 (wun2) for bowls. 個 (go3) covers people and lots of everyday things.",
+    "的士": "的士 (dik1 si2) comes from the English word “taxi”, just as 巴士 (baa1 si2) comes from “bus”.",
+    "搭": "搭 (daap3) means to ride as a passenger. Use it for buses, trains, taxis and planes.",
+    "落車": "On a Hong Kong minibus, you can call out 有落 (jau5 lok6) to ask the driver to stop.",
+    "轉左": "轉 (zyun3) is “turn”, 左 (zo2) is “left” and 右 (jau6) is “right”.",
+    "呢度": "度 (dou6) means “place”: 呢度 is “this place”, 嗰度 is “that place” and 邊度 is “which place”.",
+    "平啲": "平 (peng4) is “cheap”. Adding 啲 makes it “a bit cheaper”, just as 大啲 is “a bit bigger”.",
+    "睇吓": "吓 (haa5) after an action means “for a little while”. 睇 is “look”, so 睇吓 is “have a look”."
   }
 }

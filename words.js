@@ -124,13 +124,13 @@ function joinWords(words, english) {
   };
 }
 
-// The explanations for words this phrase introduces. Each one is shown once per chapter,
-// with the first phrase that uses the word.
-function wordNotes(item, lesson) {
-  const chapter = chapters.find((other) => other.lessons.includes(lesson));
+// The explanations for words this phrase introduces. Each one is only shown
+// with the first phrase in the whole course that uses the word.
+function wordNotes(item) {
+  const phrases = chapters.flatMap((chapter) => chapter.phrases);
   const usesWord = (phrase, word) => phrase.words.some((other) => other.characters === word.characters);
   return item.words
     .filter((word) => notes[word.characters])
-    .filter((word) => chapter.phrases.find((phrase) => usesWord(phrase, word)) === item)
+    .filter((word) => phrases.find((phrase) => usesWord(phrase, word)) === item)
     .map((word) => element("p", "note", notes[word.characters]));
 }

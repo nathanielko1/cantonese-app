@@ -9,6 +9,7 @@ const CHAPTER_QUIZ_QUESTIONS = 15;
 const LONG_CHAPTER_QUIZ_QUESTIONS = 20; // for chapters with more than five lessons
 const REPLIES_PER_CHAPTER_QUIZ = 4;
 const GAPS_PER_CHAPTER_QUIZ = 4;
+const REVIEW_PER_CHAPTER_QUIZ = 4;
 const CHOICES = 4;
 const PAIRS = 4;
 const SENTENCES_PER_LESSON = 2;
@@ -61,7 +62,13 @@ function buildQuiz(lesson, canListen) {
   return shuffle(exercises.slice(0, MAX_QUIZ_QUESTIONS));
 }
 
-// Conversations, plus listening and reading from every lesson in the chapter.
+// Everything taught in the chapters before this one.
+function earlierPhrases(chapter) {
+  return chapters.slice(0, chapters.indexOf(chapter)).flatMap((earlier) => earlier.phrases);
+}
+
+// Conversations, plus listening and reading from every lesson in the chapter,
+// and a few review questions from earlier chapters.
 function buildChapterQuiz(chapter, canListen) {
   const dialogues = shuffle(chapter.dialogues).map((item) => ({
     type: item.blank === undefined ? "reply" : "gap",
@@ -80,16 +87,23 @@ function buildChapterQuiz(chapter, canListen) {
   for (let i = 0; i < longest; i++) {
     for (const pile of piles) if (pile[i]) phrases.push(pile[i]);
   }
-  const others = phrases
-    .slice(0, total - conversations.length)
-    .map((item, i) => ({ type: canListen && i % 2 === 0 ? "listen" : "read", item }));
+  // Review never takes the place of a lesson from this chapter.
+  const space = total - conversations.length;
+  const reviewCount = Math.max(0, Math.min(REVIEW_PER_CHAPTER_QUIZ, space - chapter.lessons.length));
+  const review = shuffle(earlierPhrases(chapter)).slice(0, reviewCount);
+  const others = [...phrases.slice(0, space - review.length), ...review].map((item, i) => ({
+    type: canListen && i % 2 === 0 ? "listen" : "read",
+    item,
+  }));
 
   return shuffle([...conversations, ...others]);
 }
 
 // The right answer plus wrong ones, from this lesson first and then from others.
+// Review questions use the lesson the phrase came from, so the answer doesn't stand out.
 // `side` is what the choices show, "english" or "characters". No two look the same.
-function pickChoices(item, lesson, side) {
+function pickChoices(item, current, side) {
+  const lesson = current.phrases.includes(item) ? current : lessons.find((other) => other.phrases.includes(item));
   const others = lessons.filter((other) => other !== lesson).flatMap((other) => other.phrases);
   const choices = [item];
   for (const candidate of [...shuffle(lesson.phrases), ...shuffle(others)]) {
@@ -478,8 +492,8 @@ const EXERCISE_TYPES = {
 
       return () => {
         for (const tile of area.querySelectorAll(".tile")) tile.disabled = true;
-        const spell = (list) => list.map((word) => word.characters).join("|");
-        const isRight = spell(picked) === spell(item.words);
+        const spell = (list) => list.map((word) => word.characters).join("");
+        const isRight = [spell(item.words), ...(item.alsoRight ?? [])].includes(spell(picked));
         answer.classList.add(isRight ? "right" : "wrong");
         return isRight;
       };

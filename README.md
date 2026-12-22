@@ -16,6 +16,7 @@ Lessons are grouped into chapters, and each chapter ends with a quiz. Only the f
 
 1. **The basics:** greetings, numbers and food
 2. **Real conversations:** I am and you are, meeting people, all the numbers, how are you, have and want and like, question words, and keeping a chat going
+3. **Everyday life:** family, daily routine, days and times, talking about the past, counting things, transport, directions and shopping
 
 ### Lessons
 
@@ -43,7 +44,7 @@ After a lesson there's a quiz of up to 10 listening and reading questions. Misse
 
 ### Chapter quizzes
 
-Pass every lesson in a chapter to open its quiz. It has up to 15 questions, or 20 if the chapter has more than five lessons: listening and reading from the whole chapter, plus two kinds of conversation:
+Pass every lesson in a chapter to open its quiz. It has up to 15 questions, or 20 if the chapter has more than five lessons: listening and reading from the whole chapter, up to four review questions from earlier chapters, and two kinds of conversation:
 
 - **What do you say back?** Someone speaks to you, and you pick the reply that fits.
 - **Complete your reply.** You see what you want to say in English, and pick the missing word.
@@ -120,6 +121,7 @@ The `category` is the lesson name. A new category makes a new lesson, which you 
 - `words`: the sentence in order, in the same form as for phrases
 - `blank`: which word to leave out, counting from 0
 - `wrong`: wrong choices for the blank, some of which are also used as extra tiles
+- `alsoRight` (optional): other word orders to accept when you build the sentence, written without spaces or punctuation, such as `["聽日我返工"]`
 - `verified`: whether a Cantonese speaker has checked it
 
 **`dialogues`** are the conversations in chapter quizzes:
@@ -143,7 +145,7 @@ Give each one a different `setting`, and give one of your lines `wrong` choices,
 
 **`pictures`** sets the large faint character behind each lesson on the home screen. A lesson that isn't listed uses the first character of its first phrase.
 
-**`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after the first "new word" question in each chapter that includes it.
+**`notes`** are the short grammar explanations, listed by word. A note appears wherever that word can be tapped, and after the first "new word" question in the course that includes it.
 
 **Nothing here has been checked by a Cantonese speaker yet**, including the notes. The app says so when it shows an unverified answer. Change `verified` to `true` once someone has checked a phrase, sentence or conversation.
 
