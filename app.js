@@ -288,6 +288,8 @@ $("finish-test").addEventListener("click", () => {
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   $("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  // Phones colour the bar at the top of the screen to match.
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--paper").trim();
 }
 
 $("theme").addEventListener("click", () => {
@@ -712,3 +714,6 @@ async function start() {
 }
 
 start();
+
+// sw.js keeps a copy of the app so it opens without internet.
+navigator.serviceWorker?.register("sw.js").catch(console.error);

@@ -4,6 +4,17 @@ A small, mobile-friendly web app for English speakers learning Cantonese. You do
 
 It's plain HTML, CSS and JavaScript, with nothing to build or install.
 
+## Use it on your phone
+
+Open <https://nathanielko1.github.io/cantonese-app/>, then add it to your home screen:
+
+- **iPhone or iPad:** in Safari, tap **Share**, then **Add to Home Screen**.
+- **Android:** in Chrome, open the **⋮** menu, then tap **Add to Home screen** or **Install app**.
+
+Start your lessons from the home screen icon. On an iPhone, the icon and Safari keep separate progress. Progress doesn't sync between devices either.
+
+Once it has loaded, the app also opens without internet. Whether the Cantonese voice works offline depends on your phone. Changes pushed to GitHub appear a few minutes later, the next time you open the app online.
+
 ## Run it on Windows
 
 Double-click `start.cmd`. The app opens at <http://localhost:8000>. Close the black window when you're done.
@@ -160,4 +171,6 @@ Everything is written the way Cantonese is spoken, in traditional characters. Fo
 - `words.js`: tappable words and their help bubble
 - `audio.js`: the Cantonese voice, sound effects and recording
 - `phrases.json`: the chapters, phrases, sentences, conversations and grammar notes
+- `manifest.json` and the `icon` files: the name and picture on a phone's home screen
+- `sw.js`: keeps a copy of the app so it opens without internet
 - `start.cmd` and `serve.ps1`: run the app on Windows
